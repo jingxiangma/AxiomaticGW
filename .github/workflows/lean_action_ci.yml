@@ -66,13 +66,22 @@ jobs:
         name: Restore compiled library and Lake traces
         run: tar --zstd -xf "$RUNNER_TEMP/library.tar.zst"
 
-      - name: Test and lint
+      - name: Set up Lean and mathlib for tests
         uses: leanprover/lean-action@v1
         with:
           use-github-cache: false
           build: false
-          test: true
-          lint: true
+          test: false
+          lint: false
+
+      - name: Prebuild test modules one at a time
+        run: bash scripts/prebuild_ci_tests.sh
+
+      - name: Run tests
+        run: lake test
+
+      - name: Run linter
+        run: lake lint
 
   docs:
     needs: library
