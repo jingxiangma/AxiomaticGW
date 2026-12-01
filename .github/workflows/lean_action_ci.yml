@@ -100,5 +100,13 @@ jobs:
           test: false
           lint: false
 
-      - name: Build and deploy API documentation
-        uses: leanprover-community/docgen-action@v1
+      - name: Build API documentation
+        run: bash scripts/build_api_docs.sh
+
+      - name: Upload API documentation
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: docbuild/pages
+
+      - name: Deploy API documentation
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
