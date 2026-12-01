@@ -151,6 +151,22 @@ The answer is `-1/12`. Changing only the curve to `[1,0,0]` gives `1/12`. The ce
 
 Changing the insertion power in the strict-line query to three gives the equivariant function \(-x^2/24\), whose ordinary specialization is zero. The exported theorem derives the stable-map comparison from the virtual cotangent and degree-zero class inputs and the two native genus-zero calibration columns. The saved certificate can be checked with `lake env lean environments/gkm-elliptic-primitive-strict-line.lean`. [Standalone cubic descendant proof](../../environments/gkm-elliptic-primitive-strict-line.lean)
 
+## A genus-two descendant on the strict line
+
+On the two-point blowup, take the primitive class $H-E_1-E_2$ and insert $\tau_6(E_1)$. Save this as `strict-line.json`.
+
+```json
+{"target":"X2","genus":2,"class":[0,0,1],"insertions":[["E1",6]]}
+```
+
+```sh
+lake build AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveHighReplay
+python3 -B scripts/gw_query.py strict-line.json --gkm-report environments/gkm-genus-two-primitive-high.json --certificate StrictLine.lean
+lake env lean StrictLine.lean
+```
+
+The two-character function is $x^4/1152$ and its ordinary specialization is zero. The certificate identifies the submitted function with the four rational-tail contributions, and identifies their sum with the geometric descendant under the stated metric, localization, and degree-zero ancestor hypotheses. The same archive includes the plane line with $\tau_5(1)$, whose ordinary value is $1/128$. [Native Sage values](../../environments/gkm-genus-two-primitive-high.json) · [Reconstruction theorem](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitiveHigh.lean)
+
 ## Replaying the worked examples offline
 
 The saved certificates for the separating boundary, the exceptional curve and the plane quartic replay using Lean and the pinned dependencies. Each contains the exact requested graph coefficients or the ordered surface query. A preinstalled Lean toolchain and mathlib packages at the revisions in the manifest are sufficient. Build the project modules locally, then check the saved files.

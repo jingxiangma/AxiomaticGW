@@ -78,6 +78,16 @@ theorem submitted_presentation :
 
 def equivariant_fixture(claim):
     """Return the certified module, Lean namespace and index for a known full-field comparison."""
+    if "genus_two_primitive_high_row" in claim:
+        row = claim["genus_two_primitive_high_row"]
+        ns = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
+        fixture = f"GKM.GenusTwoPrimitiveHighReplay.{ns}.Generator{row['direction']}"
+        return "GKM.Fixtures.GenusTwoPrimitiveHighReplay", fixture, row["state"]
+    if "primitive_two_markings_row" in claim:
+        row = claim["primitive_two_markings_row"]
+        namespace = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
+        return ("GKM.Fixtures.PrimitiveTwoMarkingsReplay", f"GKM.PrimitiveTwoMarkingsReplay.{namespace}",
+                row["index"])
     if "elliptic_primitive_row" in claim:
         row = claim["elliptic_primitive_row"]
         ns = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
@@ -170,6 +180,31 @@ theorem comparison : ({conclusion}) ∧ Specializes gkmFunction {literal} :=
     row = equivariant_fixture(incoming)
     if row is not None:
         _, fixture, i = row
+        if "genus_two_primitive_high_row" in incoming:
+            return source + genus_two_primitive_high_source(incoming["genus_two_primitive_high_row"], fixture, evaluation)
+        if "primitive_two_markings_row" in incoming:
+            row = incoming["primitive_two_markings_row"]
+            surface = {"X0": "plane", "X1": "hirzebruchOne", "X2": "blowupTwo"}[row["target"]]
+            p, q = row["powers"]
+            a, b = row["states"]
+            held = f"{fixture}.row{i}"
+            return source + f"""
+theorem packet_binding : request = {held} := by decide +kernel
+
+/-- The exact source fraction agrees with all four placements of the two labelled markings. -/
+theorem equivariant_comparison :
+    GKM.PrimitiveCalibrationPowers.localization .{surface} {row['direction']} {p} {q}
+      ((GKM.EquivariantCalibrationReplay.request .{surface}).restrictions.col {a})
+      ((GKM.EquivariantCalibrationReplay.request .{surface}).restrictions.col {b}) = gkmFunction := by
+  rw [{held}_exact, {held}_value, gkmFunction]
+  have hs : atZero {held}_den ≠ 0 := by norm_num [{held}_den, {evaluation}]
+  have hd : atZero gkmDenominator ≠ 0 := by norm_num [gkmDenominator, {evaluation}]
+  apply (div_eq_div_iff (embed_ne_zero_of_atZero _ hs) (embed_ne_zero_of_atZero _ hd)).mpr
+  first
+  | rfl
+  | norm_num [{held}_num, {held}_den, gkmNumerator, gkmDenominator, map_add, map_mul, map_pow,
+      embed_C, embed_X_zero, embed_X_one] <;> ring
+"""
         if "elliptic_primitive_row" in incoming:
             return source + primitive_elliptic_source(incoming["elliptic_primitive_row"], fixture, evaluation)
         if "elliptic_classical_row" in incoming:
@@ -266,9 +301,10 @@ theorem exceptional_surface_comparison :
     return source
 
 
-def elliptic_binding_source(fixture, p, i, expression, accepted, evaluation):
+def one_marked_binding_source(fixture, p, i, expression, accepted, evaluation, *, regular=None):
     """Bind the full one-marked input and compare exact regular fraction representatives."""
     unfold_input = "fixedInput, " if "fixedInput" in expression else ""
+    regular = regular or f"{fixture}.regular {p} {i}"
     return f"""
 /-- The producer and the ordinary reconstruction use the same class and marked state. -/
 theorem packet_binding : request = {fixture}.requests {p} {i} := by decide +kernel
@@ -276,13 +312,48 @@ theorem packet_binding : request = {fixture}.requests {p} {i} := by decide +kern
 theorem equivariant_comparison : {expression} = gkmFunction := by
   rw [{unfold_input}{fixture}.{accepted}, {fixture}.equivariant, gkmFunction]
   have hd : atZero gkmDenominator ≠ 0 := by norm_num [gkmDenominator, {evaluation}]
-  apply (div_eq_div_iff (embed_ne_zero_of_atZero _ ({fixture}.regular {p} {i}))
+  apply (div_eq_div_iff (embed_ne_zero_of_atZero _ ({regular}))
     (embed_ne_zero_of_atZero _ hd)).mpr
   first
   | rfl
   | norm_num [{fixture}.numerators, {fixture}.denominators, gkmNumerator, gkmDenominator,
       map_add, map_mul, map_pow, embed_C, embed_X_zero, embed_X_one] <;> ring
 
+"""
+
+
+def genus_two_primitive_high_source(row, fixture, evaluation):
+    surface = {"X0": ".plane", "X1": ".hirzebruchOne", "X2": ".blowupTwo"}[row["target"]]
+    d, m, j = row["direction"], row["power"] - 5, row["state"]
+    regular = f"by norm_num [{fixture}.denominators, {evaluation}]"
+    binding = one_marked_binding_source(
+        fixture, m, j, f"GKM.GenusTwoPrimitiveHigh.value {surface} {d} ({m} : Fin 2).val {j}",
+        f"exact_value ({m} : Fin 2) {j}", evaluation, regular=regular)
+    return binding + f"""
+open GKM.BlowupQuantumIdempotents (Index)
+open GKM.SmallQuantumGeneratorComparison (generator)
+open GKM.EquivariantCalibrationReplay (tables)
+open Matrix
+
+/-- The primitive descendant follows from four genus-zero localization columns and
+the degree-zero genus-two ancestors, under the geometric rational-tail formula. -/
+theorem geometric_descendant_comparison {{C : StableCurveCohomology Coefficient}}
+    {{I : StableCurveIntegration C}} {{P : PsiClasses C}}
+    {{Ω : GromovWittenTheory Coefficient (Index {surface} → Coefficient)
+      (SurfaceTarget{surface}).Curve (SurfaceTarget{surface}).effective C}}
+    {{M : StableMapDescendants Ω}} {{U : UnstableDescendantConventions M I}}
+    {{G : StableMapIntersection U}} {{T : StableMapStabilization G}}
+    (K : RationalTailIntersection G T P)
+    (hmetric : ∀ i a, Ω.pairing.form (Pi.single i 1) a = ((tables {surface}).metric *ᵥ a) i)
+    (hloc : ∀ k ∈ Finset.Ico {m} {m+4}, ∀ i, U.invariant 0 (Fin 2) (generator {surface} {d})
+      ![0, k] ![Pi.single i 1, Pi.single {j} 1] = GKM.PrimitiveEllipticAllPowers.toric {surface} {d} k i {j})
+    (hzero : ∀ (s : Fin 5) a,
+      Ω.ancestorInvariant P I 2 (Fin 1) (GKM.GenusTwoLocalizationClass.stable 1) 0
+        (fun _ ↦ s.val) (fun _ ↦ a) = GKM.GenusTwoClassicalAncestors.value {surface}
+          ((GKM.EquivariantCalibrationReplay.request {surface}).restrictions *ᵥ a) s.val) :
+    M.invariant I 2 (Fin 1) (GKM.GenusTwoLocalizationClass.stable 1) (generator {surface} {d})
+      (fun _ ↦ {m+5}) (fun _ ↦ Pi.single {j} 1) = gkmFunction :=
+  (GKM.GenusTwoPrimitiveHigh.geometric {surface} {d} K {m} {j} hmetric hloc hzero).trans equivariant_comparison
 """
 
 
@@ -293,7 +364,7 @@ def elliptic_graph_source(row, fixture, evaluation):
     degree = "primary" if p == 0 else "cotangent"
     part = "1" if p == 0 else "2"
     insertion = "c" if p == 0 else "P.psi 1 (Fin 1) GenusOnePsi.stableArity 0 * c"
-    binding = elliptic_binding_source(fixture, p, i, f"{degree} {surface} fixedInput",
+    binding = one_marked_binding_source(fixture, p, i, f"{degree} {surface} fixedInput",
                                      degree + "_accepted", evaluation)
     return f"""
 open GKM.EllipticClassicalReplay
@@ -357,7 +428,7 @@ def primitive_elliptic_source(row, fixture, evaluation):
       c {p-2}) + I.integrate 1 (Fin 1) GenusOnePsi.stableArity (c {p-1})"""
         equality = f"graph_higher {surface} {d} F N P {p-2} {i} hk hp vol"
         accepted = "quadratic_accepted" if p == 2 else "cubic_accepted"
-    binding = elliptic_binding_source(fixture, p, i, expression, accepted, evaluation)
+    binding = one_marked_binding_source(fixture, p, i, expression, accepted, evaluation)
     return f"""
 open GKM.PrimitiveElliptic Matrix
 open GKM.BlowupQuantumIdempotents (Index)
@@ -569,9 +640,11 @@ def incoming_claim(query, raw):
     import gkm_genus_one_descendants as genus_one
     import gkm_elliptic_classical as elliptic
     import gkm_elliptic_primitive as elliptic_primitive
+    import gkm_primitive_two_markings as primitive_two
     import gkm_genus_two_degree_zero as degree_zero
     import gkm_genus_two_divisor_pairs as divisor_pairs
     import gkm_genus_two_energy_one as primitive_frame
+    import gkm_genus_two_primitive_high as primitive_high
     import gkm_genus_two_one_marking as singleton
     import gkm_genus_two_positive_pairs as positive_pairs
     import gkm_genus_two_unit_pairs as unit_pairs
@@ -587,7 +660,7 @@ def incoming_claim(query, raw):
     genus_two_frames = {module.KIND: module.REQUESTS for module in
                         (fiber, singleton, line, canonical, unit_pairs, divisor_pairs, positive_pairs,
                          line_point_unit, primitive_frame, f1_line, fiber_single, mixed_exceptional,
-                         double_pairs, double_singles, double_all)}
+                         double_pairs, double_singles, double_all, primitive_high)}
     genus_two_frames.update({positive_plane.kind(name): frame
                              for name, frame in positive_plane.REQUESTS.items()})
     divisor_targets = {zero_divisors.kind(t): t for t in zero_divisors.FRAMES}
@@ -613,6 +686,8 @@ def incoming_claim(query, raw):
         elif kind in divisor_targets:
             report, grouped = read_report(raw, requests=zero_divisors.requests(divisor_targets[kind]),
                                           genus=2, kind=kind)
+        elif kind == primitive_two.KIND:
+            report, grouped = read_report(raw, requests=primitive_two.REQUESTS, genus=0, kind=kind)
         elif kind == elliptic_primitive.KIND:
             report, grouped = read_report(raw, requests=elliptic_primitive.REQUESTS, genus=1, kind=kind)
         elif kind == elliptic.KIND:
@@ -655,6 +730,15 @@ def incoming_claim(query, raw):
         if four_row is not None:
             claim["four_point_basis_row"] = four_row
         ordered = (beta, powers, labels)
+        if query["genus"] == 2 and ordered in primitive_high.REQUESTS[target]:
+            claim["genus_two_primitive_high_row"] = {"target": target, "direction": beta.index(1),
+                "state": primitive_high.BASIS[target].index(labels[0]), "power": powers[0]}
+        if query["genus"] == 0 and ordered in primitive_two.REQUESTS[target]:
+            claim["primitive_two_markings_row"] = {
+                "target": target, "index": primitive_two.REQUESTS[target].index(ordered),
+                "direction": beta.index(1), "powers": list(powers),
+                "states": [primitive_two.BASIS[target].index(label) for label in labels],
+            }
         if query["genus"] == 1 and ordered in elliptic_primitive.REQUESTS[target]:
             claim["elliptic_primitive_row"] = {"target": target, "direction": beta.index(1),
                                               "state": elliptic.BASIS[target].index(labels[0]), "power": powers[0]}

@@ -575,6 +575,47 @@ class ResearchQuery(unittest.TestCase):
                 self.assertIn("classValue_of_admcycles", proof)
                 self.assertIn("degrees_of_graph", proof)
 
+    def test_primitive_two_markings_full_field(self):
+        packet = ROOT / "environments/gkm-primitive-two-markings.json"
+        query = {"target": "X2", "genus": 0, "class": [0, 0, 1],
+                 "insertions": [["unit", 1], ["H", 4]]}
+        result, proof = reconstruct(query, gkm_report=packet)
+        self.assertEqual(result["ordinary_rational"], [0, 1])
+        self.assertEqual(result["gkm_comparison"]["primitive_two_markings_row"]["index"], 6)
+        self.assertIn(result["equivariant_comparison_theorem"], result["axioms"])
+        self.assertIn("PrimitiveCalibrationPowers.localization", proof)
+        altered = json.loads(packet.read_text())
+        row = next(c for c in altered["cases"] if c["target"] == "X2" and
+                   c["class"] == [0, 0, 1] and c["powers"] == [1, 4])
+        row["equivariant"]["numerator"] = []
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "changed.json"
+            path.write_text(json.dumps(altered))
+            with self.assertRaisesRegex(ValueError, "Lean did not certify the query"):
+                reconstruct(query, gkm_report=path)
+
+    def test_genus_two_primitive_high_field_and_geometry(self):
+        packet = ROOT / "environments/gkm-genus-two-primitive-high.json"
+        for target, curve, state, power, expected in (
+                ("X0", [1], "unit", 5, [1, 128]), ("X2", [0, 0, 1], "E1", 6, [0, 1])):
+            query = {"target": target, "genus": 2, "class": curve, "insertions": [[state, power]]}
+            with self.subTest(query=query):
+                result, proof = reconstruct(query, gkm_report=packet)
+                self.assertEqual(result["ordinary_rational"], expected)
+                self.assertIn(result["equivariant_comparison_theorem"], result["axioms"])
+                self.assertIn(result["equivariant_descendant_theorem"], result["axioms"])
+                self.assertIn("GenusTwoPrimitiveHigh.geometric", proof)
+        altered = json.loads(packet.read_text())
+        row = next(c for c in altered["cases"] if c["target"] == "X2" and c["class"] == [0, 0, 1]
+                   and c["powers"] == [6] and c["labels"] == ["E1"])
+        row["equivariant"]["numerator"] = []
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "changed.json"
+            path.write_text(json.dumps(altered))
+            with self.assertRaisesRegex(ValueError, "Lean did not certify the query"):
+                reconstruct({"target": "X2", "genus": 2, "class": [0, 0, 1], "insertions": [["E1", 6]]},
+                            gkm_report=path)
+
     def test_primitive_elliptic_primary_and_tail(self):
         packet = ROOT / "environments/gkm-elliptic-primitive.json"
         cases = [("X0", [1], "pt", 0, [0, 1]), ("X2", [0, 0, 1], "E1", 1, [-1, 12]),
