@@ -619,6 +619,10 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
                     audited.append(name + ".equivariant_grading")
             if binding is not None:
                 audited.append(name + ".equivariant_comparison")
+            if "genus_two_primitive_high_row" in incoming:
+                audited.append(name + ".geometric_descendant_comparison")
+            if "genus_two_primitive_high_row" in incoming or "primitive_two_markings_row" in incoming:
+                audited.append(name + ".packet_binding")
             if "elliptic_primitive_row" in incoming:
                 audited.append(name + ".diagonal_calibration")
                 if incoming["elliptic_primitive_row"]["power"]:
@@ -662,6 +666,8 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
                 result["equivariant_grading_theorem"] = name + ".equivariant_grading"
         if binding is not None:
             result["equivariant_comparison_theorem"] = name + ".equivariant_comparison"
+        if "genus_two_primitive_high_row" in incoming:
+            result["equivariant_descendant_theorem"] = name + ".geometric_descendant_comparison"
         if "elliptic_primitive_row" in incoming:
             result["diagonal_calibration_theorem"] = name + ".diagonal_calibration"
             if incoming["elliptic_primitive_row"]["power"]:

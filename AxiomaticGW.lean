@@ -43,8 +43,8 @@ public import AxiomaticGW.GKM.Fixtures.PrimitiveEllipticHigher
 public import AxiomaticGW.GKM.Fixtures.PrimitiveEllipticWeights
 public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalQuadratic
 public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalCubic
-public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalQuartic
-public import AxiomaticGW.GKM.Fixtures.PrimitiveCalibrationPowers
+public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalUnit
+public import AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveGeometry
 public import AxiomaticGW.GKM.Fixtures.SurfaceCharacterDegrees
 public import AxiomaticGW.GKM.Fixtures.SurfaceReplay
 public import AxiomaticGW.GKM.FixedPointAlgebra
