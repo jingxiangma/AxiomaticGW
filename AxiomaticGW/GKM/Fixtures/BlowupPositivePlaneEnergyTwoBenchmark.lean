@@ -6,6 +6,7 @@ Authors: JMA
 module
 
 public import AxiomaticGW.GKM.Fixtures.BlowupRulingSingletonBenchmark
+public import AxiomaticGW.GKM.Fixtures.BlowupTwoDoubleLineInteriorReplay
 public import AxiomaticGW.GKM.Fixtures.BlowupTwoEnergyTwoNativeCoverage
 public import AxiomaticGW.GKM.Fixtures.BlowupTwoRulingDivisorPointReplay
 
@@ -19,9 +20,13 @@ open BlowupTwoPositivePlaneEnergyTwoPairs (requests values verifiedRows verified
 
 private abbrev X := SurfaceTarget.blowupTwo
 
-/-- Native indices with reconstruction witnesses in the marked, strict-line point and ruling
-divisor–point frames. -/
-def pairs := verifiedRows ∪ rulingDivisorPoints
+/-- The 32 point-free interior pairs on twice the strict line, in positive-plane packet order. -/
+def strictLineInteriorRows : Finset (Fin 300) :=
+  Finset.univ.image fun j : Fin 32 ↦
+    BlowupTwoDoubleLinePairs.index (BlowupTwoMixedExceptionalInteriorPairs.index j)
+
+/-- Positive-plane pair rows with original reconstruction witnesses. -/
+def pairs := verifiedRows ∪ rulingDivisorPoints ∪ strictLineInteriorRows
 
 /-- Verified pairs outside the earlier direct zero-divisor results. -/
 def additional : Finset (SurfaceQuery .blowupTwo) :=
@@ -98,7 +103,7 @@ private theorem frame (j : Fin 300) : let q := requests j
   have he : X.effective.energy (requests j).beta = 2 := hg.2
   exact ⟨hg.1, hlen, hpos, by omega, by rw [hpt]; decide, hbeta, hout⟩
 
-/-- The 178 additional requests are disjoint from the preceding 1,057 cases. -/
+/-- The 210 additional requests are disjoint from the preceding 1,057 cases. -/
 theorem disjoint : Disjoint BlowupRulingSingletonBenchmark.twoBlowups additional := by
   apply Finset.disjoint_left.mpr
   intro q hold hnew
@@ -112,19 +117,19 @@ theorem disjoint : Disjoint BlowupRulingSingletonBenchmark.twoBlowups additional
     · omega
     · omega
 
-/-- Of the 190 pairs, twelve already have a zero-divisor proof and 178 enter the suite here. -/
-theorem counts : pairs.card = 190 ∧ additional.card = 178 := by
+/-- Of the 222 pairs, twelve already have a zero-divisor proof and 210 enter the suite here. -/
+theorem counts : pairs.card = 222 ∧ additional.card = 210 := by
   have hinj : Function.Injective requests := by
     intro i j h
     have eqRows : (Sum.inr (Sum.inr (Sum.inr i)) : BlowupTwoEnergyTwoNativeCoverage.Row) =
         .inr (.inr (.inr j)) := BlowupTwoEnergyTwoNativeCoverage.requests_injective h
     exact Sum.inr.inj (Sum.inr.inj (Sum.inr.inj eqRows))
-  refine ⟨BlowupTwoPositivePlaneEnergyTwoPairs.ruling_divisor_point_counts.2.2, ?_⟩
+  refine ⟨by decide +kernel, ?_⟩
   rw [additional, Finset.card_image_of_injective _ hinj]
   decide +kernel
 
 /-- Distinct witness count on the two-point blowup after the positive-plane pair proofs. -/
-theorem card_twoBlowups : twoBlowups.card = 1235 := by
+theorem card_twoBlowups : twoBlowups.card = 1267 := by
   rw [twoBlowups, Finset.card_union_of_disjoint disjoint,
     BlowupRulingSingletonBenchmark.card_twoBlowups, counts.2]
 
@@ -149,8 +154,9 @@ theorem twoBlowups_checked {q : SurfaceQuery .blowupTwo} (hq : q ∈ twoBlowups)
   · exact BlowupRulingSingletonBenchmark.twoBlowups_checked h
   · obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp h
     refine ⟨(frame j).1, values j, ?_⟩
-    rcases Finset.mem_union.mp (Finset.mem_filter.mp hj).1 with hp | hr
-    · exact verified_accepted hp
-    · exact ruling_divisor_point_accepted hr
+    rcases Finset.mem_union.mp (Finset.mem_filter.mp hj).1 with hp | hs
+    · exact (Finset.mem_union.mp hp).elim verified_accepted ruling_divisor_point_accepted
+    · obtain ⟨k, _, rfl⟩ := Finset.mem_image.mp hs
+      exact .mixed (BlowupTwoDoubleLinePairs.interior_certified k).1
 
 end AxiomaticGW.GKM.BlowupPositivePlaneEnergyTwoBenchmark

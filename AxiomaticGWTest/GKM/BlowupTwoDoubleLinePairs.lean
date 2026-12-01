@@ -1,4 +1,4 @@
-import AxiomaticGW.GKM.Fixtures.BlowupTwoDoubleLinePointPairReplay
+import AxiomaticGW.GKM.Fixtures.BlowupTwoDoubleLineInteriorReplay
 
 /-! # Marked reconstruction and signed localization controls on 2L -/
 
@@ -21,6 +21,18 @@ theorem signed_square :
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
   rw [field_comparison, show sign (requests 8) = -1 by decide +kernel, Rat.cast_neg,
     Rat.cast_one, neg_one_mul]
+
+/-- Moving one cotangent power from the hyperplane to the unit changes the reconstructed
+value. The last assertion checks the sign against the unsigned localization control. -/
+theorem unit_hyperplane_squares :
+    let q : SurfaceQuery .blowupTwo := ⟨2, ![0, 0, 2], [⟨.unit, 2⟩, ⟨.hyperplane, 2⟩]⟩
+    let q' : SurfaceQuery .blowupTwo := ⟨2, ![0, 0, 2], [⟨.unit, 3⟩, ⟨.hyperplane, 1⟩]⟩
+    queryValue? 0 q = some (-3/80) ∧ queryValue? 0 q' = some (-37/1920) ∧
+      queryValue? 0 q ≠ some (3/80) := by
+  refine ⟨(interior_certified 2).1, (interior_certified 3).1, ?_⟩
+  change queryValue? 0 (requests 8) ≠ some (3/80)
+  rw [show queryValue? 0 (requests 8) = some (-3/80) from (interior_certified 2).1]
+  decide +kernel
 
 /-- The H/point product is an original mixed descendant at 2L in either order. -/
 theorem point_product (last : Bool) :

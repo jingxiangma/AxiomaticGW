@@ -31,7 +31,7 @@ class ZeroDivisorFrames(unittest.TestCase):
         return (ROOT / "environments" / REPORTS[target]).read_bytes()
 
     def test_exact_held_frames(self):
-        for target, size in (("X1", 20),):
+        for target, size in (("X1", 20), ("X2", 180)):
             with self.subTest(target=target):
                 raw = self.report(target)
                 source = (ROOT / "AxiomaticGW/GKM/Fixtures" / (FRAMES[target][1] + ".lean"))
@@ -116,7 +116,7 @@ class ZeroDivisorFrames(unittest.TestCase):
         self.assertEqual(read_partial(encoded(incoming), "X2")[1], read_partial(raw, "X2")[1])
 
     def test_missing_ordered_request(self):
-        for target in ("X1",):
+        for target in FRAMES:
             with self.subTest(target=target):
                 report = json.loads(self.report(target))
                 report["cases"][0] = report["cases"][-1]

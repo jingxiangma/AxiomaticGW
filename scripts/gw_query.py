@@ -363,10 +363,10 @@ def select(q, surface, energy):
         if q["target"] == "X2" and energy == 2 and beta[2] > 0 and len(marks) == 2:
             marked = any((label == "unit" and k <= 1) or (label not in ("pt", "unit") and k == 0)
                          for label, k in marks)
-            strict_line_point = beta == [0, 0, 2] and sum(label == "pt" for label, _ in marks) == 1
+            strict_line = beta == [0, 0, 2] and any(label != "pt" for label, _ in marks)
             ruling_divisor_point = beta[2] == 1 and any(label == "pt" for label, _ in marks) and any(
                 label in ("H", "E1", "E2") for label, _ in marks)
-            if marked or strict_line_point or ruling_divisor_point:
+            if marked or strict_line or ruling_divisor_point:
                 from gkm_bl2_positive_plane_energy_two import REQUESTS
                 ordered = (tuple(beta), tuple(k for _, k in marks), tuple(label for label, _ in marks))
                 row = REQUESTS["pairs"]["X2"].index(ordered)
@@ -380,9 +380,10 @@ def select(q, surface, energy):
                                              fixture, row, "ruling divisor and point interior",
                                              witness=f"{fixture}.ruling_divisor_point_accepted "
                                                      f"(n := {row}) (by decide +kernel)")
-                return checked_row_route("GKM.Fixtures.BlowupTwoPositivePlaneEnergyTwoCoverage",
-                                         fixture, row, "strict-line interior point pair",
-                                         witness=f"{fixture}.verified_accepted (j := {row}) (by decide +kernel)")
+                strict_fixture = "GKM.BlowupTwoDoubleLinePairs"
+                return checked_row_route("GKM.Fixtures.BlowupTwoDoubleLineInteriorReplay",
+                                         strict_fixture, row, "double strict-line interior pair",
+                                         witness=f"({strict_fixture}.certified (i := {row}) (by decide +kernel)).1")
         if energy <= bound:
             if q["target"] == "X1" and energy == 3:
                 module, table, accepted = ("Surfaces.Fixtures.F1PlaneLineL24Replay",
@@ -543,27 +544,38 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
     beta = ", ".join(str(n) for n in query["class"])
     marks = ", ".join(f"⟨{LABELS[s]}, {p}⟩" for s, p in query["insertions"])
     imports = f"import AxiomaticGW.{route.module}\n"
+    evaluator_imports = imports
     if incoming is not None:
         comparison_module = binding[0] if binding is not None else "GKM.EquivariantCoefficients"
         if comparison_module != route.module:
             imports += f"import AxiomaticGW.{comparison_module}\n"
+    elliptic_graph = incoming is not None and (
+        "elliptic_classical_row" in incoming or "elliptic_primitive_row" in incoming)
+    if incoming is not None and "elliptic_primitive_row" in incoming:
+        imports += "import AxiomaticGW.GKM.Fixtures.PrimitiveEllipticGeometry\n"
+    if incoming is not None and "elliptic_classical_row" in incoming:
+        imports += "import AxiomaticGW.GKM.Fixtures.EllipticClassicalGeometry\n"
+    if incoming is not None and "four_point_basis_row" in incoming:
+        imports += "import AxiomaticGW.GKM.Fixtures.PrimitiveFourPointClass\n"
     if empty_graph:
         imports += "import AxiomaticGW.GKM.Fixtures.BlowupTwoExceptionalGraphSupport\n"
     if insertion_proof:
         imports += "import AxiomaticGW.GKM.Fixtures.ExceptionalMarkedGraphSupport\n"
     if ((route.canonical_state or "queryValueWith?" in route.candidate)
             and route.module != "Surfaces.GenusTwoBlowupReconstruction"):
-        imports += "import AxiomaticGW.Surfaces.GenusTwoBlowupReconstruction\n"
+        reduction = "import AxiomaticGW.Surfaces.GenusTwoBlowupReconstruction\n"
         if "queryValueWith?" in route.candidate:
-            imports += "import AxiomaticGW.Surfaces.GenusTwoBlowupQueryCertificate\n"
+            reduction += "import AxiomaticGW.Surfaces.GenusTwoBlowupQueryCertificate\n"
+        imports += reduction
+        evaluator_imports += reduction
     if route.interpretation.startswith("SurfaceGenusTwoBlowupDescendantReconstruction."):
         imports += "import AxiomaticGW.Surfaces.GenusTwoBlowupDescendantReconstruction\n"
-    head = (imports + "\n" +
-            f"namespace {name}\n\n/-- Requested genus, effective class and ordered descendants. -/\n"
-            f"def request : SurfaceQuery .{surface} := ⟨{query['genus']}, ![{beta}], [{marks}]⟩\n\n")
+    request_source = (f"\nnamespace {name}\n\n/-- Requested genus, effective class and ordered descendants. -/\n"
+                      f"def request : SurfaceQuery .{surface} := ⟨{query['genus']}, ![{beta}], [{marks}]⟩\n\n")
+    head = imports + request_source
     with tempfile.TemporaryDirectory(prefix="gw-query-") as d:
         folder = Path(d)
-        output = lean(head + f"#eval IO.println (match ({route.candidate} : Option ℚ) with\n"
+        output = lean(evaluator_imports + request_source + f"#eval IO.println (match ({route.candidate} : Option ℚ) with\n"
                       '  | none => "GW_NONE"\n  | some x => s!"GW_RAT {x.num} {x.den}")\n'
                       f"end {name}\n", folder, timeout)
         values = re.findall(r"^GW_RAT (-?\d+) ([1-9]\d*)$", output, re.M)
@@ -607,6 +619,14 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
                     audited.append(name + ".equivariant_grading")
             if binding is not None:
                 audited.append(name + ".equivariant_comparison")
+            if "elliptic_primitive_row" in incoming:
+                audited.append(name + ".diagonal_calibration")
+                if incoming["elliptic_primitive_row"]["power"]:
+                    audited.append(name + ".geometric_descendant_comparison")
+            if elliptic_graph:
+                audited.append(name + ".graph_degree")
+            if "four_point_basis_row" in incoming or elliptic_graph:
+                audited.extend([name + ".packet_binding", name + ".graph_class"])
             if "double_exceptional_comparison_row" in incoming:
                 audited.append(name + ".exceptional_surface_comparison")
         if empty_graph:
@@ -642,6 +662,14 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
                 result["equivariant_grading_theorem"] = name + ".equivariant_grading"
         if binding is not None:
             result["equivariant_comparison_theorem"] = name + ".equivariant_comparison"
+        if "elliptic_primitive_row" in incoming:
+            result["diagonal_calibration_theorem"] = name + ".diagonal_calibration"
+            if incoming["elliptic_primitive_row"]["power"]:
+                result["equivariant_descendant_theorem"] = name + ".geometric_descendant_comparison"
+        if elliptic_graph:
+            result["graph_degree_theorem"] = name + ".graph_degree"
+        if "four_point_basis_row" in incoming or elliptic_graph:
+            result["graph_class_theorem"] = name + ".graph_class"
         if "double_exceptional_comparison_row" in incoming:
             result["exceptional_surface_comparison_theorem"] = name + ".exceptional_surface_comparison"
     if empty_graph:

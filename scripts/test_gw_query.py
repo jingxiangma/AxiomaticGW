@@ -307,6 +307,26 @@ class ResearchQuery(unittest.TestCase):
                 self.assertEqual(result["geometric_interpretation"], f"AxiomaticGW.{law}")
                 self.assertIn(result["geometric_theorem"], result["axioms"])
 
+    def test_complete_two_blowup_divisor_comparison(self):
+        query = {"target": "X2", "genus": 2, "class": [2, 0, 2],
+                 "insertions": [["H", 5], ["E1", 0]]}
+        packet = ROOT / "environments/gkm-zero-divisor-bl2.json"
+        result, source = reconstruct(query, gkm_report=packet)
+        self.assertEqual(result["ordinary_rational"], [0, 1])
+        self.assertEqual(result["geometric_seed_hypotheses"], {})
+        self.assertEqual(result["gkm_comparison"]["zero_divisor_row"], {"target": "X2", "index": 126})
+        self.assertIn("GKM.BlowupTwoZeroDivisorPairs.requests 126", source)
+        self.assertIn(result["equivariant_comparison_theorem"], result["axioms"])
+        changed = json.loads(packet.read_bytes())
+        row = next(c for c in changed["cases"] if
+                   c["class"] == [2, 0, 2] and c["powers"] == [5, 0] and c["labels"] == ["H", "E1"])
+        row["equivariant"]["numerator"] = [[[1, 0], [1, 1]]]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "changed.json"
+            path.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "Lean did not certify the query"):
+                reconstruct(query, gkm_report=path)
+
     def test_exceptional_marked_graph_comparison(self):
         packet = ROOT / "environments/gkm-genus-two-energy-one.json"
         for surface, beta, label, power in (("X1", [1, 0], "pt", 1), ("X2", [1, 0, 0], "E2", 2)):
@@ -539,7 +559,80 @@ class ResearchQuery(unittest.TestCase):
         result, proof = reconstruct(query, gkm_report=packet)
         self.assertEqual(result["ordinary_rational"], [0, 1])
         self.assertEqual(result["gkm_comparison"]["positive_plane_row"], {"frame": "pairs", "index": 83})
-        self.assertIn("verified_accepted (j := 83)", proof)
+        self.assertIn("BlowupTwoDoubleLinePairs.certified (i := 83)", proof)
+        self.assertIn(result["geometric_theorem"], result["axioms"])
+
+    def test_elliptic_classical_graph_degree(self):
+        packet = ROOT / "environments/gkm-elliptic-classical.json"
+        cases = [("X0", [0], "H", 0, [-1, 8]), ("X2", [0, 0, 0], "E2", 1, [0, 1])]
+        for target, curve, label, power, ordinary in cases:
+            with self.subTest(target=target, label=label, power=power):
+                query = {"target": target, "genus": 1, "class": curve, "insertions": [[label, power]]}
+                result, proof = reconstruct(query, gkm_report=packet)
+                self.assertEqual(result["ordinary_rational"], ordinary)
+                for name in ("graph_class_theorem", "graph_degree_theorem", "equivariant_comparison_theorem"):
+                    self.assertIn(result[name], result["axioms"])
+                self.assertIn("classValue_of_admcycles", proof)
+                self.assertIn("degrees_of_graph", proof)
+
+    def test_primitive_elliptic_primary_and_tail(self):
+        packet = ROOT / "environments/gkm-elliptic-primitive.json"
+        cases = [("X0", [1], "pt", 0, [0, 1]), ("X2", [0, 0, 1], "E1", 1, [-1, 12]),
+                 ("X2", [0, 0, 1], "E1", 3, [0, 1])]
+        for target, curve, label, power, ordinary in cases:
+            with self.subTest(target=target, label=label, power=power):
+                query = {"target": target, "genus": 1, "class": curve, "insertions": [[label, power]]}
+                result, proof = reconstruct(query, gkm_report=packet)
+                self.assertEqual(result["ordinary_rational"], ordinary)
+                for field in ("diagonal_calibration_theorem", "graph_class_theorem", "graph_degree_theorem"):
+                    self.assertIn(result[field], result["axioms"])
+                self.assertIn("class_of_admcycles", proof)
+                if power:
+                    self.assertIn(result["equivariant_descendant_theorem"], result["axioms"])
+                self.assertIn({0: "integrate_class", 1: "graph_descendant", 3: "graph_higher"}[power], proof)
+
+    def test_primitive_four_point_graph_class(self):
+        packet = ROOT / "environments/gkm-primitive-four-point-basis.json"
+        query = {"target": "X0", "genus": 0, "class": [1],
+                 "insertions": [["pt", 0], ["H", 0], ["pt", 0], ["H", 0]]}
+        result, proof = reconstruct(query, gkm_report=packet)
+        self.assertEqual(result["ordinary_rational"], [1, 1])
+        row = result["gkm_comparison"]["four_point_basis_row"]
+        self.assertEqual(row["packet_order"], [1, 3, 0, 2])
+        self.assertIn(result["graph_class_theorem"], result["axioms"])
+        self.assertIn("classValue_eq_smul_kappa", proof)
+        with tempfile.TemporaryDirectory() as folder:
+            certificate = Path(folder) / "FourPoint.lean"
+            save_certificate(certificate, proof)
+            replay = replay_lean(certificate)
+            self.assertEqual(replay.returncode, 0, replay.stdout)
+            self.assertEqual(checked_axioms(replay.stdout, result["graph_class_theorem"]),
+                             result["axioms"][result["graph_class_theorem"]])
+
+    def test_primitive_four_point_polynomial(self):
+        packet = ROOT / "environments/gkm-primitive-four-point-basis.json"
+        query = {"target": "X0", "genus": 0, "class": [1], "insertions": [["pt", 0]] * 4}
+        result, _ = reconstruct(query, gkm_report=packet)
+        self.assertEqual(result["ordinary_rational"], [0, 1])
+        self.assertIn(result["graph_class_theorem"], result["axioms"])
+        self.assertEqual(result["gkm_comparison"]["equivariant"]["numerator"],
+                         [[[0, 2], [3, 1]], [[1, 1], [-3, 1]], [[2, 0], [1, 1]]])
+        altered = json.loads(packet.read_bytes())
+        case = next(c for c in altered["cases"] if c["target"] == "X0" and c["labels"] == ["pt"] * 4)
+        case["equivariant"]["numerator"][0][1] = [4, 1]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "changed.json"
+            path.write_text(json.dumps(altered))
+            with self.assertRaisesRegex(ValueError, "Lean did not certify the query"):
+                reconstruct(query, gkm_report=path)
+
+    def test_double_line_point_free_pair(self):
+        packet = ROOT / "environments/gkm-bl2-positive-plane-energy-two-pairs.json"
+        query = {"target": "X2", "genus": 2, "class": [0, 0, 2], "insertions": [["unit", 2], ["unit", 3]]}
+        result, proof = reconstruct(query, gkm_report=packet)
+        self.assertEqual(result["ordinary_rational"], [27, 1280])
+        self.assertEqual(result["gkm_comparison"]["positive_plane_row"], {"frame": "pairs", "index": 2})
+        self.assertIn("BlowupTwoDoubleLinePairs.certified (i := 2)", proof)
         self.assertIn(result["geometric_theorem"], result["axioms"])
 
     def test_unstable_mixed_exceptional_graph_sum(self):

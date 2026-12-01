@@ -78,6 +78,19 @@ theorem submitted_presentation :
 
 def equivariant_fixture(claim):
     """Return the certified module, Lean namespace and index for a known full-field comparison."""
+    if "elliptic_primitive_row" in claim:
+        row = claim["elliptic_primitive_row"]
+        ns = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
+        fixture = f"GKM.PrimitiveEllipticReplay.{ns}.Generator{row['direction']}"
+        return "GKM.Fixtures.PrimitiveEllipticReplay", fixture, row["state"]
+    if "elliptic_classical_row" in claim:
+        row = claim["elliptic_classical_row"]
+        namespace = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
+        return "GKM.Fixtures.EllipticClassicalReplay", f"GKM.EllipticClassicalReplay.{namespace}", row["state"]
+    if "four_point_basis_row" in claim:
+        row = claim["four_point_basis_row"]
+        ns = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
+        return "GKM.Fixtures.PrimitiveFourPointBasisReplay", f"GKM.PrimitiveFourPointBasisReplay.{ns}", row["index"]
     if "positive_plane_row" in claim:
         row = claim["positive_plane_row"]
         ns = "BlowupTwoPositivePlaneEnergyTwo" + row["frame"].capitalize()
@@ -157,6 +170,12 @@ theorem comparison : ({conclusion}) ∧ Specializes gkmFunction {literal} :=
     row = equivariant_fixture(incoming)
     if row is not None:
         _, fixture, i = row
+        if "elliptic_primitive_row" in incoming:
+            return source + primitive_elliptic_source(incoming["elliptic_primitive_row"], fixture, evaluation)
+        if "elliptic_classical_row" in incoming:
+            return source + elliptic_graph_source(incoming["elliptic_classical_row"], fixture, evaluation)
+        if "four_point_basis_row" in incoming:
+            return source + four_point_graph_source(incoming["four_point_basis_row"], fixture, evaluation)
         if "exceptional_cubic" in incoming:
             return source + f"""
 /-- The original full request and both equivariant characters agree with the cubic calculation. -/
@@ -247,6 +266,229 @@ theorem exceptional_surface_comparison :
     return source
 
 
+def elliptic_binding_source(fixture, p, i, expression, accepted, evaluation):
+    """Bind the full one-marked input and compare exact regular fraction representatives."""
+    unfold_input = "fixedInput, " if "fixedInput" in expression else ""
+    return f"""
+/-- The producer and the ordinary reconstruction use the same class and marked state. -/
+theorem packet_binding : request = {fixture}.requests {p} {i} := by decide +kernel
+
+theorem equivariant_comparison : {expression} = gkmFunction := by
+  rw [{unfold_input}{fixture}.{accepted}, {fixture}.equivariant, gkmFunction]
+  have hd : atZero gkmDenominator ≠ 0 := by norm_num [gkmDenominator, {evaluation}]
+  apply (div_eq_div_iff (embed_ne_zero_of_atZero _ ({fixture}.regular {p} {i}))
+    (embed_ne_zero_of_atZero _ hd)).mpr
+  first
+  | rfl
+  | norm_num [{fixture}.numerators, {fixture}.denominators, gkmNumerator, gkmDenominator,
+      map_add, map_mul, map_pow, embed_C, embed_X_zero, embed_X_one] <;> ring
+
+"""
+
+
+def elliptic_graph_source(row, fixture, evaluation):
+    """Bind the elliptic graph, integrated marking power and submitted fraction to one request."""
+    surface = {"X0": ".plane", "X1": ".hirzebruchOne", "X2": ".blowupTwo"}[row["target"]]
+    p, i = row["power"], row["state"]
+    degree = "primary" if p == 0 else "cotangent"
+    part = "1" if p == 0 else "2"
+    insertion = "c" if p == 0 else "P.psi 1 (Fin 1) GenusOnePsi.stableArity 0 * c"
+    binding = elliptic_binding_source(fixture, p, i, f"{degree} {surface} fixedInput",
+                                     degree + "_accepted", evaluation)
+    return f"""
+open GKM.EllipticClassicalReplay
+open GKM.EllipticClassicalDiagonal (classValue diagonal)
+open GKM.BlowupQuantumIdempotents (Index)
+
+noncomputable def fixedInput : Index {surface} → Coefficient :=
+  (GKM.EquivariantCalibrationReplay.request {surface}).restrictions.col {i}
+
+{binding}
+private abbrev ellipticClassDerivation {{C : StableCurveCohomology Coefficient}}
+    {{I : StableCurveIntegration C}} (U : ForgetfulPushforward C I)
+    (N : NonseparatingPushforward C I) (P : PsiClasses C) :=
+  GKM.EllipticClassicalDiagonal.classValue_of_admcycles {surface} U N P fixedInput
+
+/-- The graph class for this state equals the two tangent Hodge factors under the
+original two relation rows and the marking and gluing laws. -/
+theorem graph_class : type_of% @ellipticClassDerivation := @ellipticClassDerivation
+
+/-- Integrating the same class with the requested marking gives the submitted function. -/
+theorem graph_degree {{C : StableCurveCohomology Coefficient}} {{I : StableCurveIntegration C}}
+    (U : ForgetfulPushforward C I) (N : NonseparatingPushforward C I) (P : PsiClasses C)
+    (hk : P.kappa U 1 (Fin 1) GenusOnePsi.stableArity 1 = P.psi 1 (Fin 1) GenusOnePsi.stableArity 0)
+    (hp : P.psi 1 (Fin 1) GenusOnePsi.stableArity 0 =
+      (1 / 24 : Coefficient) • N.push 0 (Fin 1) GenusOnePsi.stableArity 1)
+    (vol : I.integrate 0 (Option (Option (Fin 1)))
+      (StableArity.double_option_iff.mpr GenusOnePsi.stableArity) 1 = 1) :
+    let c := classValue {surface} U N P (diagonal {surface}) fixedInput
+    I.integrate 1 (Fin 1) GenusOnePsi.stableArity ({insertion}) = gkmFunction :=
+  ((degrees_of_graph {surface} U N P fixedInput hk hp vol).{part}).trans equivariant_comparison
+"""
+
+
+def primitive_elliptic_source(row, fixture, evaluation):
+    surface = {"X0": ".plane", "X1": ".hirzebruchOne", "X2": ".blowupTwo"}[row["target"]]
+    d, p, i = row["direction"], row["power"], row["state"]
+    graph = f"classValue {surface} {d} F N P 0 fixedInput"
+    if p == 0:
+        expression = f"primary {surface} {d} 0 fixedInput"
+        integrated = f"I.integrate 1 (Fin 1) GenusOnePsi.stableArity ({graph})"
+        equality = f"integrate_class {surface} {d} F N P 0 fixedInput hk hp vol"
+        accepted = "primary_accepted"
+    elif p == 1:
+        expression = f"descendant {surface} {d} {i}"
+        integrated = f"""I.integrate 1 (Fin 1) GenusOnePsi.stableArity (({graph}) *
+        P.psi 1 (Fin 1) GenusOnePsi.stableArity 0) +
+      I.integrate 1 (Fin 1) GenusOnePsi.stableArity
+        (GKM.EllipticClassicalDiagonal.classValue {surface} F N P
+          (GKM.EllipticClassicalDiagonal.diagonal {surface})
+          ((GKM.EquivariantCalibrationReplay.request {surface}).restrictions *ᵥ
+            (GKM.SemisimpleCalibration.raised {surface} 0 {d}).col {i}))"""
+        equality = f"graph_descendant (X := SurfaceTarget{surface}) {d} F N P {i} hk hp vol"
+        accepted = "descendant_accepted"
+    else:
+        expression = f"higher {surface} {d} {p-2} {i}"
+        integrated = f"""let c := fun k : Fin 3 ↦ GKM.EllipticClassicalDiagonal.classValue {surface}
+      F N P (GKM.EllipticClassicalDiagonal.diagonal {surface})
+        ((GKM.EquivariantCalibrationReplay.request {surface}).restrictions *ᵥ
+          (GKM.SemisimpleCalibration.raised {surface} k {d}).col {i})
+    I.integrate 1 (Fin 1) GenusOnePsi.stableArity (P.psi 1 (Fin 1) GenusOnePsi.stableArity 0 *
+      c {p-2}) + I.integrate 1 (Fin 1) GenusOnePsi.stableArity (c {p-1})"""
+        equality = f"graph_higher {surface} {d} F N P {p-2} {i} hk hp vol"
+        accepted = "quadratic_accepted" if p == 2 else "cubic_accepted"
+    binding = elliptic_binding_source(fixture, p, i, expression, accepted, evaluation)
+    return f"""
+open GKM.PrimitiveElliptic Matrix
+open GKM.BlowupQuantumIdempotents (Index)
+
+noncomputable def fixedInput : Index {surface} → Coefficient :=
+  (GKM.EquivariantCalibrationReplay.request {surface}).restrictions.col {i}
+{binding}
+private abbrev classDerivation {{C : StableCurveCohomology Coefficient}}
+    {{I : StableCurveIntegration C}} (F : ForgetfulPushforward C I)
+    (N : NonseparatingPushforward C I) (P : PsiClasses C) :=
+  class_of_admcycles (X := SurfaceTarget{surface}) {d} F N P fixedInput
+
+theorem graph_class : type_of% @classDerivation := @classDerivation
+
+/-- The complete native primary basis determines the diagonal in this curve class. -/
+theorem diagonal_calibration : type_of% {fixture}.diagonal_iff := {fixture}.diagonal_iff
+
+/-- Integrate the requested graph, including the positive rational tail for a descendant. -/
+theorem graph_degree {{C : StableCurveCohomology Coefficient}} {{I : StableCurveIntegration C}}
+    (F : ForgetfulPushforward C I) (N : NonseparatingPushforward C I) (P : PsiClasses C)
+    (hk : P.kappa F 1 (Fin 1) GenusOnePsi.stableArity 1 = P.psi 1 (Fin 1) GenusOnePsi.stableArity 0)
+    (hp : P.psi 1 (Fin 1) GenusOnePsi.stableArity 0 =
+      (1 / 24 : Coefficient) • N.push 0 (Fin 1) GenusOnePsi.stableArity 1)
+    (vol : I.integrate 0 (Option (Option (Fin 1)))
+      (StableArity.double_option_iff.mpr GenusOnePsi.stableArity) 1 = 1) :
+    {integrated} = gkmFunction :=
+  ({equality}).trans equivariant_comparison
+""" + primitive_geometric_source(surface, d, p, i)
+
+
+def primitive_geometric_source(surface, d, power, state):
+    """Apply virtual cotangent comparison to the actual GW invariant in this request."""
+    if power == 0:
+        return ""
+    if power == 1:
+        two = f"""∀ i, U.invariant 0 (Fin 2) (generator {surface} {d}) ![0, 0]
+      ![Pi.single i 1, Pi.single {state} 1] = paired {surface} 0 {d} i {state}"""
+        primitive = f"""
+    (hprimitive : Ω.omega 1 (Fin 1) GenusOnePsi.stableArity (generator {surface} {d})
+      (fun _ ↦ Pi.single {state} 1) = classValue {surface} {d} F N P 0 fixedInput)"""
+        proof = f"geometric_descendant (X := SurfaceTarget{surface}) {d} F N P K {state} hk hp vol hmetric htwo hprimitive hclassical"
+    else:
+        low = power - 2
+        two = f"""∀ k ∈ ({{{low}, {low+1}}} : Finset (Fin 3)), ∀ i,
+      U.invariant 0 (Fin 2) (generator {surface} {d}) ![0, k.val]
+        ![Pi.single i 1, Pi.single {state} 1] = paired {surface} k {d} i {state}"""
+        primitive = ""
+        proof = f"geometric_higher {surface} {d} F N P K {low} {state} hk hp vol hmetric htwo hclassical"
+    return f"""
+open GKM.SmallQuantumGeneratorComparison (generator)
+open GKM.EquivariantCalibrationReplay (paired tables)
+
+/-- Under the stated class and virtual intersection inputs, the stable-map
+descendant at the requested curve and state equals the submitted torus function. -/
+theorem geometric_descendant_comparison {{C : StableCurveCohomology Coefficient}}
+    {{I : StableCurveIntegration C}}
+    {{Ω : GromovWittenTheory Coefficient (Index {surface} → Coefficient)
+        (SurfaceTarget{surface}).Curve (SurfaceTarget{surface}).effective C}}
+    {{M : StableMapDescendants Ω}} {{U : UnstableDescendantConventions M I}}
+    {{G : StableMapIntersection U}} {{T : StableMapStabilization G}}
+    (F : ForgetfulPushforward C I) (N : NonseparatingPushforward C I) (P : PsiClasses C)
+    (K : RationalTailIntersection G T P)
+    (hk : P.kappa F 1 (Fin 1) GenusOnePsi.stableArity 1 = P.psi 1 (Fin 1) GenusOnePsi.stableArity 0)
+    (hp : P.psi 1 (Fin 1) GenusOnePsi.stableArity 0 =
+      (1 / 24 : Coefficient) • N.push 0 (Fin 1) GenusOnePsi.stableArity 1)
+    (vol : I.integrate 0 (Option (Option (Fin 1)))
+      (StableArity.double_option_iff.mpr GenusOnePsi.stableArity) 1 = 1)
+    (hmetric : ∀ i a, Ω.pairing.form (Pi.single i 1) a = ((tables {surface}).metric *ᵥ a) i)
+    (htwo : {two}){primitive}
+    (hclassical : ∀ a, Ω.omega 1 (Fin 1) GenusOnePsi.stableArity 0 (fun _ ↦ a) =
+      GKM.EllipticClassicalDiagonal.classValue {surface} F N P (GKM.EllipticClassicalDiagonal.diagonal {surface})
+        ((GKM.EquivariantCalibrationReplay.request {surface}).restrictions *ᵥ a)) :
+    M.invariant I 1 (Fin 1) GenusOnePsi.stableArity (generator {surface} {d}) (fun _ ↦ {power})
+      (fun _ ↦ Pi.single {state} 1) = gkmFunction :=
+  ({proof}).trans equivariant_comparison
+"""
+
+
+def four_point_graph_source(row, fixture, evaluation):
+    """Bind the ordered input, two torus variables and normalized four-point class."""
+    surface = {"X0": ".plane", "X1": ".hirzebruchOne", "X2": ".blowupTwo"}[row["target"]]
+    direction, i = row["direction"], row["index"]
+    order = row["packet_order"]
+    inverse = [order.index(j) for j in range(4)]
+
+    def vector(values):
+        return "![" + ", ".join(map(str, values)) + "]"
+
+    return f"""
+open GKM.BlowupQuantumIdempotents (Index)
+open GKM.PrimitiveFourPoint
+
+def inputStates : Fin 4 → Index {surface} := {vector(row["states"])}
+def packetOrdering : Equiv.Perm (Fin 4) :=
+  ⟨{vector(order)}, {vector(inverse)}, by decide +kernel, by decide +kernel⟩
+noncomputable def fixedInputs (n : Fin 4) :=
+  (GKM.EquivariantCalibrationReplay.request {surface}).restrictions.col (inputStates n)
+
+theorem packet_binding :
+    request = ⟨0, GKM.SmallQuantumGeneratorComparison.generator {surface} {direction},
+      List.ofFn (fun n ↦ ⟨GKM.SmallQuantumGeneratorComparison.state {surface} (inputStates n), 0⟩)⟩ ∧
+    {fixture}.states {i} = inputStates ∘ packetOrdering := by decide +kernel
+
+/-- The submitted character function equals the reconstructed degree for this exact ordering. -/
+theorem equivariant_comparison : ∀ u, degree {surface} {direction} u fixedInputs = gkmFunction := by
+  intro u
+  have hs := {fixture}.accepted {direction} {i} u
+  rw [packet_binding.2] at hs
+  change degree {surface} {direction} u (fixedInputs ∘ packetOrdering) = _ at hs
+  rw [degree_relabel] at hs
+  rw [hs, {fixture}.fraction, gkmFunction]
+  have hd : atZero gkmDenominator ≠ 0 := by norm_num [gkmDenominator, {evaluation}]
+  apply (div_eq_div_iff (embed_ne_zero_of_atZero _ ({fixture}.regular _))
+    (embed_ne_zero_of_atZero _ hd)).mpr
+  first
+  | rfl
+  | norm_num [{fixture}.claim, {fixture}.numerators, {fixture}.denominators, gkmNumerator,
+      gkmDenominator, map_add, map_mul, map_pow, embed_C, embed_X_zero, embed_X_one] <;> ring
+
+/-- The four-point graph action in cohomology under the primitive forgetting and gluing laws. -/
+theorem graph_class {{C : StableCurveCohomology Coefficient}} {{I : StableCurveIntegration C}}
+    {{F : ForgetfulPushforward C I}} {{S : SeparatingPushforward C I}}
+    (Q : ForgetfulSquareCompatibility F S) (N : NonseparatingPushforward C I)
+    (P : PsiClasses C) (K : PsiForgetFormula P) (hK : PsiBoundaryExpansion.TailCompatible K S N)
+    (H : PsiBoundaryExpansion.TailForgetCompatible C) (u : Index {surface} → Coefficient) :
+    classValue P F S {surface} {direction} u fixedInputs = gkmFunction •
+      P.kappa F 0 (Fin 4) WDVV.stableArity 1 := by
+  rw [classValue_eq_smul_kappa Q N P K hK H, equivariant_comparison]
+"""
+
+
 def mixed_exceptional_graph_source(a, b):
     """Check the incoming rational function against empty connected graph support."""
     return f"""
@@ -325,6 +567,8 @@ def incoming_claim(query, raw):
     import gkm_f1_fiber_remaining as fiber
     import gkm_f1_plane_line as f1_line
     import gkm_genus_one_descendants as genus_one
+    import gkm_elliptic_classical as elliptic
+    import gkm_elliptic_primitive as elliptic_primitive
     import gkm_genus_two_degree_zero as degree_zero
     import gkm_genus_two_divisor_pairs as divisor_pairs
     import gkm_genus_two_energy_one as primitive_frame
@@ -333,6 +577,7 @@ def incoming_claim(query, raw):
     import gkm_genus_two_unit_pairs as unit_pairs
     import gkm_genus_zero_descendants as genus_zero
     import gkm_plane_few_markings as plane
+    import gkm_primitive_four_point_basis as four_basis
     import gkm_zero_divisor_pairs as zero_divisors
 
     # Use each held report's original validator, including the independent plane manifest.
@@ -368,6 +613,12 @@ def incoming_claim(query, raw):
         elif kind in divisor_targets:
             report, grouped = read_report(raw, requests=zero_divisors.requests(divisor_targets[kind]),
                                           genus=2, kind=kind)
+        elif kind == elliptic_primitive.KIND:
+            report, grouped = read_report(raw, requests=elliptic_primitive.REQUESTS, genus=1, kind=kind)
+        elif kind == elliptic.KIND:
+            report, grouped = read_report(raw, requests=elliptic.REQUESTS, genus=1, kind=kind)
+        elif kind == four_basis.KIND:
+            report, grouped = read_report(raw, requests=four_basis.REQUESTS, genus=0, kind=kind)
         elif kind in readers:
             report, grouped = readers[kind](raw)
         elif kind in genus_two_frames:
@@ -375,9 +626,23 @@ def incoming_claim(query, raw):
         else:
             raise ValueError("Unsupported GKM descendant report kind")
         beta, powers, labels = frame(query)[query["target"]][0]
+        packet_labels = labels
+        target = query["target"]
+        four_row = None
+        if query["genus"] == 0 and sum(beta) == 1 and powers == (0, 0, 0, 0):
+            from itertools import combinations_with_replacement
+            basis = four_basis.BASIS[target]
+            states = [basis.index(label) for label in labels]
+            packet_order = sorted(range(4), key=states.__getitem__)
+            sorted_labels = tuple(labels[k] for k in packet_order)
+            index = list(combinations_with_replacement(basis, 4)).index(sorted_labels)
+            four_row = {"target": target, "direction": beta.index(1), "index": index,
+                        "states": states, "packet_order": packet_order}
+            if kind == four_basis.KIND:
+                packet_labels = sorted_labels
         matches = [case for case in grouped[query["target"]]
                    if case["genus"] == query["genus"] and tuple(case["class"]) == beta and
-                   tuple(case["powers"]) == powers and tuple(case["labels"]) == labels]
+                   tuple(case["powers"]) == powers and tuple(case["labels"]) == packet_labels]
         if len(matches) != 1:
             raise ValueError("GKM report has no unique row for the requested target, class and markings")
         case = matches[0]
@@ -387,8 +652,15 @@ def incoming_claim(query, raw):
         if original is not None:
             claim["regular_representative"] = claim["equivariant"]
             claim["equivariant"] = original
-        target = query["target"]
+        if four_row is not None:
+            claim["four_point_basis_row"] = four_row
         ordered = (beta, powers, labels)
+        if query["genus"] == 1 and ordered in elliptic_primitive.REQUESTS[target]:
+            claim["elliptic_primitive_row"] = {"target": target, "direction": beta.index(1),
+                                              "state": elliptic.BASIS[target].index(labels[0]), "power": powers[0]}
+        if query["genus"] == 1 and ordered in elliptic.REQUESTS[target]:
+            claim["elliptic_classical_row"] = {"target": target, "state": elliptic.BASIS[target].index(labels[0]),
+                                              "power": powers[0]}
         if (target == "X0" and query["genus"] == 0 and beta == (1,) and labels == ("pt",)):
             claim["plane_line_point_power"] = powers[0]
         elif query["genus"] == 2 and powers == (3,) and (target, beta, labels) in EXCEPTIONAL_CUBICS:
@@ -412,9 +684,8 @@ def incoming_claim(query, raw):
                 if target in zero_divisors.FRAMES:
                     divisor_rows = zero_divisors.requests(target)[target]
                     if ordered in divisor_rows:
-                        if target == "X1":
-                            claim["zero_divisor_row"] = {"target": target, "index": divisor_rows.index(ordered)}
-                        else:
+                        claim["zero_divisor_row"] = {"target": target, "index": divisor_rows.index(ordered)}
+                        if kind == zero_divisors.kind("X2") + ".partial":
                             from gkm_zero_divisor_checkpoints import key, read_partial
                             held = Path(__file__).resolve().parents[1] / "environments/gkm-zero-divisor-bl2-partial.json"
                             _, native_rows = read_partial(held.read_bytes(), target)

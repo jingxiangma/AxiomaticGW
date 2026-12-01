@@ -119,7 +119,8 @@ theorem shared_orbit_binding :
 /-- The other double-loop contraction retains the other ordered edge. -/
 theorem double_orbit_binding :
     LoopSquareRefinements.orbits LoopSquareRefinements.doubleLoop =
-      {LoopSquareRefinements.orbit LoopSquareRefinements.doubleLoop (((0 : Fin 2), 0), ((1 : Fin 2), 0))} := by
+      {LoopSquareRefinements.orbit LoopSquareRefinements.doubleLoop
+        (((0 : Fin 2), 0), ((1 : Fin 2), 0))} := by
   decide +kernel
 
 /-- All four relative branch choices occur, with no additional quotient. -/
