@@ -35,6 +35,17 @@ public import AxiomaticGW.GKM.Fixtures.CurveReplay
 public import AxiomaticGW.GKM.Fixtures.SurfaceFixedGraphSupport
 public import AxiomaticGW.GKM.Fixtures.GenusTwoDegreeZeroReplay
 public import AxiomaticGW.GKM.Fixtures.PlaneGenusTwoLineReplay
+public import AxiomaticGW.GKM.Fixtures.PrimitiveFourPointClass
+public import AxiomaticGW.GKM.Fixtures.EllipticClassicalGeometry
+public import AxiomaticGW.GKM.Fixtures.ClassicalBernoulliEdge
+public import AxiomaticGW.GKM.Fixtures.ClassicalBernoulliTaylor
+public import AxiomaticGW.GKM.Fixtures.PrimitiveEllipticHigher
+public import AxiomaticGW.GKM.Fixtures.PrimitiveEllipticWeights
+public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalQuadratic
+public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalCubic
+public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalQuartic
+public import AxiomaticGW.GKM.Fixtures.PrimitiveCalibrationPowers
+public import AxiomaticGW.GKM.Fixtures.SurfaceCharacterDegrees
 public import AxiomaticGW.GKM.Fixtures.SurfaceReplay
 public import AxiomaticGW.GKM.FixedPointAlgebra
 public import AxiomaticGW.GKM.FixedPointTFT

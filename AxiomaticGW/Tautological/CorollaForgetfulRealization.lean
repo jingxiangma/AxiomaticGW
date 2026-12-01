@@ -57,7 +57,9 @@ theorem source_single (g : ℕ) (S : Type) [Fintype S]
   simp only [Pi.add_apply, zero_add]
   cases t with
   | none => exact (Pi.single_eq_same (M := fun _ : Option S ↦ ℕ) none ((b : ℕ) + 1)).symm
-  | some s => exact (Pi.single_eq_of_ne (M := fun _ : Option S ↦ ℕ) (Option.some_ne_none s) ((b : ℕ) + 1)).symm
+  | some s =>
+    exact (Pi.single_eq_of_ne (M := fun _ : Option S ↦ ℕ) (Option.some_ne_none s)
+      ((b : ℕ) + 1)).symm
 
 end CorollaForgetful
 

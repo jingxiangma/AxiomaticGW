@@ -101,6 +101,56 @@ lake build AxiomaticGW.GKM.Fixtures.GenusTwoOneMarkingReplay
 
 The final command checks the ordinary answers against the surface algorithms. The report carries the incoming numerators, denominators, state labels, powers, and full curve classes. These comparisons share intersection-theoretic inputs with admcycles. The class-valued CohFT comparison and construction of the geometric input laws are separate open requirements. [Exchange conventions and pins](GKMExchange.md)
 
+## A four-point class on the plane
+
+For a degree-one plane curve with four point insertions, save the following as `four.json`.
+
+```json
+{"target":"X0","genus":0,"class":[1],"insertions":[["pt",0],["pt",0],["pt",0],["pt",0]]}
+```
+
+```sh
+lake build AxiomaticGW.GKM.Fixtures.PrimitiveFourPointClass AxiomaticGW.GKM.Fixtures.PrimitiveFourPointBasisReplay
+python3 -B scripts/gw_query.py four.json --gkm-report environments/gkm-primitive-four-point-basis.json --certificate Four.lean
+lake env lean Four.lean
+```
+
+The ordinary invariant is zero. The coefficient of the primitive four-point graph action is $x^2-3xy+3y^2$ in the pinned torus lifts. The certificate's `graph_class` theorem identifies its codimension-one contribution on $\overline{\mathcal M}_{0,4}$ with $(x^2-3xy+3y^2)\kappa_1$ under the named universal-curve and gluing laws. The same command accepts all four-marked primary basis inputs on the six primitive curve classes. The certificate keeps the query order and proves the permutation used to look up the native row. Identifying the graph action with the full stable-map CohFT remains a geometric obligation. [Construction](GKMExchange.md#four-point-classes-at-primitive-curve-degree)
+
+## An elliptic class on the two-point blowup
+
+Save this degree-zero cotangent query as `elliptic.json`.
+
+```json
+{"target":"X2","genus":1,"class":[0,0,0],"insertions":[["E2",1]]}
+```
+
+```sh
+lake build AxiomaticGW.GKM.Fixtures.EllipticClassicalGeometry AxiomaticGW.GKM.Fixtures.EllipticClassicalReplay
+python3 -B scripts/gw_query.py elliptic.json --gkm-report environments/gkm-elliptic-classical.json --certificate Elliptic.lean
+lake env lean Elliptic.lean
+```
+
+The certificate gives an ordinary invariant of zero. Its `graph_class` identifies the classical Hodge graph under the two held curve relations. Its `graph_degree` proves that integrating with the requested cotangent marking gives the incoming function \((y-2x)/24\). Replacing the insertion by \(E_1\) gives \((x+y)/24\). Both certificates retain the marked state in the original toric basis. [Derivation and geometric inputs](GKMExchange.md#the-classical-one-marked-elliptic-class)
+
+## An elliptic descendant on the strict transform of a line
+
+On the two-point blowup, the class `[0,0,1]` is the strict transform of the line through the two blown-up points. Save the following request as `primitive-elliptic.json`.
+
+```json
+{"target":"X2","genus":1,"class":[0,0,1],"insertions":[["E1",1]]}
+```
+
+```sh
+lake build AxiomaticGW.GKM.Fixtures.PrimitiveEllipticGeometry AxiomaticGW.GKM.Fixtures.PrimitiveEllipticReplay
+python3 -B scripts/gw_query.py primitive-elliptic.json --gkm-report environments/gkm-elliptic-primitive.json --certificate PrimitiveElliptic.lean
+lake env lean PrimitiveElliptic.lean
+```
+
+The answer is `-1/12`. Changing only the curve to `[1,0,0]` gives `1/12`. The certificate binds the full class, descendant power and exceptional insertion. Its graph degree sums the elliptic ancestor and the two-point rational tail. Its diagonal calibration uses the complete genus-one primary basis in the chosen class. With the certified inputs and a built checkout the displayed commands work offline. [Primitive elliptic derivation](GKMExchange.md#the-one-marked-elliptic-class-at-primitive-curve-degree)
+
+Changing the insertion power in the strict-line query to three gives the equivariant function \(-x^2/24\), whose ordinary specialization is zero. The exported theorem derives the stable-map comparison from the virtual cotangent and degree-zero class inputs and the two native genus-zero calibration columns. The saved certificate can be checked with `lake env lean environments/gkm-elliptic-primitive-strict-line.lean`. [Standalone cubic descendant proof](../../environments/gkm-elliptic-primitive-strict-line.lean)
+
 ## Replaying the worked examples offline
 
 The saved certificates for the separating boundary, the exceptional curve and the plane quartic replay using Lean and the pinned dependencies. Each contains the exact requested graph coefficients or the ordered surface query. A preinstalled Lean toolchain and mathlib packages at the revisions in the manifest are sufficient. Build the project modules locally, then check the saved files.
@@ -237,7 +287,7 @@ lake env lean Divisor.lean
 
 The divisor equation gives zero. The coefficient of the original singleton is $E_2\cdot(E_2+L)=-1+1=0$. The correction term contains $E_2\smile H=0$. Replacing $E_2$ by $E_1$ leaves the energy and cotangent degrees unchanged, but the intersection coefficient becomes one. The certificate checks the full class and the marked states. [Divisor theorem](../../AxiomaticGW/Surfaces/GenusTwoZeroDivisorPairs.lean) · [Signed-cup and class controls](../../AxiomaticGWTest/Surfaces/GenusTwoZeroDivisorPairs.lean)
 
-For a positive-degree request with no markings, save `{"target":"X0","genus":0,"class":[5],"insertions":[]}` as `empty.json` and run the same query command with `empty.json --certificate Empty.lean`. Its total insertion codimension is zero and its complex virtual dimension is fourteen. The emitted theorem derives zero directly from the surface grading. Both examples report an empty numerical seed list. Adding `--gkm-report environments/gkm-zero-divisor-bl2-partial.json` to the divisor query also compares its full torus rational function after building `AxiomaticGW.GKM.Fixtures.BlowupTwoZeroDivisorPairsPartial`. The snapshot lists each complete native curve class in `coverage.complete_classes`. [Dimension proof](../../AxiomaticGW/Surfaces/DimensionVanishing.lean) · [Native class receipts](../../environments/gkm-zero-divisor-bl2-partial.json)
+For a positive-degree request with no markings, save `{"target":"X0","genus":0,"class":[5],"insertions":[]}` as `empty.json` and run the same query command with `empty.json --certificate Empty.lean`. Its total insertion codimension is zero and its complex virtual dimension is fourteen. The emitted theorem derives zero directly from the surface grading. Both examples report an empty numerical seed list. Adding `--gkm-report environments/gkm-zero-divisor-bl2.json` to the divisor query compares its full torus rational function after building `AxiomaticGW.GKM.Fixtures.BlowupTwoZeroDivisorPairsReplay`. The packet covers all 180 ordered divisor requests in 21 curve classes on the two-point blowup. [Dimension proof](../../AxiomaticGW/Surfaces/DimensionVanishing.lean) · [Native class receipts](../../environments/gkm-zero-divisor-bl2.json)
 
 ## A nonconstant equivariant descendant of a plane line
 
@@ -335,6 +385,20 @@ lake env lean Double.lean
 With $L=H-E_1-E_2$ on the two-point blowup, the five dimension-compatible singleton descendants in class $2L$ have values $13/3840$ for the unit, $-3/320$ for each divisor, and zero for the point. Each answer has an original reconstruction and a full incoming field comparison. The original reconstruction verifies the five singletons on each ruling $E_i+L$ as well. On $E_1+L$, the $E_1$ and $E_2$ insertions give $1/2880$ and $-23/2880$, respectively. These values exchange on $E_2+L$. On both rulings the unit gives $-9/640$, the hyperplane gives $-7/960$ and the point gives $1/240$. The 300-pair archive retains exact ordered references on all three curves. Together with the mixed and doubled exceptional archives, the native index covers all 630 requests at energy two. [Strict-line reconstruction](../../AxiomaticGW/GKM/Fixtures/BlowupTwoDoubleLineReplay.lean) · [Full native index](../../AxiomaticGW/GKM/Fixtures/BlowupTwoEnergyTwoNativeCoverage.lean)
 
 For an ordered pair on $E_1+L$, $\langle\tau_4(1),E_2\rangle=-127/5760$. The divisor intersection is one, so the divisor equation adds the singleton values $-9/640$ and $-23/2880$. The fifty string, dilaton and divisor pairs on each of the three curves have original reconstruction witnesses and independent native field comparisons. The sixteen additional strict-line pairs with one point and a positive cotangent reduction all vanish. [Ruling and marked-pair proofs](../../AxiomaticGW/GKM/Fixtures/BlowupTwoPositivePlaneEnergyTwoReplay.lean) · [Strict-line point pairs](../../AxiomaticGW/GKM/Fixtures/BlowupTwoDoubleLinePointPairReplay.lean)
+
+In class $2L$, the ordered pair $\langle\tau_2(1),\tau_3(1)\rangle_{2,2L}$ gives $27/1280$. Save the following request as `pair.json` and replay it against the native report.
+
+```json
+{"target":"X2","genus":2,"class":[0,0,2],"insertions":[["unit",2],["unit",3]]}
+```
+
+```sh
+lake build AxiomaticGW.GKM.Fixtures.BlowupTwoDoubleLineInteriorReplay
+python3 -B scripts/gw_query.py pair.json --gkm-report environments/gkm-bl2-positive-plane-energy-two-pairs.json --certificate Pair.lean
+lake env lean Pair.lean
+```
+
+The value follows from the original genus-two graph contractions. The certificate also checks both torus characters and regular specialization in ordered row 2 of the 300-pair report. All 32 point-free interior pairs on this class have this comparison. [Original contractions](../../AxiomaticGW/Surfaces/Fixtures/BlowupTwoDoubleLineInterior.lean) · [Native comparison](../../AxiomaticGW/GKM/Fixtures/BlowupTwoDoubleLineInteriorReplay.lean)
 
 On $E_2+L$, the query with $\tau_1(\mathrm{pt}),\tau_1(E_1)$ in that order gives $1/144$ and binds native pair row 193. Replacing $E_1$ with $E_2$ gives zero. The full ruling divisor–point comparison contains 24 ordered requests, including the alternative shape $\tau_2(D),\mathrm{pt}$. Its arithmetic proof checks the signed target graph terms and its field proof checks the specified ruling. [Original graph contractions](../../AxiomaticGW/Surfaces/Fixtures/BlowupTwoRulingDivisorPoint.lean) · [Native row binding](../../AxiomaticGW/GKM/Fixtures/BlowupTwoRulingDivisorPointReplay.lean)
 

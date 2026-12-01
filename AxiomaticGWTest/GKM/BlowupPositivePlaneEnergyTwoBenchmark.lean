@@ -14,7 +14,7 @@ theorem ruling_divisor_correction :
   exact h
 
 /-- The full-coordinate union counts each checked two-point-blowup request once. -/
-example : BlowupPositivePlaneEnergyTwoBenchmark.twoBlowups.card = 1235 :=
+example : BlowupPositivePlaneEnergyTwoBenchmark.twoBlowups.card = 1267 :=
   BlowupPositivePlaneEnergyTwoBenchmark.card_twoBlowups
 
 end AxiomaticGWTest.GKM.BlowupPositivePlaneEnergyTwoBenchmark

@@ -97,6 +97,8 @@ def explore(producer, pin, *, requests=REQUESTS, genus=0,
         basis = {name: target.cohomology_class({p: R(decode(frame["basis_to_fixedpoint"][j][i]))
                                                for j, p in enumerate(points)})
                  for i, name in enumerate(frame["basis"])}
+        if any("c1" in labels for _, _, labels in requests[frame["target"]]):
+            basis["c1"] = target.cohomology_class({p: sum(target.tangent_space_cohom(p)) for p in points})
         maps = StableMapsGKM(target)
         for beta, powers, labels in requests[frame["target"]]:
             codec.require(len(powers) == len(labels), "Mismatched insertion data")
