@@ -14,7 +14,10 @@ namespace AxiomaticGW.GKM.PlaneQuantumPairs
 open EquivariantCoefficients FirstOrderFixedPoints BlowupQuantumIdempotents Matrix
 noncomputable section
 
+/-- Ordered endpoint pairs for the three invariant lines of the plane. -/
 def pairs : Fin 3 → Pair (Fin 3) := ![⟨0,1⟩,⟨0,2⟩,⟨1,2⟩]
+
+/-- Cubic weights of the three endpoint pairs in the line class. -/
 def weights (_d : Fin 1) : Fin 3 → Coefficient :=
   ![-1/(x*y^3*(x-y)), 1/(x^3*y*(x-y)), -1/(x*y*(x-y)^3)]
 
@@ -42,6 +45,7 @@ private theorem source (d : Fin 1) (i j k : Fin 3) :
     simp +decide [Fin.sum_univ_three, factor, covector, SmallQuantumGeneratorData.plane,
       Matrix.cons_val_two] <;> field_simp [x_ne_zero, y_ne_zero, x_sub_y_ne_zero] <;> ring
 
+/-- Certified pair decomposition of the plane's line-class three-point tensor. -/
 def presentation : Presentation .plane where
   request := SurfaceFrames.Plane.request
   tables := SurfaceReplay.Plane.tables

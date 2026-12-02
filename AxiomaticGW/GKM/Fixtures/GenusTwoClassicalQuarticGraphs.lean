@@ -26,6 +26,7 @@ noncomputable section
 
 set_option maxRecDepth 6000
 
+/-- Extract the vertex, marking, flag and symmetry data used in the quartic weight. -/
 def profile (G : DecoratedStableGraph (Fin 1)) : Profile :=
   ⟨List.ofFn (fun v ↦ (G.graph.genus v, G.kappaPower v 1, G.kappaPower v 2,
     G.kappaPower v 3, G.kappaPower v 4)),
@@ -54,9 +55,11 @@ def vertex (b c : Coefficient) : ℕ × ℕ × ℕ × ℕ → Coefficient
   | (1, 0, 1, 0) => b*c
   | _ => 0
 
+/-- Coefficients of the external inverse loop through ψ-degree four. -/
 def leg (b c : Coefficient) (p : ℕ) : Coefficient :=
   if p = 4 then b^4/24+b*c else GenusTwoClassicalCubic.leg b c p
 
+/-- Edge bivector coefficients for ordered flag powers of total ψ-degree at most three. -/
 def flag (e b c : Coefficient) (p : ℕ × ℕ) : Coefficient :=
   match p with
   | (0, 3) | (3, 0) => -(e*(b^4/24+b*c))
@@ -92,6 +95,8 @@ theorem flag_native (p q : ℕ) (hpq : p + q ≤ 3) :
     · exact hc.symm
     · exact (hd.trans hc).symm
 
+/-- The fixed-point input times the vertex, leg and edge factors divided by the
+decorated automorphism order. -/
 def weight (e b c a : Coefficient) (G : Profile) : Coefficient :=
   a * (G.vertices.map (fun v ↦ e⁻¹ * e^v.1 * vertex b c v.2)).prod *
     leg b c G.marking * (G.flags.map (flag e b c)).prod / G.symmetry
@@ -111,6 +116,7 @@ private theorem scalar (q : ℚ) (z : Coefficient) : q • z = (q : Coefficient)
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] (ev : StrataModule 2 (Fin 1) →ₗ[ℚ] V)
 
+/-- The 92 weighted quartic strata at fixed point `i`, evaluated by `ev`. -/
 def graph (a : Index X → Coefficient) : Coefficient ⊗[ℚ] V :=
   ∑ j, weight ((request X).euler i) (diagonal X i) (cubicLog X i) (a i)
     (profile (representative j)) ⊗ₜ[ℚ] ev (StrataModule.basis

@@ -190,6 +190,7 @@ theorem contracted_fibre_genus (G : StableGraphCode (Fin 1))
   rw [contracted_edge_count]
   exact hc.2
 
+/-- An ordered pair of candidate contractions of the same source graph. -/
 abbrev PairCandidate (G : StableGraphCode (Fin 1)) :=
   ContractionCandidate G × ContractionCandidate G
 
@@ -235,6 +236,7 @@ def actContraction {G : StableGraphCode (Fin 1)}
     ContractionCandidate G :=
   (a.2.1 c.1, a.2.2 c.1 c.2)
 
+/-- Apply the same source-graph isomorphism candidate to both contractions. -/
 def actPair {G : StableGraphCode (Fin 1)} (a : StableGraphCode.IsoCandidate G G)
     (p : PairCandidate G) : PairCandidate G :=
   (actContraction a p.1, actContraction a p.2)

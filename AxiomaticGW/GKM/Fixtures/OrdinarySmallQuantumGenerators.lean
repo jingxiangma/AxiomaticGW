@@ -22,6 +22,7 @@ cup product.
 namespace AxiomaticGW.GKM.OrdinarySmallQuantumGenerators
 open SmallQuantumGeneratorComparison
 
+/-- Index of an ordinary surface basis element. -/
 abbrev Index (X : SurfaceTarget) := Fin (X.blowups + 3)
 
 /-- The last basis slot is the point, dual to the first slot (the unit). -/

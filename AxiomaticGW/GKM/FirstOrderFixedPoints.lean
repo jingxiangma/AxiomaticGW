@@ -24,14 +24,19 @@ is the original reciprocal-Euler pairing on the flat fixed-point coordinates.
 namespace AxiomaticGW.GKM.FirstOrderFixedPoints
 
 variable {K I D E : Type*} [Field K] [DecidableEq I] [Fintype E]
-abbrev Scalars (K D : Type*) [Field K] := TrivSqZeroExt K (D → K)
+
+/-- Square-zero extension of the base with one coefficient for each curve direction. -/
+abbrev Scalars (K D : Type*) := TrivSqZeroExt K (D → K)
 
 /-- A positively oriented difference of two point restrictions. Reversing the
 pair and its cubic weight simultaneously preserves the three-point tensor. -/
 structure Pair (I : Type*) where
+  /-- Endpoint whose restriction is subtracted. -/
   left : I
+  /-- Endpoint whose restriction occurs with positive sign. -/
   right : I
 
+/-- The restriction at the right endpoint minus the restriction at the left endpoint. -/
 def Pair.diff (p : Pair I) (a : I → K) : K := a p.right - a p.left
 
 variable (e : I → K) (p : E → Pair I) (w : D → E → K)
@@ -41,14 +46,20 @@ def changeOfBasis (d : D) (a : I → K) (i : I) : K :=
   ∑ t, w d t * (p t).diff a *
     ((if i = (p t).left then e i else 0) + (if i = (p t).right then e i else 0))
 
+/-- Lift point restrictions with every infinitesimal coefficient zero. -/
 abbrev flat (a : I → K) : I → Scalars K D := fun i ↦ TrivSqZeroExt.inl (a i)
+
+/-- The undeformed point restrictions of a square-zero-valued vector. -/
 abbrev constPart (a : I → Scalars K D) : I → K := fun i ↦ (a i).fst
+
+/-- The first-order point restrictions in the curve direction `d`. -/
 abbrev coeff (a : I → Scalars K D) (d : D) : I → K := fun i ↦ (a i).snd d
 
 /-- The invertible change of spectrum, simultaneously in every curve direction. -/
 def spectrum (a : I → Scalars K D) (i : I) : Scalars K D :=
   ⟨(a i).fst, fun d ↦ (a i).snd d + changeOfBasis e p w d (constPart a) i⟩
 
+/-- Return from multiplicative coordinates to the original point restrictions. -/
 def interpolate (a : I → Scalars K D) (i : I) : Scalars K D :=
   ⟨(a i).fst, fun d ↦ (a i).snd d - changeOfBasis e p w d (constPart a) i⟩
 
@@ -102,6 +113,7 @@ theorem spectrum_zero : spectrum e p w 0 = 0 := by
   funext d
   simp [spectrum, constPart, changeOfBasis, Pair.diff]
 
+/-- The coordinate idempotent at `i` transported back to the original point restrictions. -/
 def projector (i : I) : I → Scalars K D := interpolate e p w (Pi.single i 1)
 
 theorem projector_constant (i : I) : constPart (projector e p w i) = Pi.single i 1 := by
@@ -300,6 +312,7 @@ def metric (a b : I → Scalars K D) : Scalars K D :=
   ⟨pairing e (constPart a) (constPart b), fun d ↦
     pairing e (coeff a d) (constPart b) + pairing e (constPart a) (coeff b d)⟩
 
+/-- The scalar-extended reciprocal-Euler pairing of `a` with the unit. -/
 def trace (a : I → Scalars K D) : Scalars K D :=
   ⟨pairing e (constPart a) 1, fun d ↦ pairing e (coeff a d) 1⟩
 

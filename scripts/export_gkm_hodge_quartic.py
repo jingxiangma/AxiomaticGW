@@ -163,9 +163,11 @@ namespace AxiomaticGW.GKM.GenusTwoClassicalQuarticRows
 open AdmcyclesHodgeStrataCandidates RelationCertificate
 
 {os.linesep.join(definitions)}
+/-- Decorated representatives in the exact generating-vector order of admcycles. -/
 def representative : Fin 92 → DecoratedStableGraph (Fin 1) :=
   {multiline(exprs)}
 
+/-- Raw gluing pushforwards of the 92 represented graphs. -/
 def columns : Fin 92 → TautologicalStratum 2 (Fin 1) :=
   {vec(names)}
 
@@ -174,6 +176,7 @@ set_option maxRecDepth 6000 in
 def indices : Fin 252 → Fin 92 :=
   {vec(data["occurrences"])}
 
+/-- Coordinates of λ₂² in the original 92-column frame. -/
 def hodge : Coordinates 92 :=
   {rational_vec(data["hodge"])}
 
@@ -185,6 +188,7 @@ def fourth : Coordinates 92 :=
 def mixed : Coordinates 92 :=
   {rational_vec(data["mixed"])}
 
+/-- Indices of the selected rows in the original unsimplified PPZ relation matrix. -/
 def rowIndices : Fin {len(selected)} → Fin 359 :=
   {vec(selected)}
 
@@ -193,12 +197,15 @@ performing thousands of multiplications by zero during kernel replay. -/
 def entries : Fin 92 → List (Fin {len(selected)} × ℚ) :=
   {columns}
 
+/-- The selected PPZ relation rows reconstructed from the sparse column entries. -/
 def rows (r : Fin {len(selected)}) (j : Fin 92) : ℚ :=
   ((entries j).map fun p ↦ if r = p.1 then p.2 else 0).sum
 
+/-- The PPZ row multipliers for the Hodge coordinates `hodge`. -/
 def hodgeWitness : Certificate {len(selected)} := ⟨
   {weights[0]}⟩
 
+/-- The PPZ row multipliers for the mixed logarithmic coordinates `mixed`. -/
 def mixedWitness : Certificate {len(selected)} := ⟨
   {weights[1]}⟩
 
@@ -231,12 +238,17 @@ theorem fourth_checked : fourth = (3456 : ℚ) • hodge := by funext j; revert 
 
 /-- Genus and all four kappa powers, the marking, the node powers and the decorated symmetry. -/
 structure Profile where
+  /-- The genus and the powers of κ₁ through κ₄ at each vertex, in vertex order. -/
   vertices : List (ℕ × ℕ × ℕ × ℕ × ℕ)
+  /-- The ψ exponent at the external marking. -/
   marking : ℕ
+  /-- The ordered ψ exponents of the two flags of each edge, in edge order. -/
   flags : List (ℕ × ℕ)
+  /-- The order of the decorated graph automorphism group. -/
   symmetry : ℕ
 deriving DecidableEq
 
+/-- The integer decorations and symmetry orders in the 92-column quartic frame. -/
 def profiles : Fin 92 → Profile :=
   {multiline(profiles)}
 

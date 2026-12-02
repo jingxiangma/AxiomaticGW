@@ -30,9 +30,11 @@ def terms : List ℕ → List (List ℕ)
   | [] => [[]]
   | a :: t => (terms t).flatMap (merge · a)
 
+/-- Evaluate a list of kappa indices as the product of their assigned classes. -/
 def value {A : Type*} [CommSemiring A] (k : ℕ → A) (t : List ℕ) : A :=
   (t.map k).prod
 
+/-- Sum the evaluated kappa products, retaining repeated terms with multiplicity. -/
 def polynomial {A : Type*} [CommSemiring A] (k : ℕ → A) (ts : List (List ℕ)) : A :=
   (ts.map (value k)).sum
 

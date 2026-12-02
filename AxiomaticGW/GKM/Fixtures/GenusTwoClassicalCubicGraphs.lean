@@ -22,6 +22,7 @@ open BlowupQuantumIdempotents (Index)
 open EllipticClassicalDiagonal (diagonal tangent)
 noncomputable section
 
+/-- Extract the vertex, marking, flag and symmetry data used in the cubic weight. -/
 def profile (G : DecoratedStableGraph (Fin 1)) : Profile :=
   ⟨List.ofFn (fun v ↦ (G.graph.genus v, G.kappaPower v 1, G.kappaPower v 2, G.kappaPower v 3)),
     G.legPsiPower 0, List.ofFn (fun e ↦ (G.halfEdgePsiPower e 0, G.halfEdgePsiPower e 1)),
@@ -47,6 +48,7 @@ def vertex (b c : Coefficient) : ℕ × ℕ × ℕ → Coefficient
   | (0, 0, 1) => c
   | _ => 0
 
+/-- Coefficients of the external inverse loop through ψ-degree three. -/
 def leg (b c : Coefficient) : ℕ → Coefficient
   | 0 => 1
   | 1 => -b
@@ -54,6 +56,7 @@ def leg (b c : Coefficient) : ℕ → Coefficient
   | 3 => -(b^3/6 + c)
   | _ => 0
 
+/-- Edge bivector coefficients for ordered flag powers of total ψ-degree at most two. -/
 def flag (e b c : Coefficient) : ℕ × ℕ → Coefficient
   | (0,0) => e*b
   | (0,1) | (1,0) => -(e*b^2/2)
@@ -84,6 +87,8 @@ theorem flag_native (p q : ℕ) (hpq : p + q ≤ 2) :
   · exact ((square_flags X i).2.trans (square_flags X i).1).symm
   · exact (mixed_flags X i).symm
 
+/-- The fixed-point input times the vertex, leg and edge factors divided by the
+decorated automorphism order. -/
 def weight (e b c a : Coefficient) (G : Profile) : Coefficient :=
   a * (G.vertices.map (fun v ↦ e⁻¹ * e^v.1 * vertex b c v.2)).prod *
     leg b c G.marking * (G.flags.map (flag e b c)).prod / G.symmetry
@@ -102,6 +107,7 @@ private theorem scalar (q : ℚ) (z : Coefficient) : q • z = (q : Coefficient)
 
 variable {V : Type*} [AddCommGroup V] [Module ℚ V] (ev : StrataModule 2 (Fin 1) →ₗ[ℚ] V)
 
+/-- The 49 weighted cubic strata at fixed point `i`, evaluated by `ev`. -/
 def graph (a : Index X → Coefficient) : Coefficient ⊗[ℚ] V :=
   ∑ j, weight ((request X).euler i) (diagonal X i) (cubicLog X i) (a i)
     (profile (representative j)) ⊗ₜ[ℚ] ev (StrataModule.basis

@@ -31,7 +31,10 @@ namespace AxiomaticGW.GKM.LoopSquareGysin
 open LoopSquareGluing
 open scoped BigOperators TensorProduct
 
+/-- The two branches of the held loop and the old marking. -/
 abbrev SourceLabels := Option (Option (Fin 1))
+
+/-- The four loop branches and the old marking on the double-loop normalization. -/
 abbrev DoubleLabels := Option (Option SourceLabels)
 
 theorem sourceStable : StableArity 1 SourceLabels :=
@@ -81,8 +84,10 @@ theorem pairExchange_old (s : Fin 1) :
 /-- Exchange the gluing and retained branch markings on each ordered component. -/
 def rationalExchange : Equiv.Perm (Option (Fin 2)) := Equiv.swap none (some 0)
 
+/-- Exchange the gluing and retained branch markings on the elliptic component. -/
 def ellipticExchange : Equiv.Perm (Option (Fin 1)) := Equiv.swap none (some 0)
 
+/-- Exchange the two node markings on each component while preserving the old marking. -/
 def componentExchange : Equiv.Perm (Option (Fin 2) ⊕ Option (Fin 1)) :=
   rationalExchange.sumCongr ellipticExchange
 
@@ -162,21 +167,26 @@ universe u
 variable {R : Type u} [CommRing R] [Algebra ℚ R]
   {C : StableCurveCohomology R} {I : StableCurveIntegration C}
 
+/-- Push forward along the held nonseparating boundary gluing. -/
 def outerPush (N : NonseparatingPushforward C I) :
     C.H 1 SourceLabels →ₗ[R] C.H 2 (Fin 1) :=
   N.push 1 (Fin 1) HodgeDegreeOneRealization.stable
 
+/-- Pull back along the held nonseparating boundary gluing. -/
 def outerPull (C : StableCurveCohomology R) :
     C.H 2 (Fin 1) →ₐ[R] C.H 1 SourceLabels :=
   C.nonseparating 1 (Fin 1) HodgeDegreeOneRealization.stable
 
+/-- Exchange the two branches of the held loop on source cohomology. -/
 def branchSwap (C : StableCurveCohomology R) :
     C.H 1 SourceLabels ≃ₐ[R] C.H 1 SourceLabels :=
   C.rename 1 SourceLabels SourceLabels sourceStable sourceStable (swapDoubleOption (Fin 1))
 
+/-- The normal class given by the negative sum of the two branch cotangent classes. -/
 def normalClass (P : PsiClasses C) : C.H 1 SourceLabels :=
   -(P.psi 1 SourceLabels sourceStable none + P.psi 1 SourceLabels sourceStable (some none))
 
+/-- Glue one loop on the rational normalization, preserving the other two branch markings. -/
 def doublePush (N : NonseparatingPushforward C I) :
     C.H 0 DoubleLabels →ₗ[R] C.H 1 SourceLabels :=
   N.push 0 SourceLabels sourceStable
@@ -187,6 +197,7 @@ def doubleOtherPull (C : StableCurveCohomology R) :
   (C.rename 0 DoubleLabels DoubleLabels doubleStable doubleStable pairExchange).toAlgHom.comp
     (C.nonseparating 0 SourceLabels sourceStable)
 
+/-- Glue the rational and elliptic components with retained branch order `i`. -/
 def parallelPush (F : SeparatingPushforward C I) (i : Fin 2) :
     (C.H 0 (Option (Fin 2)) ⊗[R] C.H 1 (Option (Fin 1))) →ₗ[R] C.H 1 SourceLabels :=
   (C.rename 1 (Fin 2 ⊕ Fin 1) SourceLabels (StableArity.separating rationalStable ellipticStable)

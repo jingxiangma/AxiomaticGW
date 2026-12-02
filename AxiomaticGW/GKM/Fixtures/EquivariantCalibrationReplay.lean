@@ -23,31 +23,38 @@ open EquivariantCoefficients Matrix SmallQuantumGeneratorComparison
 open BlowupQuantumIdempotents (Direction Index)
 noncomputable section
 
+/-- Equivariant restrictions and Euler factors used for each surface frame. -/
 def request : (X : SurfaceTarget) → StateSpaceCertificate.Request (X.blowups + 3)
   | .plane => SurfaceFrames.Plane.request
   | .hirzebruchOne => SurfaceFrames.OneBlowup.request
   | .blowupTwo => SurfaceFrames.TwoBlowups.request
 
+/-- Incoming localization tables in the chosen surface basis orders. -/
 def tables : (X : SurfaceTarget) → StateSpaceCertificate.Tables (X.blowups + 3)
   | .plane => SurfaceReplay.Plane.tables
   | .hirzebruchOne => SurfaceReplay.OneBlowup.tables
   | .blowupTwo => SurfaceReplay.TwoBlowups.tables
 
+/-- Equivariant first Chern class in the chosen surface basis. -/
 def c1 : (X : SurfaceTarget) → Index X → Coefficient
   | .plane => EquivariantCalibrationData.Plane.c1 x y
   | .hirzebruchOne => EquivariantCalibrationData.OneBlowup.c1 x y
   | .blowupTwo => EquivariantCalibrationData.TwoBlowups.c1 x y
 
+/-- Anticanonical degree of each primitive effective curve class. -/
 def energy : (X : SurfaceTarget) → Direction X → ℕ
   | .plane => EquivariantCalibrationData.Plane.energy
   | .hirzebruchOne => EquivariantCalibrationData.OneBlowup.energy
   | .blowupTwo => EquivariantCalibrationData.TwoBlowups.energy
 
+/-- Classical equivariant multiplication by the first Chern class. -/
 def cup : (X : SurfaceTarget) → Matrix (Index X) (Index X) Coefficient
   | .plane => EquivariantCalibrationData.Plane.cup x y
   | .hirzebruchOne => EquivariantCalibrationData.OneBlowup.cup x y
   | .blowupTwo => EquivariantCalibrationData.TwoBlowups.cup x y
 
+/-- Incoming paired coefficients indexed by retained cotangent exponent and primitive curve class.
+The attaching node is the row index. -/
 def paired : (X : SurfaceTarget) →
     Fin 3 → Direction X → Matrix (Index X) (Index X) Coefficient
   | .plane => EquivariantCalibrationData.Plane.paired x y

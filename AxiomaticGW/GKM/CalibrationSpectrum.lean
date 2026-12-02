@@ -43,8 +43,11 @@ theorem pull_commutator (V C F G : Matrix I I K) (χ : I → K) (n : K)
 open FirstOrderFixedPoints
 variable {D E : Type*} [Fintype E]
 
+/-- The oriented difference of point restrictions applied to each column of `P`. -/
 def edgeRow (P : Matrix I I K) (p : Pair I) : I → K := fun i ↦ p.diff (P.col i)
 
+/-- The paired two-point form obtained by inserting the divisor `χ` into the
+degree-`d` cubic, expressed in the basis with columns `P`. -/
 def divisorForm (P : Matrix I I K) (p : E → Pair I) (w : D → E → K)
     (d : D) (χ : I → K) : Matrix I I K :=
   ∑ t, (w d t * (p t).diff χ) • vecMulVec (edgeRow P (p t)) (edgeRow P (p t))

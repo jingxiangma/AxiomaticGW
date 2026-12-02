@@ -31,12 +31,17 @@ noncomputable section
 /-- Genus, powers of κ₁ and κ₂ at each vertex, the external ψ exponent,
 both flag exponents at each edge, and the decorated automorphism order. -/
 structure Decorations where
+  /-- The genus and the powers of κ₁ and κ₂ at each vertex, in vertex order. -/
   vertices : List (ℕ × ℕ × ℕ)
+  /-- The ψ exponent at the external marking. -/
   marking : ℕ
+  /-- The ordered ψ exponents of the two flags of each edge, in edge order. -/
   flags : List (ℕ × ℕ)
+  /-- The order of the decorated graph automorphism group. -/
   symmetry : ℕ
 deriving DecidableEq
 
+/-- Extract the decorations and symmetry used in the quadratic weight. -/
 def decorations (G : DecoratedStableGraph (Fin 1)) : Decorations :=
   ⟨List.ofFn (fun v ↦ (G.graph.genus v, G.kappaPower v 1, G.kappaPower v 2)),
     G.legPsiPower 0, List.ofFn (fun e ↦ (G.halfEdgePsiPower e 0, G.halfEdgePsiPower e 1)),

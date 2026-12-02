@@ -747,6 +747,7 @@ theorem rawGraphTop91Codimension : rawGraphTop91.codimension = 4 := by
     DecoratedStableGraph.toDecoration_codimension]
   decide +kernel
 
+/-- Decorated representatives in the exact generating-vector order of admcycles. -/
 def representative : Fin 92 → DecoratedStableGraph (Fin 1) :=
   ![
     DecoratedStableGraph.toDecoration rawIncidence0Candidate
@@ -934,6 +935,7 @@ def representative : Fin 92 → DecoratedStableGraph (Fin 1) :=
     DecoratedStableGraph.toDecoration rawIncidenceTop91Candidate
       rawIncidenceTop91Valid rawGraphTop91Exponents]
 
+/-- Raw gluing pushforwards of the 92 represented graphs. -/
 def columns : Fin 92 → TautologicalStratum 2 (Fin 1) :=
   ![rawGraphTop0, rawGraphTop1, rawGraphTop2, rawGraphTop3, rawGraph372, rawGraphTop5,
       rawGraphTop6, rawGraph210, rawGraphTop8, rawGraph268, rawGraph209, rawGraph371,
@@ -970,6 +972,7 @@ def indices : Fin 252 → Fin 92 :=
       89, 90, 78, 71, 77, 77, 76, 64, 63, 56, 64, 63, 28, 50, 56, 36, 91, 89, 91, 89,
       89, 82, 82, 77, 77, 75, 77, 77, 75, 11, 4]
 
+/-- Coordinates of λ₂² in the original 92-column frame. -/
 def hodge : Coordinates 92 :=
   ![0, 0, 0, 0, (1 / 82944), 0, 0, (-1 / 20736), 0, (1 / 13824), (-1 / 20736),
       (1 / 82944), 0, (1 / 6912), (-1 / 3456), (-1 / 6912), (1 / 6912), (1 / 6912),
@@ -1008,6 +1011,7 @@ def mixed : Coordinates 92 :=
       (-1 / 2), 0, 0, 0, 0, 0, 0, 0, 0, (1 / 2), (-1 / 4), 0, 0, 0, 0, 0, 0, 0, 0, 0,
       0, 0, 0, 0, 0, 0, 0]
 
+/-- Indices of the selected rows in the original unsimplified PPZ relation matrix. -/
 def rowIndices : Fin 82 → Fin 359 :=
   ![0, 2, 7, 19, 21, 27, 30, 64, 71, 76, 78, 87, 98, 102, 113, 115, 116, 117, 118, 119,
       120, 121, 122, 123, 124, 126, 168, 173, 174, 175, 176, 177, 178, 187, 203, 206,
@@ -1129,9 +1133,11 @@ def entries : Fin 92 → List (Fin 82 × ℚ) :=
       (80, (27 / 4)), (81, (-45 / 4))],
     [(74, -3)]]
 
+/-- The selected PPZ relation rows reconstructed from the sparse column entries. -/
 def rows (r : Fin 82) (j : Fin 92) : ℚ :=
   ((entries j).map fun p ↦ if r = p.1 then p.2 else 0).sum
 
+/-- The PPZ row multipliers for the Hodge coordinates `hodge`. -/
 def hodgeWitness : Certificate 82 := ⟨
   ![(-1 / 2488320), (1 / 829440), (-1 / 414720), (-1 / 829440), (1 / 414720),
       (-1 / 829440), (1 / 2488320), 0, 0, (-7 / 2073600), (7 / 1036800), 0,
@@ -1152,6 +1158,7 @@ def hodgeWitness : Certificate 82 := ⟨
       (-1 / 54000), (-41 / 2160000), (1 / 27000), (-373 / 10368000),
       (-5009 / 155520000)]⟩
 
+/-- The PPZ row multipliers for the mixed logarithmic coordinates `mixed`. -/
 def mixedWitness : Certificate 82 := ⟨
   ![(-1 / 30), 0, 0, 0, 0, 0, (1 / 30), (1 / 30), (-1 / 30), 0, 0, (1 / 30), (-1 / 30),
       0, (-2 / 15), (1 / 3), (-1 / 6), (-1 / 30), (1 / 30), (2 / 15), (7 / 6),
@@ -1192,12 +1199,17 @@ theorem fourth_checked : fourth = (3456 : ℚ) • hodge := by funext j; revert 
 
 /-- Genus and all four kappa powers, the marking, the node powers and the decorated symmetry. -/
 structure Profile where
+  /-- The genus and the powers of κ₁ through κ₄ at each vertex, in vertex order. -/
   vertices : List (ℕ × ℕ × ℕ × ℕ × ℕ)
+  /-- The ψ exponent at the external marking. -/
   marking : ℕ
+  /-- The ordered ψ exponents of the two flags of each edge, in edge order. -/
   flags : List (ℕ × ℕ)
+  /-- The order of the decorated graph automorphism group. -/
   symmetry : ℕ
 deriving DecidableEq
 
+/-- The integer decorations and symmetry orders in the 92-column quartic frame. -/
 def profiles : Fin 92 → Profile :=
   ![
     ⟨[(2, 0, 0, 0, 1)], 0, [], 1⟩,
