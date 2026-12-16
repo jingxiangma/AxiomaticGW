@@ -200,6 +200,34 @@ def inverseMetric (u v : R) : Matrix (Fin 4) (Fin 4) R :=
 def paired (u v : R) : Fin 4 → Matrix (Fin 4) (Fin 4) R :=
   fun r i j ↦ value u v (endpointIndex r i j)
 
+/-- Native requests at twice the exceptional class in inverse-loop order. -/
+def doubleRequest : Fin 3 → (Fin 2 → ℕ) × ℕ :=
+  ![(![2, 0], 1),
+    (![2, 0], 2),
+    (![2, 0], 3)]
+
+/-- Paired primary coefficient with the attaching node on the row. -/
+def doublePrimary (u v : R) : Matrix (Fin 4) (Fin 4) R :=
+  ![![value u v 2, value u v 2, value u v 2, value u v 2],
+    ![value u v 2, value u v 2, value u v 2, value u v 2],
+    ![value u v 2, value u v 2, value u v 2, value u v 2],
+    ![value u v 2, value u v 2, value u v 2, value u v 2]]
+
+/-- Native raised operators at the three requests, with output on the row. -/
+def doubleRaised (u v : R) : Fin 3 → Matrix (Fin 4) (Fin 4) R :=
+  ![![![0, 0, 0, 0],
+      ![0, 0, 0, 0],
+      ![0, 0, 0, 0],
+      ![0, 0, 0, 0]],
+    ![![0, 0, 0, 0],
+      ![0, 0, 0, 0],
+      ![0, 0, (1/2), 0],
+      ![0, 0, 0, 0]],
+    ![![0, 0, (1/4)*u*v, 0],
+      ![0, 0, (1/4)*v, 0],
+      ![(3/4), 0, 0, 0],
+      ![0, 0, (1/4), 0]]]
+
 end OneBlowup
 
 namespace TwoBlowups

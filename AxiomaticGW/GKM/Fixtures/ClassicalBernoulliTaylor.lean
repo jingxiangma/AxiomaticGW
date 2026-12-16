@@ -40,6 +40,17 @@ def taylor (u v : K) (n : ℕ) : K :=
 
 end
 
+/-- Multiplication by the total Euler power clears one inverse-weight monomial. -/
+theorem clear_inverse_monomial {K : Type*} [Field K] (u v c : K) (hu : u ≠ 0) (hv : v ≠ 0)
+    (p q : ℕ) :
+    (c * u⁻¹ ^ p * v⁻¹ ^ q) * (u * v) ^ (p + q) = c * u ^ q * v ^ p := by
+  calc
+    _ = ((u ^ p)⁻¹ * u ^ p) * ((v ^ q)⁻¹ * v ^ q) * (c * u ^ q * v ^ p) := by
+      simp only [mul_pow, pow_add, inv_pow]
+      ac_rfl
+    _ = _ := by rw [inv_mul_cancel₀ (pow_ne_zero p hu), inv_mul_cancel₀ (pow_ne_zero q hv),
+      one_mul, one_mul]
+
 variable (Y : SurfaceTarget) (i : Index Y)
 
 private theorem powerWeight_eq (k n : ℕ) :
@@ -74,6 +85,29 @@ theorem taylor_eq (n : ℕ) :
     apply hk
     change coeff k (exp Coefficient) • coeff n (logarithm Y i ^ k) = 0
     rw [h0, smul_zero]
+
+/-- Compare a submitted fraction with a Taylor entry using a polynomial identity after
+clearing the Euler weight. The submitted denominator may be any nonzero representative. -/
+theorem entry_eq_of_cross_mul (n : ℕ) (a b P : Coefficient) (hb : b ≠ 0)
+    (hT : taylor (tangent Y i 0) (tangent Y i 1) n *
+      (tangent Y i 0 * tangent Y i 1) ^ n = P)
+    (hP : a * (tangent Y i 0 * tangent Y i 1) ^ n = P * b) :
+    a / b = coeff n (entry Y i) := by
+  have hE := pow_ne_zero n (mul_ne_zero (EllipticClassicalDiagonal.tangent_ne_zero Y i 0)
+    (EllipticClassicalDiagonal.tangent_ne_zero Y i 1))
+  calc
+    a / b = P / (tangent Y i 0 * tangent Y i 1) ^ n := (div_eq_div_iff hb hE).mpr hP
+    _ = taylor (tangent Y i 0) (tangent Y i 1) n := (div_eq_iff hE).mpr hT.symm
+    _ = coeff n (entry Y i) := taylor_eq Y i n
+
+/-- The shift and parameter reversal determine the complete classical flat-unit translation
+from the diagonal Taylor entries of the positive loop. -/
+theorem translation_coeff_succ (n : ℕ) :
+    coeff (n + 1) (translation Y i) =
+      (if n = 0 then 1 else 0) - (-1 : Coefficient) ^ n * coeff n (entry Y i) := by
+  rw [translation, coeff_succ_X_mul, map_sub, coeff_one]
+  change _ - coeff n (rescale (-1 : Coefficient) _) = _
+  rw [coeff_rescale]
 
 /-- At the first genuinely cubic logarithm term the cotangent convention changes
 the negative Bernoulli number into a positive inverse-cube contribution. -/

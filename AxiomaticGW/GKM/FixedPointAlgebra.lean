@@ -25,7 +25,7 @@ namespace AxiomaticGW.GKM.FixedPointAlgebra
 
 open scoped BigOperators
 
-variable {K ι : Type*} [Field K] [Fintype ι]
+variable {K ι : Type*} [CommRing K] [Fintype ι]
 
 /-- Exact localization trace with inverse Euler weights. -/
 noncomputable def counit (euler : ι → Kˣ) : (ι → K) →ₗ[K] K :=
@@ -63,19 +63,18 @@ theorem tracePairing_single_right (euler : ι → Kˣ) (a : ι → K) (i : ι) :
 noncomputable def algebra (euler : ι → Kˣ) : CommFrobeniusAlgebra K (ι → K) where
   counit := counit euler
   isPerfPair := by
-    have hinj : Function.Injective (tracePairing (counit euler)) := by
-      intro a b h
+    apply LinearMap.IsPerfPair.of_bijective
+    constructor
+    · intro a b h
       ext i
       have hi := DFunLike.congr_fun h (Pi.single i 1)
       rw [tracePairing_single_right, tracePairing_single_right] at hi
-      exact mul_left_cancel₀ (Units.ne_zero ((euler i)⁻¹)) hi
-    apply LinearMap.IsPerfPair.of_injective hinj
-    intro a b h
-    apply hinj
-    apply LinearMap.ext
-    intro x
-    have hx := DFunLike.congr_fun h x
-    simpa only [LinearMap.flip_apply, tracePairing_apply, mul_comm] using hx
+      simpa only [Units.mul_inv_cancel_left] using congrArg ((euler i : K) * ·) hi
+    · intro f
+      refine ⟨fun i ↦ (euler i : K) * f (Pi.single i 1), ?_⟩
+      apply (Pi.basisFun K ι).ext
+      intro i
+      rw [Pi.basisFun_apply, tracePairing_single_right, Units.inv_mul_cancel_left]
 
 /-- The bundled Frobenius metric retains the exact inverse Euler factor. -/
 theorem algebra_pairing_single_right (euler : ι → Kˣ) (a : ι → K) (i : ι) :

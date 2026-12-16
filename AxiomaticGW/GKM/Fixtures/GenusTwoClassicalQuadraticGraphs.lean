@@ -8,6 +8,7 @@ module
 public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalQuadraticFrame
 public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalDivisor
 public import AxiomaticGW.GKM.Fixtures.ClassicalBernoulliEdge
+public import AxiomaticGW.GKM.Fixtures.ClassicalQuadraticFactors
 public import AxiomaticGW.GKM.Fixtures.HodgeKappaCorolla
 public import AxiomaticGW.GKM.Fixtures.HodgeBoundarySquareCertificate
 
@@ -31,12 +32,17 @@ noncomputable section
 /-- Genus, powers of κ₁ and κ₂ at each vertex, the external ψ exponent,
 both flag exponents at each edge, and the decorated automorphism order. -/
 structure Decorations where
+  /-- The genus and the powers of κ₁ and κ₂ at each vertex, in vertex order. -/
   vertices : List (ℕ × ℕ × ℕ)
+  /-- The ψ exponent at the external marking. -/
   marking : ℕ
+  /-- The ordered ψ exponents of the two flags of each edge, in edge order. -/
   flags : List (ℕ × ℕ)
+  /-- The order of the decorated graph automorphism group. -/
   symmetry : ℕ
 deriving DecidableEq
 
+/-- Extract the decorations and symmetry used in the quadratic weight. -/
 def decorations (G : DecoratedStableGraph (Fin 1)) : Decorations :=
   ⟨List.ofFn (fun v ↦ (G.graph.genus v, G.kappaPower v 1, G.kappaPower v 2)),
     G.legPsiPower 0, List.ofFn (fun e ↦ (G.halfEdgePsiPower e 0, G.halfEdgePsiPower e 1)),
@@ -68,19 +74,6 @@ theorem profiles_checked : ∀ j, decorations (representative j) = profiles j :=
   simp only [representative, DecoratedStableGraph.toDecoration_eq_mk]
   decide +kernel
 
-/-- The three possible external inverse-loop coefficients through codimension two. -/
-def leg (b : Coefficient) : ℕ → Coefficient
-  | 0 => 1
-  | 1 => -b
-  | 2 => b ^ 2 / 2
-  | _ => 0
-
-/-- The edge itself has codimension one, leaving at most one incident ψ. -/
-def flag (e b : Coefficient) : ℕ × ℕ → Coefficient
-  | (0, 0) => e * b
-  | (0, 1) | (1, 0) => -(e * b ^ 2 / 2)
-  | _ => 0
-
 variable (X : SurfaceTarget) (i : Index X)
 
 theorem leg_native (p : Fin 3) :
@@ -101,14 +94,6 @@ theorem flag_native (p q : ℕ) (hpq : p + q ≤ 1) :
     rfl
   · exact h.1.symm
   · exact (h.2.trans h.1).symm
-
-/-- Kappa coefficients from the unordered two-mark translation, after the κ₂
-piece from the double pushforward cancels the cubic one-mark translation. -/
-def translation (b : Coefficient) : ℕ × ℕ → Coefficient
-  | (0, 0) => 1
-  | (1, 0) => b
-  | (2, 0) => b ^ 2 / 2
-  | _ => 0
 
 /-- Before realization the two forgotten markings contribute κ₁² + κ₂.
 The second summand is canceled by the actual cubic Bernoulli translation. -/

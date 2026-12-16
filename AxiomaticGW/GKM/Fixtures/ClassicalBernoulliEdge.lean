@@ -20,6 +20,7 @@ open EquivariantCoefficients PowerSeries
 open BlowupQuantumIdempotents (Index)
 noncomputable section
 
+/-- Series in the two ordered cotangent variables, with the first flag as the outer variable. -/
 abbrev FlagSeries := PowerSeries (PowerSeries Coefficient)
 
 /-- The two ordered cotangent flags. -/

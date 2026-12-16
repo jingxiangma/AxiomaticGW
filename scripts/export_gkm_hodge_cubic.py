@@ -279,9 +279,11 @@ def rowIndices : Fin {len(ids)} → Fin 101 :=
 def rows : Fin {len(ids)} → Coordinates 49 :=
   {rows}
 
+/-- The PPZ row multipliers for `2880 • hodge - boundary`. -/
 def boundaryWitness : Certificate {len(ids)} := ⟨
   {weights[0]}⟩
 
+/-- The PPZ row multipliers for `cubic - 120 • hodge`. -/
 def cubicWitness : Certificate {len(ids)} := ⟨
   {weights[1]}⟩
 
@@ -301,12 +303,17 @@ theorem triple_checked : triple = (576 : ℚ) • hodge := by
 /-- Genus and κ₁,κ₂,κ₃ multiplicities, the external ψ power, the ordered pair of ψ
 powers at each node and the order of the decorated graph automorphism group. -/
 structure Profile where
+  /-- The genus and the powers of κ₁, κ₂ and κ₃ at each vertex, in vertex order. -/
   vertices : List (ℕ × ℕ × ℕ × ℕ)
+  /-- The ψ exponent at the external marking. -/
   marking : ℕ
+  /-- The ordered ψ exponents of the two flags of each edge, in edge order. -/
   flags : List (ℕ × ℕ)
+  /-- The order of the decorated graph automorphism group. -/
   symmetry : ℕ
 deriving DecidableEq
 
+/-- The integer decorations and symmetry orders in the 49-column cubic frame. -/
 def profiles : Fin 49 → Profile :=
   {multiline(profiles)}
 

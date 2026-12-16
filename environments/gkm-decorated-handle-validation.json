@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "kind": "axiomatic_gw.gkm_decorated_handle_validation",
+  "source_revision": "a09c6625b280312721c5e0f2f915791781339aa5",
+  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "request_encoding": "UTF-8 compact JSON in the key order shown plus one newline.",
+  "command": "python3 -B scripts/gkm_packet_handle_cycles.py REQUEST --packet PACKET --calibration CALIBRATION --native --certificate CLAIM.lean",
+  "scope": "The selected ordered flag is expanded against the complete finite packet at its submitted curve and surface states. The branch integrals still require the indicated geometric inputs.",
+  "positive_curve_cases": [
+    {
+      "request": {
+        "target": "X0",
+        "genus": 1,
+        "class": [
+          1
+        ],
+        "insertions": [
+          [
+            "H",
+            0
+          ],
+          [
+            "pt",
+            0
+          ],
+          [
+            "unit",
+            0
+          ],
+          [
+            "H",
+            0
+          ]
+        ],
+        "node_psi": [
+          1,
+          1
+        ],
+        "expand_branch": "plus"
+      },
+      "request_sha256": "d7245f8e4374be0372180d86b70c99194c008775dc4daab105458334b5fd8758",
+      "packet_sha256": "53b077471f0d0fa2ac54dcf4d6dd7a66b298b5c436fc8993760e00066174326b",
+      "calibration_sha256": "a9a303643050cb58545359c8e623a07f3083a64de984fb7d236358ec8f70c9ee",
+      "certificate_sha256": "adcc0f0ef1ada4714aab7743a98ed7d866d00c0964da3158f983df0f48fc79f6",
+      "loop_order": 1,
+      "normalization_genus": 0,
+      "audited_theorems": 58,
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_683c521d3eb26e4d.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_683c521d3eb26e4d.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_683c521d3eb26e4d.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_683c521d3eb26e4d.retained",
+      "native_class": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_683c521d3eb26e4d.native_class",
+      "branch_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_683c521d3eb26e4d.branch_binding",
+      "anchor_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_683c521d3eb26e4d.anchor_binding",
+      "channel_count": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_683c521d3eb26e4d.channel_count",
+      "branch_reduction": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_683c521d3eb26e4d.branch_reduction"
+    },
+    {
+      "request": {
+        "target": "X1",
+        "genus": 1,
+        "class": [
+          1,
+          0
+        ],
+        "insertions": [
+          [
+            "H",
+            1
+          ],
+          [
+            "pt",
+            0
+          ],
+          [
+            "unit",
+            0
+          ],
+          [
+            "H",
+            0
+          ]
+        ],
+        "node_psi": [
+          0,
+          1
+        ],
+        "expand_branch": "minus"
+      },
+      "request_sha256": "677943ca71795f2f76c9269e6ad38d235c88bfe18ede317cb43ca747a5677eda",
+      "packet_sha256": "84345ea84be50b0225c442185d9b82f6b9a784c4d1ebd36ffe724652fcac7512",
+      "calibration_sha256": "d830b39959233655159eec691c20d36c6da3654eafc8942be546a6d5632a471e",
+      "certificate_sha256": "efd361aad32114988dcf4bc65cb1080a91ac2e47e2bdb12f5432046766268e52",
+      "loop_order": 1,
+      "normalization_genus": 0,
+      "audited_theorems": 51,
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_eb70bc478bfa0511.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_eb70bc478bfa0511.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_eb70bc478bfa0511.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_eb70bc478bfa0511.retained",
+      "native_class": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_eb70bc478bfa0511.native_class",
+      "branch_binding": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_eb70bc478bfa0511.branch_binding",
+      "anchor_binding": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_eb70bc478bfa0511.anchor_binding",
+      "channel_count": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_eb70bc478bfa0511.channel_count",
+      "branch_reduction": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_eb70bc478bfa0511.branch_reduction"
+    },
+    {
+      "request": {
+        "target": "X2",
+        "genus": 1,
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "insertions": [
+          [
+            "H",
+            0
+          ],
+          [
+            "pt",
+            0
+          ],
+          [
+            "unit",
+            0
+          ],
+          [
+            "H",
+            0
+          ]
+        ],
+        "node_psi": [
+          2,
+          0
+        ],
+        "expand_branch": "plus"
+      },
+      "request_sha256": "6c49a365c855cf28d403a6edf280a84d765a02ce93086c2414ad53c71278ce4a",
+      "packet_sha256": "f8e9ccecaf9201f76067c8b47bca425d0ce6e86f41e605297fa09363b0e7f7cd",
+      "calibration_sha256": "95e70988a9ba28e4d153b2dd3e0dffa78c02c8af7e33f7a8745c8168e574f243",
+      "certificate_sha256": "a459c40760a1fc1599561d895fb3359f9f66e2002c48c2b94d562f0dabe2cd61",
+      "loop_order": 1,
+      "normalization_genus": 0,
+      "audited_theorems": 51,
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_e6438c5cccf66152.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_e6438c5cccf66152.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_e6438c5cccf66152.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_e6438c5cccf66152.retained",
+      "native_class": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_e6438c5cccf66152.native_class",
+      "branch_binding": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_e6438c5cccf66152.branch_binding",
+      "anchor_binding": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_e6438c5cccf66152.anchor_binding",
+      "channel_count": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_e6438c5cccf66152.channel_count",
+      "branch_reduction": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_e6438c5cccf66152.branch_reduction"
+    }
+  ],
+  "independent_admcycles": {
+    "command": "conda run -n axiomatic-gw-sage python -B scripts/check_gkm_elliptic_node_cotangent.py",
+    "sage": "10.9",
+    "admcycles": "1.4",
+    "tested": "Pullback of the loop with one original powered flag as a rational class. The excess and both labelled branch expansions match the geometric pullback.",
+    "old_plus_minus_pairings": {
+      "3": [
+        0,
+        0,
+        0
+      ],
+      "4": [
+        0,
+        4,
+        4
+      ],
+      "5": [
+        0,
+        10,
+        10
+      ]
+    },
+    "four_old_mark_separating_tests": [
+      [
+        [
+          1,
+          2
+        ],
+        0
+      ],
+      [
+        [
+          1,
+          5
+        ],
+        4
+      ],
+      [
+        [
+          5,
+          6
+        ],
+        0
+      ],
+      [
+        [
+          1,
+          2,
+          5
+        ],
+        -4
+      ],
+      [
+        [
+          1,
+          2,
+          3
+        ],
+        0
+      ]
+    ]
+  },
+  "audited_public_declarations": [
+    "AxiomaticGW.TautologicalStratum.withoutLegPsi_add",
+    "AxiomaticGW.TautologicalStratum.withoutLegPsi_edgeCount",
+    "AxiomaticGW.TautologicalStratum.withoutLegPsi_codimension",
+    "AxiomaticGW.GKM.GiventalGraphAction.graphClass_at_order",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.shift_single",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.extend_shift",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.cutStratum_add",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.cut_shift",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.realize_shift",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.separating_cut_add",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.geometricPullback_monomial",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.realize_separating_shift",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.separating_discrepancy_addLegPsi",
+    "AxiomaticGW.GKM.GiventalMarkedExternalPsi.separating_comparison_addLegPsi",
+    "AxiomaticGW.GKM.GiventalRefinementExternalPsi.rawBasis_addLegPsi",
+    "AxiomaticGW.GKM.GiventalRefinementExternalPsi.handle_difference",
+    "AxiomaticGW.GKM.GiventalRefinementExternalPsi.handle_difference_withoutLegPsi",
+    "AxiomaticGW.GKM.GiventalRefinementExternalPsi.elliptic_divisor",
+    "AxiomaticGW.GKM.GiventalDecoratedRationalTail.bridge_stratum",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedTailMultiplicity.exponents_leg",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedTailMultiplicity.exponents_flag",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedTailMultiplicity.exponents_kappa",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedTailMultiplicity.exponents_boundary",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedTailMultiplicity.rawBasis_of_lift",
+    "AxiomaticGW.GKM.GiventalEllipticTailCut.exists_decorated_tail",
+    "AxiomaticGW.GKM.GiventalEllipticTailCut.decorated_tail_counts",
+    "AxiomaticGW.GKM.GiventalEllipticTailCut.decorated_tail_rawBasis",
+    "AxiomaticGW.GKM.GiventalEllipticTailCut.cut_decorated_tail",
+    "AxiomaticGW.GKM.GiventalEllipticTailCut.decorated_tail_comparison",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedLoop.source_eq_gluing",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedLoop.source_stratum_eq",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedLoop.source_automorphisms",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedLoop.rawBasis_source",
+    "AxiomaticGW.GKM.GiventalHandleDecoratedLoop.realize_normal",
+    "AxiomaticGW.GKM.GiventalEllipticDecoratedLoopPartitions.sum_labelled",
+    "AxiomaticGW.GKM.GiventalEllipticDecoratedLoopPartitions.raw_labelled",
+    "AxiomaticGW.GKM.GiventalEllipticSelfPullback.labelled_psi_single",
+    "AxiomaticGW.GKM.GiventalEllipticSelfPullback.card_branchDivisors",
+    "AxiomaticGW.GKM.GiventalEllipticSelfPullback.monomial_branch",
+    "AxiomaticGW.GKM.GiventalEllipticNodeCotangent.integrate_divisor",
+    "AxiomaticGW.GKM.GiventalEllipticNodeCotangent.branch_test",
+    "AxiomaticGW.GKM.GiventalEllipticNodeCotangent.push_branch",
+    "AxiomaticGW.GKM.GiventalEllipticNodeCotangent.loop_stratum",
+    "AxiomaticGW.GKM.GiventalEllipticNodeCotangent.pair_branches",
+    "AxiomaticGW.GKM.GiventalEllipticNodeCotangent.self_branch",
+    "AxiomaticGW.GKM.GiventalEllipticNodeExcess.integrate_splitTerm",
+    "AxiomaticGW.GKM.GiventalEllipticNodeExcess.integrate_value",
+    "AxiomaticGW.GKM.GiventalEllipticNodeRealization.realize_nodeStratum",
+    "AxiomaticGW.GKM.GiventalEllipticNodeRealization.realize_raw_labelled",
+    "AxiomaticGW.GKM.GiventalEllipticNodeRealization.integrate_raw_labelled_of_geometry",
+    "AxiomaticGW.GKM.GiventalEllipticNodeAmbient.close_swap",
+    "AxiomaticGW.GKM.GiventalEllipticNodeAmbient.push_splitTerm",
+    "AxiomaticGW.GKM.GiventalEllipticNodeAmbient.push_value",
+    "AxiomaticGW.GKM.GiventalEllipticNodeAmbient.push_actual",
+    "AxiomaticGW.GKM.GiventalEllipticNodeAmbient.integrate_raw_ambient",
+    "AxiomaticGW.GKM.GiventalEllipticNodeAmbient.pairing_old",
+    "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_branch_test",
+    "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_internal_remainder",
+    "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_decorated_remainder",
+    "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_node_term_pairing",
+    "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_node_packet_pairing",
+    "AxiomaticGW.GKM.GiventalEllipticCleanIntersection.alternate_psi",
+    "AxiomaticGW.GKM.GiventalEllipticCleanIntersection.operator_one",
+    "AxiomaticGW.GKM.GiventalEllipticCleanIntersection.operator_psi",
+    "AxiomaticGW.GKM.GiventalEllipticCleanIntersection.geometric_raw",
+    "AxiomaticGW.GKM.GiventalEllipticCleanIntersection.integrate_psi"
+  ],
+  "build": "lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.EllipticNodeCotangent AxiomaticGWTest.GKM.RefinementPacket AxiomaticGWTest.GKM.LoopSquareGysin",
+  "regression_suites": [
+    "python3 -B -m unittest discover -s scripts -p 'test_gkm_packet_handle_cycles.py'",
+    "python3 -B -m unittest discover -s scripts -p 'test_gkm_packet_elliptic_handle.py'",
+    "python3 -B -m unittest discover -s scripts -p 'test_gkm_tangent_calibration.py'"
+  ],
+  "native_tangent_original_loop": {
+    "command": "python3 -B scripts/gkm_packet_handle_cycles.py REQUEST --packet PACKET --calibration CALIBRATION --native-tangent JET --certificate CLAIM.lean",
+    "live_source": "scripts/gkm_semisimple_action.py export --producer /Users/jma/Documents/gitlab/gkm_localisation/gkm_localization --target X0 --order 2",
+    "archived_frame_and_live_jet_byte_identical": true,
+    "case": {
+      "native_jet_sha256": "21293741af308d021f9b73522a817d70bf72e4c652d21550cd72f6ac554390d0",
+      "loop_pairing_factor": 4,
+      "request": {
+        "target": "X0",
+        "genus": 1,
+        "class": [
+          0
+        ],
+        "insertions": [
+          [
+            "H",
+            0
+          ],
+          [
+            "pt",
+            0
+          ],
+          [
+            "unit",
+            0
+          ],
+          [
+            "H",
+            0
+          ]
+        ],
+        "node_psi": [
+          1,
+          0
+        ],
+        "expand_branch": "plus",
+        "original_loop_psi": "minus"
+      },
+      "request_sha256": "bc8614a1f81292742c8fdb1584708550aa0f4ece039cb89c1611a4201470f63f",
+      "packet_sha256": "5ec84a045da53736399682adfe324c707b5da11db6704f918f5959d5f89d5dca",
+      "calibration_sha256": "2bff2986533266bc2c571ef2b7ecd185b2a138713bbf07f352accd6bde198a0f",
+      "certificate_sha256": "d6175e4a5091af58bcc8f91db27a760cbf100ec5bdad204933e430e0b7726777",
+      "loop_order": 2,
+      "normalization_genus": 0,
+      "audited_theorems": 65,
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.retained",
+      "native_tangent_class": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.native_tangent_class",
+      "branch_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.branch_binding",
+      "anchor_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.anchor_binding",
+      "channel_count": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.channel_count",
+      "branch_reduction": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.branch_reduction",
+      "original_flag_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.original_flag_binding",
+      "original_loop_factor": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.original_loop_factor",
+      "original_loop_packet": "AxiomaticGW.GKM.ImportedNovikovJet_9ff7a2bb1da78e8e.HandleCycles_3b99b6116b7a701f.original_loop_packet"
+    }
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -307,6 +307,174 @@ class ResearchQuery(unittest.TestCase):
                 self.assertEqual(result["geometric_interpretation"], f"AxiomaticGW.{law}")
                 self.assertIn(result["geometric_theorem"], result["axioms"])
 
+    def test_higher_exceptional_hyperplane_routes(self):
+        module = "GKM.Fixtures.F1HigherExceptionalHyperplaneBenchmark"
+        proofs = set()
+        for degree in (3, 4):
+            query = {"target": "X1", "genus": 2, "class": [degree, 0]}
+            k = degree + 1
+            cases = [[["H", k]]]
+            for first, second in ((["unit", 0], ["H", k + 1]), (["unit", 1], ["H", k]),
+                                  (["E1", 0], ["H", k]), (["H", 0], ["unit", k + 1])):
+                cases.extend(([first, second], [second, first]))
+            for marks in cases:
+                route = select(*validate({**query, "insertions": marks}))
+                self.assertEqual(route.module, module)
+                self.assertIn("F1HigherExceptionalHyperplaneBenchmark.accepted", route.proof)
+                proofs.add(route.proof)
+            for other in ({"class": [degree - 2, 1]}, {"insertions": [["E1", k]]},
+                          {"insertions": [["H", 1], ["unit", k]]},
+                          {"insertions": [["H", 0], ["H", k]]}):
+                route = select(*validate({**query, "insertions": [["H", k]], **other}))
+                self.assertNotEqual(route.module, module)
+        self.assertEqual(len(proofs), 18)
+
+    def test_f1_energy_four_rows(self):
+        from gkm_f1_energy_four_singletons import emit, marked_rows
+
+        raw = (ROOT / "environments/gkm-f1-energy-four-singletons.json").read_bytes()
+        source = ROOT / "AxiomaticGW/GKM/Fixtures/F1EnergyFourSingletonReplay.lean"
+        self.assertEqual(emit(raw), source.read_text())
+        frame = marked_rows()
+        self.assertEqual(len(set(frame)), 36)
+        for block, beta in enumerate(([0, 2], [2, 1])):
+            for i, row in enumerate(frame):
+                q = {"genus": 2, "target": "X1", "class": beta, "insertions": list(map(list, row))}
+                route = select(*validate(q))
+                self.assertIn(f"F1EnergyFourMarkedBenchmark.accepted {36 * block + i}", route.proof)
+                if i < 4:
+                    self.assertEqual(incoming_claim(q, raw)["f1_energy_four_singleton_row"], 4 * block + i)
+        for key, bad in (("class", [2, 1]), ("powers", [5]), ("ordinary", [-25, 1152])):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                altered = json.loads(raw)
+                altered["cases"][0][key] = bad
+                emit(json.dumps(altered).encode())
+
+    def test_f1_line_rows(self):
+        from gkm_f1_line_singletons import emit, marked_rows
+
+        raw = (ROOT / "environments/gkm-f1-line-singletons.json").read_bytes()
+        self.assertEqual(emit(raw), (ROOT / "AxiomaticGW/GKM/Fixtures/F1LineSingletonReplay.lean").read_text())
+        frame = marked_rows()
+        self.assertEqual(len(set(frame)), 32)
+        for i, row in enumerate(frame):
+            q = {"genus": 2, "target": "X1", "class": [1, 1], "insertions": list(map(list, row))}
+            self.assertIn(f"F1LineMarkedBenchmark.accepted {i}", select(*validate(q)).proof)
+            if i < 4:
+                self.assertEqual(incoming_claim(q, raw)["f1_line_singleton_row"], i)
+        for key, bad in (("class", [3, 0]), ("labels", ["E1"]), ("powers", [4]), ("ordinary", [-19, 2880])):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                altered = json.loads(raw)
+                altered["cases"][0][key] = bad
+                emit(json.dumps(altered).encode())
+
+    def test_higher_exceptional_routes(self):
+        for degree in (3, 4):
+            q = {"genus": 2, "target": "X1", "class": [degree, 0]}
+            rows = [[["unit", degree + 2]], [["E1", degree + 1]]]
+            for first in (["unit", 0], ["unit", 1], ["E1", 0]):
+                for label, offset in (("unit", 2), ("E1", 1)):
+                    rows.append([first, [label, degree + offset + int(first == ["unit", 0])]])
+            rows.extend([row[::-1] for row in rows[2:]])
+            for i, marks in enumerate(rows, 14 * (degree - 3)):
+                with self.subTest(marks=marks):
+                    route = select(*validate({**q, "insertions": marks}))
+                    self.assertIn(f"F1HigherExceptionalBenchmark.accepted {i}", route.proof)
+            other = {**q, "class": [degree - 2, 1], "insertions": rows[0]}
+            self.assertNotIn("F1HigherExceptionalBenchmark", select(*validate(other)).module)
+
+    def test_higher_exceptional_archive(self):
+        from gkm_f1_higher_exceptional import emit
+
+        raw = (ROOT / "environments/gkm-f1-higher-exceptional.json").read_bytes()
+        self.assertEqual(emit(raw), (ROOT / "AxiomaticGW/GKM/Fixtures/F1HigherExceptionalReplay.lean").read_text())
+        report = json.loads(raw)
+        for i, (case, value) in enumerate(zip(report["cases"],
+                ([-7, 864], [-431, 51840], [19, 4608], [1657, 276480]))):
+            self.assertEqual(case["ordinary"], value)
+            q = {"target": "X1", "genus": 2, "class": case["class"],
+                 "insertions": [[case["labels"][0], case["powers"][0]]]}
+            self.assertEqual(incoming_claim(q, raw)["higher_exceptional_singleton_row"], i)
+        for key, bad in (("class", [1, 1]), ("labels", ["unit"]), ("powers", [5]), ("ordinary", [7, 864])):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                altered = json.loads(raw)
+                altered["cases"][0][key] = bad
+                emit(json.dumps(altered).encode())
+
+    def test_higher_exceptional_reconstruction(self):
+        q = {"target": "X1", "genus": 2, "class": [4, 0], "insertions": [["unit", 6]]}
+        result, source = reconstruct(q, gkm_report=ROOT / "environments/gkm-f1-higher-exceptional.json")
+        self.assertEqual(result["ordinary_rational"], [1657, 276480])
+        self.assertIn("F1HigherExceptionalBenchmark.accepted 14", source)
+        self.assertIn("F1HigherExceptionalReplay.equivariant 3", source)
+        self.assertIn(result["equivariant_comparison_theorem"], result["axioms"])
+
+    def test_higher_hyperplane_archive(self):
+        from gkm_f1_higher_hyperplane import emit
+
+        raw = (ROOT / "environments/gkm-f1-higher-hyperplane.json").read_bytes()
+        self.assertEqual(emit(raw), (ROOT / "AxiomaticGW/GKM/Fixtures/F1HigherHyperplaneReplay.lean").read_text())
+        report = json.loads(raw)
+        self.assertEqual(len(report["cases"]), 18)
+        for i, case in enumerate(report["cases"]):
+            query = {"target": "X1", "genus": 2, "class": case["class"],
+                     "insertions": [list(m) for m in zip(case["labels"], case["powers"])]}
+            with self.subTest(query=query):
+                self.assertEqual(incoming_claim(query, raw)["higher_hyperplane_row"], i)
+        report["cases"][0]["powers"][0] += 1
+        with self.assertRaisesRegex(ValueError, "Changed request"):
+            emit(json.dumps(report).encode())
+
+    def test_higher_hyperplane_reconstruction(self):
+        packet = ROOT / "environments/gkm-f1-higher-hyperplane.json"
+        query = {"target": "X1", "genus": 2, "class": [4, 0], "insertions": [["unit", 6], ["H", 0]]}
+        result, source = reconstruct(query, gkm_report=packet)
+        self.assertEqual(result["ordinary_rational"], [0, 1])
+        self.assertEqual(result["gkm_comparison"]["higher_hyperplane_row"], 17)
+        self.assertIn("F1HigherExceptionalHyperplaneBenchmark.accepted (true, some (3, true))", source)
+        self.assertIn("F1HigherHyperplaneReplay.equivariant 17", source)
+        for key in ("geometric_theorem", "equivariant_comparison_theorem", "insertion_comparison_theorem"):
+            self.assertIn(result[key], result["axioms"])
+
+    def test_higher_exceptional_hyperplane_pairs(self):
+        packet = ROOT / "environments/gkm-f1-exceptional-hyperplane-pairs.json"
+        for energy in (3, 4):
+            markings = [["H", 0], ["H", energy + 1]]
+            for ordered in (markings, list(reversed(markings))):
+                query = {"target": "X1", "genus": 2, "class": [energy, 0], "insertions": ordered}
+                with self.subTest(query=query):
+                    result, source = reconstruct(query, gkm_report=packet)
+                    self.assertEqual(result["ordinary_rational"], [0, 1])
+                    self.assertEqual(result["geometric_seed_hypotheses"], {})
+                    self.assertIn(result["geometric_theorem"], result["axioms"])
+                    self.assertIn(result["equivariant_comparison_theorem"], result["axioms"])
+                    self.assertIn(result["insertion_comparison_theorem"], result["axioms"])
+                    self.assertIn("oneBlowup_hyperplane", source)
+                    self.assertIn("SurfaceGenusTwo.exceptionalDivisorPair?_checkedEval", source)
+        altered = json.loads(packet.read_text())
+        altered["cases"][0]["equivariant"]["numerator"] = [[[1, 0], [1, 1]]]
+        query = {"target": "X1", "genus": 2, "class": [3, 0], "insertions": [["H", 0], ["H", 4]]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "changed.json"
+            path.write_text(json.dumps(altered))
+            with self.assertRaisesRegex(ValueError, "Lean did not certify the query"):
+                reconstruct(query, gkm_report=path)
+
+    def test_two_blowup_higher_exceptional_divisors(self):
+        for beta, marks in (([1, 2, 0], [["H", 0], ["H", 4]]),
+                            ([0, 4, 0], [["E1", 5], ["E1", 0]])):
+            query = {"target": "X2", "genus": 2, "class": beta, "insertions": marks}
+            with self.subTest(query=query):
+                result, source = reconstruct(query)
+                self.assertEqual(result["ordinary_rational"], [0, 1])
+                self.assertEqual(result["geometric_seed_hypotheses"], {})
+                self.assertIn("SurfaceGenusTwo.exceptionalDivisorPair?_checkedEval", source)
+                self.assertIn(result["geometric_theorem"], result["axioms"])
+        own_divisor = {"target": "X2", "genus": 2, "class": [0, 4, 0],
+                       "insertions": [["E2", 5], ["E2", 0]]}
+        self.assertNotEqual(select(*validate(own_divisor)).module,
+                            "Surfaces.GenusTwoPartialDivisorReduction")
+
     def test_complete_two_blowup_divisor_comparison(self):
         query = {"target": "X2", "genus": 2, "class": [2, 0, 2],
                  "insertions": [["H", 5], ["E1", 0]]}
@@ -544,6 +712,31 @@ class ResearchQuery(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "GKM supplied .* while reconstruction returned"):
                 reconstruct(q, gkm_report=altered)
 
+    def test_shifted_point_and_ruling_unit_point_routes(self):
+        from gw_query import select
+
+        packet = ROOT / "environments/gkm-bl2-positive-plane-energy-two-pairs.json"
+        cases = json.loads(packet.read_text())["cases"]
+        expected = {
+            "shifted_point_point_accepted": (98, 99, 298, 299),
+            "ruling_unit_point_accepted": (123, 124, 185, 186, 223, 224, 285, 286),
+        }
+        for witness, rows in expected.items():
+            for row in rows:
+                case = cases[row]
+                query = {"target": "X2", "genus": 2, "class": case["class"],
+                         "insertions": [list(m) for m in zip(case["labels"], case["powers"])]}
+                with self.subTest(row=row):
+                    route = select(*validate(query))
+                    self.assertIn(f"{witness} (n := {row})", route.proof)
+
+        # The other ruling also has native zeros. It has a different shifted equation.
+        for row in (198, 199):
+            case = cases[row]
+            query = {"target": "X2", "genus": 2, "class": case["class"],
+                     "insertions": [list(m) for m in zip(case["labels"], case["powers"])]}
+            self.assertNotIn("shifted_point_point_accepted", select(*validate(query)).proof)
+
     def test_ruling_point_divisor_product(self):
         packet = ROOT / "environments/gkm-bl2-positive-plane-energy-two-pairs.json"
         q = {"target": "X2", "genus": 2, "class": [0, 1, 1], "insertions": [["pt", 1], ["E1", 1]]}
@@ -604,7 +797,8 @@ class ResearchQuery(unittest.TestCase):
                 self.assertEqual(result["ordinary_rational"], expected)
                 self.assertIn(result["equivariant_comparison_theorem"], result["axioms"])
                 self.assertIn(result["equivariant_descendant_theorem"], result["axioms"])
-                self.assertIn("GenusTwoPrimitiveHigh.geometric", proof)
+                self.assertIn(result["equivariant_grading_theorem"], result["axioms"])
+                self.assertIn("GenusTwoPrimitiveHigh.geometric_from_graph", proof)
         altered = json.loads(packet.read_text())
         row = next(c for c in altered["cases"] if c["target"] == "X2" and c["class"] == [0, 0, 1]
                    and c["powers"] == [6] and c["labels"] == ["E1"])
@@ -615,6 +809,77 @@ class ResearchQuery(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Lean did not certify the query"):
                 reconstruct({"target": "X2", "genus": 2, "class": [0, 0, 1], "insertions": [["E1", 6]]},
                             gkm_report=path)
+
+    def test_genus_two_primitive_quartic_field_and_geometry(self):
+        packet = ROOT / "environments/gkm-genus-two-primitive-quartic.json"
+        plane = {"target": "X0", "genus": 2, "class": [1], "insertions": [["H", 4]]}
+        strict = {"target": "X2", "genus": 2, "class": [0, 0, 1], "insertions": [["E1", 4]]}
+        for query, ordinary in ((plane, [-1, 960]), (strict, [0, 1])):
+            with self.subTest(query=query):
+                result, proof = reconstruct(query, gkm_report=packet)
+                self.assertEqual(result["ordinary_rational"], ordinary)
+                self.assertIn(result["theorem"].rsplit(".", 1)[0] + ".packet_binding", result["axioms"])
+                self.assertIn(result["equivariant_comparison_theorem"], result["axioms"])
+                self.assertIn(result["equivariant_descendant_theorem"], result["axioms"])
+                self.assertIn(result["equivariant_grading_theorem"], result["axioms"])
+                self.assertIn("GenusTwoPrimitiveQuartic.geometric_from_graph", proof)
+                self.assertIn("MatchesCurveResolved", proof)
+                self.assertIn("ClassicalRealization", proof)
+        altered = json.loads(packet.read_bytes())
+        row = next(c for c in altered["cases"] if c["target"] == "X2" and c["class"] == [0, 0, 1]
+                   and c["labels"] == ["E1"])
+        # Changing a quadratic coefficient preserves specialization to the ordinary value zero.
+        row["equivariant"]["numerator"][0][1] = [1, 960]
+        altered["kind"] = "gkm_localization.surface_research_query"
+        altered["cases"] = [row]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "altered.json"
+            path.write_text(json.dumps(altered))
+            with self.assertRaisesRegex(ValueError, "Lean did not certify the query"):
+                reconstruct(strict, gkm_report=path)
+
+    def test_primitive_polynomial_beyond_native_seeds(self):
+        from fractions import Fraction
+        from math import comb
+
+        query = {"target": "X1", "genus": 2, "class": [1, 0], "insertions": [["E1", 12]]}
+        result, proof = reconstruct(query)
+        expected = []
+        for i in range(11):
+            q = Fraction(-((-1) ** i) * comb(10, i), 1152)
+            expected.append([[i, 10-i], [q.numerator, q.denominator]])
+        self.assertEqual(result["equivariant_polynomial"], expected)
+        self.assertEqual(result["ordinary_rational"], [0, 1])
+        self.assertNotIn("gkm_comparison", result)
+        for key in ("packet_binding_theorem", "polynomial_reconstruction_theorem", "polynomial_at_zero_theorem",
+                    "ordinary_specialization_theorem",
+                    "equivariant_grading_theorem", "equivariant_descendant_theorem"):
+            self.assertIn(result[key], result["axioms"])
+        self.assertIn("GenusTwoPrimitiveHigh.value_recurrence", proof)
+        self.assertIn("GenusTwoPrimitiveHigh.geometric_from_graph", proof)
+
+    def test_primitive_seventh_power_foreign_fraction(self):
+        archive = json.loads((ROOT / "environments/gkm-genus-two-primitive-high-seeds.json").read_bytes())
+        row = next(c for c in archive["cases"] if c["target"] == "X1" and c["class"] == [1, 0]
+                   and c["labels"] == ["E1"] and c["powers"] == [7])
+        query = {"target": "X1", "genus": 2, "class": [1, 0], "insertions": [["E1", 7]]}
+        native = row["equivariant"]["numerator"]
+        # Reintroduce a removable x/x factor into this native six-term polynomial.
+        numerator = [[[i+1, j], c] for (i, j), c in native]
+        row["equivariant"] = {"numerator": numerator, "denominator": [[[1, 0], [1, 1]]]}
+        archive.update(kind="gkm_localization.surface_research_query", cases=[row])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "single.json"
+            path.write_text(json.dumps(archive))
+            result, _ = reconstruct(query, gkm_report=path)
+            self.assertEqual(result["equivariant_polynomial"], native)
+            self.assertEqual(result["gkm_comparison"]["equivariant"], row["equivariant"])
+            self.assertIn(result["submitted_presentation_theorem"], result["axioms"])
+            self.assertIn(result["equivariant_descendant_theorem"], result["axioms"])
+            numerator[0][1] = [-1, 576]
+            path.write_text(json.dumps(archive))
+            with self.assertRaisesRegex(ValueError, "Lean did not certify the query"):
+                reconstruct(query, gkm_report=path)
 
     def test_primitive_elliptic_primary_and_tail(self):
         packet = ROOT / "environments/gkm-elliptic-primitive.json"

@@ -15,6 +15,7 @@ public import AxiomaticGW.CohFT.SeparatingPushforward
 public import AxiomaticGW.CohFT.Transport
 public import AxiomaticGW.Combinatorics.StableGraph
 public import AxiomaticGW.GKM.CurveConventionCertificate
+public import AxiomaticGW.GKM.Interoperability
 public import AxiomaticGW.GKM.SurfaceEdgeNonvanishing
 public import AxiomaticGW.GKM.SurfaceLocalizationVertex
 public import AxiomaticGW.GKM.GenusTwoHodgeProducts
@@ -45,6 +46,13 @@ public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalQuadratic
 public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalCubic
 public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalUnit
 public import AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveGeometry
+public import AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveGraphComparison
+public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalPairUnit
+public import AxiomaticGW.GKM.Fixtures.GenusTwoClassicalPairComparison
+public import AxiomaticGW.GKM.Fixtures.GenusTwoPrimitivePairHigh
+public import AxiomaticGW.GKM.Fixtures.GenusTwoPrimitivePairNativeReplay
+public import AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveHighPolynomial
+public import AxiomaticGW.GKM.Fixtures.PrimitiveCharacterDegrees
 public import AxiomaticGW.GKM.Fixtures.SurfaceCharacterDegrees
 public import AxiomaticGW.GKM.Fixtures.SurfaceReplay
 public import AxiomaticGW.GKM.FixedPointAlgebra

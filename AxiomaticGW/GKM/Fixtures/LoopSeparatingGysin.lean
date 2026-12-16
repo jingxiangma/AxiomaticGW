@@ -30,9 +30,16 @@ namespace AxiomaticGW.GKM.LoopSeparatingGysin
 
 open scoped TensorProduct
 
+/-- The two ordered loop branches and the old marking on the loop normalization. -/
 abbrev LoopLabels := Option (Option (Fin 1))
+
+/-- The two retained loop branches on the component without the old marking. -/
 abbrev RightLabels := Option (Option (Fin 0))
+
+/-- The loop branches, separating node, and old marking on the left rational component. -/
 abbrev LeftNormalization := Option (Option (Option (Fin 1)))
+
+/-- The loop branches and separating node on the right rational component. -/
 abbrev RightNormalization := Option (Option (Option (Fin 0)))
 
 theorem markedStable : StableArity 1 (Option (Fin 1)) := by
@@ -115,41 +122,49 @@ universe u
 variable {R : Type u} [CommRing R] [Algebra ℚ R]
   {C : StableCurveCohomology R} {I : StableCurveIntegration C}
 
+/-- Identify the genus-two separating target with the singleton old-marking type. -/
 def separatingTransport (C : StableCurveCohomology R) :
     C.H 2 (Fin 1 ⊕ Fin 0) ≃ₐ[R] C.H 2 (Fin 1) :=
   C.rename 2 (Fin 1 ⊕ Fin 0) (Fin 1)
     (StableArity.separating markedStable unmarkedStable) HodgeDegreeOneRealization.stable
     (finSumFinEquiv : Fin 1 ⊕ Fin 0 ≃ Fin 1)
 
+/-- Glue the marked and unmarked elliptic components along their separating node. -/
 def separatingPush (F : SeparatingPushforward C I) :
     (C.H 1 (Option (Fin 1)) ⊗[R] C.H 1 (Option (Fin 0))) →ₗ[R] C.H 2 (Fin 1) :=
   (separatingTransport C).toLinearMap.comp
     (F.push 1 1 (Fin 1) (Fin 0) markedStable unmarkedStable)
 
+/-- Pull back to the ordered elliptic factors after restoring the separating label order. -/
 def separatingPull (C : StableCurveCohomology R) :
     C.H 2 (Fin 1) →ₐ[R] (C.H 1 (Option (Fin 1)) ⊗[R] C.H 1 (Option (Fin 0))) :=
   (C.separating 1 1 (Fin 1) (Fin 0) markedStable unmarkedStable).comp
     (separatingTransport C).symm.toAlgHom
 
+/-- Glue the two loop branches on the genus-one normalization of the marked target. -/
 def loopPush (N : NonseparatingPushforward C I) :
     C.H 1 LoopLabels →ₗ[R] C.H 2 (Fin 1) :=
   N.push 1 (Fin 1) HodgeDegreeOneRealization.stable
 
+/-- Glue the loop on the component bearing the old marking. -/
 def leftPush (N : NonseparatingPushforward C I) :
     (C.H 0 LeftNormalization ⊗[R] C.H 1 (Option (Fin 0))) →ₗ[R]
       (C.H 1 (Option (Fin 1)) ⊗[R] C.H 1 (Option (Fin 0))) :=
   TensorProduct.map (N.push 0 (Option (Fin 1)) markedStable) LinearMap.id
 
+/-- Glue the loop on the component without the old marking. -/
 def rightPush (N : NonseparatingPushforward C I) :
     (C.H 1 (Option (Fin 1)) ⊗[R] C.H 0 RightNormalization) →ₗ[R]
       (C.H 1 (Option (Fin 1)) ⊗[R] C.H 1 (Option (Fin 0))) :=
   TensorProduct.map LinearMap.id (N.push 0 (Option (Fin 0)) unmarkedStable)
 
+/-- Relabel the retained loop branches and old marking after the left separating gluing. -/
 def leftOtherTransport (C : StableCurveCohomology R) :
     C.H 1 (LoopLabels ⊕ Fin 0) ≃ₐ[R] C.H 1 LoopLabels :=
   C.rename 1 (LoopLabels ⊕ Fin 0) LoopLabels
     (StableArity.separating leftStable unmarkedStable) loopStable leftOtherLabels
 
+/-- Relabel the retained loop branches and old marking after the right separating gluing. -/
 def rightOtherTransport (C : StableCurveCohomology R) :
     C.H 1 (Fin 1 ⊕ RightLabels) ≃ₐ[R] C.H 1 LoopLabels :=
   C.rename 1 (Fin 1 ⊕ RightLabels) LoopLabels

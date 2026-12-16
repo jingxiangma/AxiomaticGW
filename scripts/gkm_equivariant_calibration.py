@@ -66,13 +66,19 @@ def emit():
                 cases[psi,tuple(int(r==d) for r in range(rank-2))]["paired_equivariant"]], 8)
                 for d in range(rank-2)], 6))
         lines += ["", f"namespace {namespace}", "",
+                  "/-- Polynomial values reused in the incoming tables, indexed by first occurrence. -/",
                   f"def poly (u v : R) : Fin {len(pool)} → R"]
         lines += [f"  | {i if i + 1 < len(pool) else '_'} => {value}"
                   for value, i in pool.items()]
-        lines += ["", f"def c1 (u v : R) : Fin {rank} → R := {c1}",
-                  "",f"def energy : Fin {rank-2} → ℕ := {degrees}",
-                  "", f"def cup (u v : R) : Matrix (Fin {rank}) (Fin {rank}) R :=", "  "+cup,
-                  "", f"def paired (u v : R) : Fin 3 → Fin {rank-2} → Matrix (Fin {rank}) (Fin {rank}) R :=",
+        lines += ["", "/-- Equivariant first Chern class in the surface basis. -/",
+                  f"def c1 (u v : R) : Fin {rank} → R := {c1}",
+                  "", "/-- Anticanonical degrees in primitive effective-class order. -/",
+                  f"def energy : Fin {rank-2} → ℕ := {degrees}",
+                  "", "/-- Classical multiplication by the equivariant first Chern class. -/",
+                  f"def cup (u v : R) : Matrix (Fin {rank}) (Fin {rank}) R :=", "  "+cup,
+                  "", "/-- Paired two-point coefficients by cotangent exponent and primitive curve class.",
+                  "The attaching node is the row index. -/",
+                  f"def paired (u v : R) : Fin 3 → Fin {rank-2} → Matrix (Fin {rank}) (Fin {rank}) R :=",
                   "  "+stack(values,4), "", f"end {namespace}"]
     return "\n".join(lines + ["", "end AxiomaticGW.GKM.EquivariantCalibrationData", ""])
 

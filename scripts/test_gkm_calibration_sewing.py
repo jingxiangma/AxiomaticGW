@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Independent field-valued checks on the nonlinear two-point sewing packet."""
+import hashlib
 import itertools
 import json
 import unittest
@@ -47,6 +48,36 @@ class CalibrationSewingTest(unittest.TestCase):
         raw = REPORT.read_bytes()
         self.assertEqual(emit(raw), OUTPUT.read_text())
         self.assertEqual(replay(raw), (273, 48))
+
+    def test_double_exceptional(self):
+        first_raw = (ROOT / "environments/gkm-first-calibration-comparison.json").read_bytes()
+        higher_raw = REPORT.read_bytes()
+        self.assertEqual(hashlib.sha256(first_raw).hexdigest(),
+                         "e50d50dc43b8be23e15a33234503157cdc2fd293774555dc0339d0d7ee52474c")
+        self.assertEqual(hashlib.sha256(higher_raw).hexdigest(),
+                         "2cd61d6748927f230448f842136d26f176afc194a1c3b75b8a944367e153372a")
+        _, first = read_first(first_raw)
+        _, higher = read_higher(higher_raw)
+        rows = [r for r in first["X1"] + higher["X1"] if r["class"] == [2, 0]]
+        self.assertEqual([(r["inverse_loop_power"], r["tail_psi_power"]) for r in rows],
+                         [(1, 0), (2, 1), (3, 2)])
+        x, y = RationalFunction({(1, 0): 1}), RationalFunction({(0, 1): 1})
+        # Scale by four to compare all entries in the full character field.
+        expected = [{}, {(2, 2): 2}, {(0, 2): x*y, (1, 2): y, (2, 0): 3, (3, 2): 1}]
+        for i, j in itertools.product(range(4), repeat=2):
+            self.assertEqual(function(rows[0]["paired_equivariant"][i][j]), 0)
+            for k, row in enumerate(rows):
+                self.assertEqual(4 * function(row["operator_equivariant"][i][j]),
+                                 expected[k].get((i, j), 0))
+
+    def test_double_exceptional_lost_character(self):
+        packet = json.loads(REPORT.read_bytes())
+        row = next(r for r in packet["cases"] if r["target"] == "X1"
+                   and r["class"] == [2, 0] and r["inverse_loop_power"] == 3)
+        # Removing xy/4 preserves ordinary specialization but changes the raised operator.
+        row["operator_equivariant"][0][2]["numerator"] = []
+        with self.assertRaisesRegex(ValueError, "Incorrect inverse-metric contraction"):
+            emit(json.dumps(packet).encode())
 
     def test_ordinary_preserving_covariant_change(self):
         packet = json.loads(REPORT.read_bytes())

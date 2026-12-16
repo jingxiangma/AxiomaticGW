@@ -19,6 +19,7 @@ open BlowupQuantumIdempotents (Index)
 
 namespace Plane.Generator0
 
+/-- Native one-marked requests at cotangent powers five and six. -/
 def requests : Fin 2 → Index .plane → SurfaceQuery .plane
   | 0, i =>
   (#[⟨2, ![1], [⟨.unit, 5⟩]⟩,
@@ -35,6 +36,7 @@ theorem frame : ∀ (m : Fin 2) (j : Index .plane),
     requests m j = ⟨2, generator .plane 0, [⟨state .plane j, m.val+5⟩]⟩ := by
   decide +kernel
 
+/-- The two-character numerator of each archived localization value. -/
 def numerators : Fin 2 → Index .plane → Polynomial
   | 0, i =>
   (#[(MvPolynomial.C ((1/128) : ℚ)),
@@ -55,8 +57,10 @@ def numerators : Fin 2 → Index .plane → Polynomial
     + (MvPolynomial.C ((-1/1152) : ℚ))*(MvPolynomial.X 0)^3] :
     Array (Polynomial))[i.val]'i.isLt
 
+/-- The two-character denominator of each archived localization value. -/
 def denominators (_ : Fin 2) (_ : Index .plane) : Polynomial := (MvPolynomial.C (1 : ℚ))
 
+/-- Ordinary specialization indexed by cotangent power and toric basis state. -/
 def ordinary : Fin 2 → Index .plane → ℚ
   | 0, i =>
   (#[(1 / 128),
@@ -69,6 +73,7 @@ def ordinary : Fin 2 → Index .plane → ℚ
     0] :
     Array (ℚ))[i.val]'i.isLt
 
+/-- The native fraction in the localized character field. -/
 def equivariant (m : Fin 2) (j : Index .plane) : Coefficient :=
   embed (numerators m j) / embed (denominators m j)
 
@@ -157,6 +162,7 @@ end Plane.Generator0
 
 namespace OneBlowup.Generator0
 
+/-- Native one-marked requests at cotangent powers five and six. -/
 def requests : Fin 2 → Index .hirzebruchOne → SurfaceQuery .hirzebruchOne
   | 0, i =>
   (#[⟨2, ![1, 0], [⟨.unit, 5⟩]⟩,
@@ -175,6 +181,7 @@ theorem frame : ∀ (m : Fin 2) (j : Index .hirzebruchOne),
     requests m j = ⟨2, generator .hirzebruchOne 0, [⟨state .hirzebruchOne j, m.val+5⟩]⟩ := by
   decide +kernel
 
+/-- The two-character numerator of each archived localization value. -/
 def numerators : Fin 2 → Index .hirzebruchOne → Polynomial
   | 0, i =>
   (#[(MvPolynomial.C ((-1/1152) : ℚ))*(MvPolynomial.X 1)^2
@@ -196,10 +203,13 @@ def numerators : Fin 2 → Index .hirzebruchOne → Polynomial
     0] :
     Array (Polynomial))[i.val]'i.isLt
 
+/-- The two-character denominator of each archived localization value. -/
 def denominators (_ : Fin 2) (_ : Index .hirzebruchOne) : Polynomial := (MvPolynomial.C (1 : ℚ))
 
+/-- Ordinary specialization indexed by cotangent power and toric basis state. -/
 def ordinary (_ : Fin 2) (_ : Index .hirzebruchOne) : ℚ := 0
 
+/-- The native fraction in the localized character field. -/
 def equivariant (m : Fin 2) (j : Index .hirzebruchOne) : Coefficient :=
   embed (numerators m j) / embed (denominators m j)
 
@@ -279,6 +289,7 @@ end OneBlowup.Generator0
 
 namespace OneBlowup.Generator1
 
+/-- Native one-marked requests at cotangent powers five and six. -/
 def requests : Fin 2 → Index .hirzebruchOne → SurfaceQuery .hirzebruchOne
   | 0, i =>
   (#[⟨2, ![0, 1], [⟨.unit, 5⟩]⟩,
@@ -297,6 +308,7 @@ theorem frame : ∀ (m : Fin 2) (j : Index .hirzebruchOne),
     requests m j = ⟨2, generator .hirzebruchOne 1, [⟨state .hirzebruchOne j, m.val+5⟩]⟩ := by
   decide +kernel
 
+/-- The two-character numerator of each archived localization value. -/
 def numerators : Fin 2 → Index .hirzebruchOne → Polynomial
   | 0, i =>
   (#[(MvPolynomial.C ((1/576) : ℚ))*(MvPolynomial.X 1)
@@ -319,10 +331,13 @@ def numerators : Fin 2 → Index .hirzebruchOne → Polynomial
     (MvPolynomial.C ((1/1152) : ℚ))*(MvPolynomial.X 1)^4] :
     Array (Polynomial))[i.val]'i.isLt
 
+/-- The two-character denominator of each archived localization value. -/
 def denominators (_ : Fin 2) (_ : Index .hirzebruchOne) : Polynomial := (MvPolynomial.C (1 : ℚ))
 
+/-- Ordinary specialization indexed by cotangent power and toric basis state. -/
 def ordinary (_ : Fin 2) (_ : Index .hirzebruchOne) : ℚ := 0
 
+/-- The native fraction in the localized character field. -/
 def equivariant (m : Fin 2) (j : Index .hirzebruchOne) : Coefficient :=
   embed (numerators m j) / embed (denominators m j)
 
@@ -408,6 +423,7 @@ end OneBlowup.Generator1
 
 namespace TwoBlowups.Generator0
 
+/-- Native one-marked requests at cotangent powers five and six. -/
 def requests : Fin 2 → Index .blowupTwo → SurfaceQuery .blowupTwo
   | 0, i =>
   (#[⟨2, ![1, 0, 0], [⟨.unit, 5⟩]⟩,
@@ -428,6 +444,7 @@ theorem frame : ∀ (m : Fin 2) (j : Index .blowupTwo),
     requests m j = ⟨2, generator .blowupTwo 0, [⟨state .blowupTwo j, m.val+5⟩]⟩ := by
   decide +kernel
 
+/-- The two-character numerator of each archived localization value. -/
 def numerators : Fin 2 → Index .blowupTwo → Polynomial
   | 0, i =>
   (#[(MvPolynomial.C ((-1/1152) : ℚ))*(MvPolynomial.X 1)^2
@@ -453,10 +470,13 @@ def numerators : Fin 2 → Index .blowupTwo → Polynomial
     0] :
     Array (Polynomial))[i.val]'i.isLt
 
+/-- The two-character denominator of each archived localization value. -/
 def denominators (_ : Fin 2) (_ : Index .blowupTwo) : Polynomial := (MvPolynomial.C (1 : ℚ))
 
+/-- Ordinary specialization indexed by cotangent power and toric basis state. -/
 def ordinary (_ : Fin 2) (_ : Index .blowupTwo) : ℚ := 0
 
+/-- The native fraction in the localized character field. -/
 def equivariant (m : Fin 2) (j : Index .blowupTwo) : Coefficient :=
   embed (numerators m j) / embed (denominators m j)
 
@@ -544,6 +564,7 @@ end TwoBlowups.Generator0
 
 namespace TwoBlowups.Generator1
 
+/-- Native one-marked requests at cotangent powers five and six. -/
 def requests : Fin 2 → Index .blowupTwo → SurfaceQuery .blowupTwo
   | 0, i =>
   (#[⟨2, ![0, 1, 0], [⟨.unit, 5⟩]⟩,
@@ -564,6 +585,7 @@ theorem frame : ∀ (m : Fin 2) (j : Index .blowupTwo),
     requests m j = ⟨2, generator .blowupTwo 1, [⟨state .blowupTwo j, m.val+5⟩]⟩ := by
   decide +kernel
 
+/-- The two-character numerator of each archived localization value. -/
 def numerators : Fin 2 → Index .blowupTwo → Polynomial
   | 0, i =>
   (#[(MvPolynomial.C ((-1/1152) : ℚ))*(MvPolynomial.X 1)^2
@@ -584,10 +606,13 @@ def numerators : Fin 2 → Index .blowupTwo → Polynomial
     0] :
     Array (Polynomial))[i.val]'i.isLt
 
+/-- The two-character denominator of each archived localization value. -/
 def denominators (_ : Fin 2) (_ : Index .blowupTwo) : Polynomial := (MvPolynomial.C (1 : ℚ))
 
+/-- Ordinary specialization indexed by cotangent power and toric basis state. -/
 def ordinary (_ : Fin 2) (_ : Index .blowupTwo) : ℚ := 0
 
+/-- The native fraction in the localized character field. -/
 def equivariant (m : Fin 2) (j : Index .blowupTwo) : Coefficient :=
   embed (numerators m j) / embed (denominators m j)
 
@@ -675,6 +700,7 @@ end TwoBlowups.Generator1
 
 namespace TwoBlowups.Generator2
 
+/-- Native one-marked requests at cotangent powers five and six. -/
 def requests : Fin 2 → Index .blowupTwo → SurfaceQuery .blowupTwo
   | 0, i =>
   (#[⟨2, ![0, 0, 1], [⟨.unit, 5⟩]⟩,
@@ -695,6 +721,7 @@ theorem frame : ∀ (m : Fin 2) (j : Index .blowupTwo),
     requests m j = ⟨2, generator .blowupTwo 2, [⟨state .blowupTwo j, m.val+5⟩]⟩ := by
   decide +kernel
 
+/-- The two-character numerator of each archived localization value. -/
 def numerators : Fin 2 → Index .blowupTwo → Polynomial
   | 0, i =>
   (#[(MvPolynomial.C ((1/576) : ℚ))*(MvPolynomial.X 1)^2
@@ -716,10 +743,13 @@ def numerators : Fin 2 → Index .blowupTwo → Polynomial
     0] :
     Array (Polynomial))[i.val]'i.isLt
 
+/-- The two-character denominator of each archived localization value. -/
 def denominators (_ : Fin 2) (_ : Index .blowupTwo) : Polynomial := (MvPolynomial.C (1 : ℚ))
 
+/-- Ordinary specialization indexed by cotangent power and toric basis state. -/
 def ordinary (_ : Fin 2) (_ : Index .blowupTwo) : ℚ := 0
 
+/-- The native fraction in the localized character field. -/
 def equivariant (m : Fin 2) (j : Index .blowupTwo) : Coefficient :=
   embed (numerators m j) / embed (denominators m j)
 

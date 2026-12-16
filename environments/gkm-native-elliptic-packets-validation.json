@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "kind": "axiomatic_gw.gkm_native_elliptic_packets_validation",
+  "scope": "Three first-positive one-marked genus-one native packet queries at cotangent power one. Exact rational pairs are [numerator, denominator].",
+  "provenance": {
+    "producer": "gkm_localization",
+    "producer_revision": "a09c6625b280312721c5e0f2f915791781339aa5",
+    "producer_environment": {
+      "admcycles": "1.4",
+      "sage": "10.9"
+    },
+    "lean_toolchain": "leanprover/lean4:v4.32.0",
+    "packet_kind": "gkm_localization.novikov_action_jet",
+    "packet_schema_version": 2,
+    "mode": "Offline regeneration from the pinned native two-point, cubic and elliptic archives.",
+    "input_sha256": {
+      "environments/gkm-localization-source.json": "de3bea50b3f0a093fcfbe79ebb1d131b9bfce600f57407a69ff6b5f28f6e6a90",
+      "environments/gkm-inputs-osx-arm64.json": "062a32a9919fa5ddf806c353f5bb56256ca5dca31d170c246b9bfa39c3b11376",
+      "environments/gkm-elliptic-primitive.json": "cd5981ea4f7d87ed0d55e019258b983fad6cfcbaa80c9bd698ea80b4a5eeb56d",
+      "environments/gkm-first-calibration-comparison.json": "e50d50dc43b8be23e15a33234503157cdc2fd293774555dc0339d0d7ee52474c",
+      "environments/gkm-small-quantum-generators.json": "1117d4fb7140d12b7d1bae442a818df4a408c745aa9efde5673fa7f8c5005858"
+    }
+  },
+  "proofs": {
+    "public_cli": "Packet and native graph actions agree on the full retained curve window with loop order one. The labelled descendant uses the native two-point tail operator PrimitivePacketTails.calibration.",
+    "audited_query_theorems": {
+      "native_elliptic_request": "The ordered query is the archived row.",
+      "native_elliptic_value": "The packet descendant equals the archived equivariant coefficient.",
+      "native_elliptic_ordinary": "The packet descendant specializes to the recorded rational."
+    },
+    "public_geometric_input": {
+      "structure": "AxiomaticGW.GKM.PrimitiveNovikovWindow.EllipticRealization",
+      "fundamental": "The one-marked elliptic fundamental stratum realizes as 1.",
+      "kappa": "Column 0 realizes as the forgetful kappa_1 class.",
+      "cotangent": "Column 1 realizes as the original marked psi class.",
+      "loop": "Column 2 realizes as the nonseparating pushforward of 1 with ordered node flags.",
+      "rows": "Both GenusOnePsi.rows vanish under realization.",
+      "volume": "The integral of 1 on the three-pointed rational curve is 1."
+    },
+    "stable_map_interpretation": {
+      "local_library_theorem": "AxiomaticGW.GKM.PrimitiveNovikovWindow.elliptic_descendant_one_gw",
+      "source": "AxiomaticGW/GKM/Fixtures/PrimitivePacketEllipticGW.lean",
+      "scope": "A separate library theorem identifies the native descendant with the ordinary stable-map invariant under the geometric reconstruction hypotheses in its signature. The CLI audits listed here cover the packet equality and rational specialization.",
+      "additional_inputs": [
+        "SurfaceTheoryIdentification, string and dilaton laws, FullDescendantDivisorLaw and compatible divisor pairing",
+        "WDVV and Getzler boundary geometry with accepted relations and marking/gluing compatibilities",
+        "PsiForgetFormula, elliptic row and boundary realizations, and RationalTailIntersection for stable-map stabilization",
+        "SurfaceSeed line and exceptional primaries equal 1 and the genus-one hyperplane and exceptional seeds equal -1/8 and -1/24, respectively"
+      ]
+    }
+  },
+  "validation": {
+    "strict_lean_exit_code": 0,
+    "checks": "Regenerated the calibration, packet and full public Lean source byte-for-byte. Matched every printed theorem to its strict Lean log, checked unique theorem names and compared the archived equivariant and ordinary coefficients for the exact request.",
+    "axiom_allowlist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "runs": [
+    {
+      "request": {
+        "target": "X0",
+        "genus": 1,
+        "class": [1],
+        "insertions": [["H", 1]]
+      },
+      "energy_bound": 3,
+      "loop_order": 1,
+      "exact_equivariant_constant": [0, 1],
+      "ordinary_specialization": [0, 1],
+      "calibration_sha256": "a9a303643050cb58545359c8e623a07f3083a64de984fb7d236358ec8f70c9ee",
+      "packet_sha256": "53b077471f0d0fa2ac54dcf4d6dd7a66b298b5c436fc8993760e00066174326b",
+      "lean_source_sha256": "3eca45251fa3bb371e0f0149ded2a0fe2108b5baf5e8934bb7c2938b5a189da2",
+      "strict_log_sha256": "4e0028b09e35d7f64e115b0697e27220084bb52a7f2a1fd87cefa1b46b9cbb53",
+      "unique_axiom_audits": 60,
+      "packet_namespace": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709",
+      "query_namespace": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.Query_e148e8521516b136",
+      "curve_generators": [
+        "H"
+      ]
+    },
+    {
+      "request": {
+        "target": "X1",
+        "genus": 1,
+        "insertions": [["E1", 1]],
+        "class": [1, 0]
+      },
+      "energy_bound": 1,
+      "loop_order": 1,
+      "exact_equivariant_constant": [1, 12],
+      "ordinary_specialization": [1, 12],
+      "calibration_sha256": "d830b39959233655159eec691c20d36c6da3654eafc8942be546a6d5632a471e",
+      "packet_sha256": "84345ea84be50b0225c442185d9b82f6b9a784c4d1ebd36ffe724652fcac7512",
+      "lean_source_sha256": "57646d761cd3385242aecc7b15e3b124fd72094760ca8fa34b93822367c237b6",
+      "strict_log_sha256": "7530104eff0e2b3e706448e1958ab703aa1c8961ae70c64a78aeb1103386a736",
+      "unique_axiom_audits": 53,
+      "packet_namespace": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b",
+      "query_namespace": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.Query_5d5e3e9ae8322d14",
+      "curve_generators": [
+        "E",
+        "F"
+      ]
+    },
+    {
+      "request": {
+        "target": "X2",
+        "genus": 1,
+        "class": [0, 0, 1],
+        "insertions": [["H", 1]]
+      },
+      "energy_bound": 1,
+      "loop_order": 1,
+      "exact_equivariant_constant": [-1, 12],
+      "ordinary_specialization": [-1, 12],
+      "calibration_sha256": "95e70988a9ba28e4d153b2dd3e0dffa78c02c8af7e33f7a8745c8168e574f243",
+      "packet_sha256": "f8e9ccecaf9201f76067c8b47bca425d0ce6e86f41e605297fa09363b0e7f7cd",
+      "lean_source_sha256": "d0a36e4045512d4c605c65cf44e07fa4e59a059f14f5d21021aec80f6d566ef7",
+      "strict_log_sha256": "d6cdf20321718d9379d4694946ff3d3d8426318c1ad935c8547f33bd64130020",
+      "unique_axiom_audits": 53,
+      "packet_namespace": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a",
+      "query_namespace": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.Query_7b18c568925db0e3",
+      "curve_generators": [
+        "E1",
+        "E2",
+        "L"
+      ]
+    }
+  ],
+  "reproduction": {
+    "from": "Run from the repository root with its pinned Lean toolchain and built imports. Set target to X0, X1 or X2. Output goes into a fresh directory.",
+    "commands": [
+      "target=X0",
+      "run_dir=$(mktemp -d)",
+      "record=environments/gkm-native-elliptic-packets-validation.json",
+      "python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); print(json.dumps(next(r[\"request\"] for r in m[\"runs\"] if r[\"request\"][\"target\"] == sys.argv[2])))' \"$record\" \"$target\" > \"$run_dir/request.json\"",
+      "if [ \"$target\" = X0 ]; then energy=3; python3 scripts/gkm_plane_primitive_calibration.py export \"$run_dir/calibration.json\"; else energy=1; python3 scripts/gkm_blowup_primitive_calibration.py export \"$run_dir/calibration.json\" --target \"$target\"; fi",
+      "python3 scripts/gkm_novikov_action.py export --target \"$target\" --energy \"$energy\" --order 1 --calibration \"$run_dir/calibration.json\" --output \"$run_dir/packet.json\"",
+      "python3 scripts/gkm_packet_descendant.py \"$run_dir/request.json\" --packet \"$run_dir/packet.json\" --calibration \"$run_dir/calibration.json\" --native --certificate \"$run_dir/query.lean\" > \"$run_dir/result.json\"",
+      "lake env lean --threads=1 -DwarningAsError=true \"$run_dir/query.lean\" > \"$run_dir/strict.log\"",
+      "shasum -a 256 \"$run_dir\"/{calibration.json,packet.json,query.lean,strict.log}"
+    ],
+    "compare": "Match the four SHA-256 digests to the selected run and native_elliptic_ordinary_value in result.json to ordinary_specialization. The packet_namespace and query_namespace locate the audited declarations."
+  }
+}

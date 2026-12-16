@@ -105,7 +105,8 @@ private theorem genusZero_omega_eq (T U : TopologicalCohFT R V)
             U.relabel 0 (Fin 2 ⊕ Fin (n - 2)) S hsum h e
 
 omit [Algebra ℚ R] in
-private theorem omega_eq (T U : TopologicalCohFT R V)
+/-- The metric and genus-zero three-point tensor determine every stable correlator. -/
+theorem omega_eq_of_threePoint (T U : TopologicalCohFT R V)
     (hpairing : T.pairing = U.pairing)
     (hthree : T.omega 0 (Fin 3) StableArity.zero_fin_three =
       U.omega 0 (Fin 3) StableArity.zero_fin_three)
@@ -182,7 +183,7 @@ theorem classification (T : TopologicalCohFT R V) (g : ℕ)
     rw [GenusZeroCohFT.toCommFrobeniusAlgebra_correlator_zero_fin_three]
     rfl
   change U.omega g S h = T.omega g S h
-  exact omega_eq U T hpairing hthree g S h
+  exact omega_eq_of_threePoint U T hpairing hthree g S h
 
 end TopologicalCohFT
 

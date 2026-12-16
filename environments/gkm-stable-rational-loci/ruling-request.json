@@ -1,0 +1,57 @@
+{
+  "class": [
+    0,
+    2
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      2
+    ]
+  ],
+  "genus": 0,
+  "insertions": [
+    [
+      "E1",
+      0
+    ],
+    [
+      "H",
+      0
+    ],
+    [
+      "unit",
+      0
+    ],
+    [
+      "pt",
+      0
+    ],
+    [
+      "unit",
+      0
+    ]
+  ],
+  "schema_version": 1,
+  "target": "X1",
+  "vertices": [
+    {
+      "genus": 0,
+      "image": 1,
+      "marks": [
+        1,
+        3
+      ]
+    },
+    {
+      "genus": 0,
+      "image": 0,
+      "marks": [
+        2,
+        4,
+        5
+      ]
+    }
+  ]
+}

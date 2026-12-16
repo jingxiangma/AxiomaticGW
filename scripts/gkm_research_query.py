@@ -76,13 +76,62 @@ theorem submitted_presentation :
 """
 
 
+def primitive_polynomial_row(query):
+    """Recognize a full primitive class, a single basis insertion and power at least seven."""
+    from gkm_small_quantum_generators import BASIS
+    beta, marks = query["class"], query["insertions"]
+    if query["genus"] != 2 or sum(beta) != 1 or len(marks) != 1 or marks[0][1] < 7:
+        return None
+    label, power = marks[0]
+    return {"target": query["target"], "direction": beta.index(1),
+            "state": BASIS[query["target"]].index(label), "power": power}
+
+
+def primitive_pair_top_row(query):
+    """Identify both ordered cotangent insertions in the native primitive frame."""
+    from gkm_genus_two_primitive_pair_top import REQUESTS
+    from gkm_small_quantum_generators import BASIS
+    if query["genus"] != 2 or len(query["insertions"]) != 2:
+        return None
+    target = query["target"]
+    beta = tuple(query["class"])
+    labels, powers = map(tuple, zip(*query["insertions"]))
+    if (beta, powers, labels) not in REQUESTS[target]:
+        return None
+    return {"target": target, "direction": beta.index(1), "power": powers[0],
+            "states": [BASIS[target].index(label) for label in labels]}
+
+
+def classical_pair_row(query):
+    """Index any genus-two ordered pair in degree zero, including arbitrarily large powers."""
+    if query["genus"] != 2 or any(query["class"]) or len(query["insertions"]) != 2:
+        return None
+    from gkm_small_quantum_generators import BASIS
+    basis = BASIS[query["target"]]
+    return {"target": query["target"], "states": [basis.index(label) for label, _ in query["insertions"]],
+            "powers": [power for _, power in query["insertions"]]}
+
+
 def equivariant_fixture(claim):
     """Return the certified module, Lean namespace and index for a known full-field comparison."""
-    if "genus_two_primitive_high_row" in claim:
-        row = claim["genus_two_primitive_high_row"]
-        ns = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
-        fixture = f"GKM.GenusTwoPrimitiveHighReplay.{ns}.Generator{row['direction']}"
-        return "GKM.Fixtures.GenusTwoPrimitiveHighReplay", fixture, row["state"]
+    if "genus_two_classical_pair_row" in claim:
+        row = claim["genus_two_classical_pair_row"]
+        name = "GenusTwoClassicalPairBasis"
+        return "GKM.Fixtures.GenusTwoClassicalPairComparison", f"GKM.{name}", tuple(row["states"] + row["powers"])
+    if "genus_two_primitive_pair_top_row" in claim:
+        row = claim["genus_two_primitive_pair_top_row"]
+        section = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
+        name = "GenusTwoPrimitivePairNativeReplay"
+        return f"GKM.Fixtures.{name}", f"GKM.{name}.{section}.Generator{row['direction']}", row["power"]
+    if "genus_two_primitive_polynomial_row" in claim:
+        row = claim["genus_two_primitive_polynomial_row"]
+        return "GKM.Fixtures.GenusTwoPrimitiveHighPolynomial", "GKM.GenusTwoPrimitiveHigh", row["state"]
+    for key, replay in (("genus_two_primitive_quartic_row", "GenusTwoPrimitiveQuarticReplay"),
+                        ("genus_two_primitive_high_row", "GenusTwoPrimitiveHighReplay")):
+        if key in claim:
+            row = claim[key]
+            ns = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
+            return f"GKM.Fixtures.{replay}", f"GKM.{replay}.{ns}.Generator{row['direction']}", row["state"]
     if "primitive_two_markings_row" in claim:
         row = claim["primitive_two_markings_row"]
         namespace = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
@@ -123,6 +172,24 @@ def equivariant_fixture(claim):
         return "GKM.Fixtures.GenusTwoEnergyOneEquivariant", f"GKM.GenusTwoEnergyOne.{section}", row["index"]
     if "fiber_one_marking_row" in claim:
         return "GKM.Fixtures.F1FiberOneMarkingReplay", "GKM.F1FiberOneMarking", claim["fiber_one_marking_row"]
+    if "f1_energy_four_singleton_row" in claim:
+        from gkm_f1_energy_four_singletons import NAMESPACE
+        return f"GKM.Fixtures.{NAMESPACE}", f"GKM.{NAMESPACE}", claim["f1_energy_four_singleton_row"]
+    if "f1_line_singleton_row" in claim:
+        from gkm_f1_line_singletons import NAMESPACE
+        return f"GKM.Fixtures.{NAMESPACE}", f"GKM.{NAMESPACE}", claim["f1_line_singleton_row"]
+    if "higher_exceptional_singleton_row" in claim:
+        from gkm_f1_higher_exceptional import NAMESPACE
+        return f"GKM.Fixtures.{NAMESPACE}", f"GKM.{NAMESPACE}", claim["higher_exceptional_singleton_row"]
+    if "higher_hyperplane_row" in claim:
+        from gkm_f1_higher_hyperplane import NAMESPACE
+        return f"GKM.Fixtures.{NAMESPACE}", f"GKM.{NAMESPACE}", claim["higher_hyperplane_row"]
+    if "exceptional_hyperplane_row" in claim:
+        from gkm_f1_exceptional_hyperplane_pairs import NAMESPACE
+        return f"GKM.Fixtures.{NAMESPACE}", f"GKM.{NAMESPACE}", claim["exceptional_hyperplane_row"]
+    if "higher_exceptional_divisor_pair_row" in claim:
+        from gkm_bl2_higher_exceptional_divisor_pairs import NAMESPACE
+        return f"GKM.Fixtures.{NAMESPACE}", f"GKM.{NAMESPACE}", claim["higher_exceptional_divisor_pair_row"]
     if "zero_divisor_row" in claim:
         from gkm_zero_divisor_pairs import FRAMES
         row = claim["zero_divisor_row"]
@@ -144,7 +211,7 @@ def equivariant_fixture(claim):
     return None
 
 
-def specialization_source(incoming, literal, conclusion):
+def specialization_source(incoming, literal, conclusion, polynomial_terms=None):
     fraction = incoming.get("regular_representative", incoming["equivariant"])
     numerator = polynomial_text(fraction["numerator"], ring=True)
     denominator = polynomial_text(fraction["denominator"], ring=True)
@@ -161,7 +228,7 @@ noncomputable def gkmDenominator : GKM.EquivariantCoefficients.Polynomial :=
   {denominator}
 noncomputable def gkmFunction : Coefficient := embed gkmNumerator / embed gkmDenominator
 
-/-- The incoming equivariant function is regular in this presentation at zero weights. -/
+/-- The displayed equivariant function is regular in this presentation at zero weights. -/
 theorem ordinary_specialization : Specializes gkmFunction {literal} := by
   have hn : atZero gkmNumerator = ({n0} : ℚ) := by
     norm_num only [gkmNumerator, {evaluation}]
@@ -180,8 +247,18 @@ theorem comparison : ({conclusion}) ∧ Specializes gkmFunction {literal} :=
     row = equivariant_fixture(incoming)
     if row is not None:
         _, fixture, i = row
-        if "genus_two_primitive_high_row" in incoming:
-            return source + genus_two_primitive_high_source(incoming["genus_two_primitive_high_row"], fixture, evaluation)
+        if "genus_two_classical_pair_row" in incoming:
+            return source + genus_two_classical_pair_source(incoming["genus_two_classical_pair_row"],
+                                                            evaluation, literal)
+        if "genus_two_primitive_pair_top_row" in incoming:
+            return source + genus_two_primitive_pair_source(incoming["genus_two_primitive_pair_top_row"],
+                                                            fixture, evaluation)
+        if "genus_two_primitive_polynomial_row" in incoming:
+            return source + genus_two_primitive_source(incoming["genus_two_primitive_polynomial_row"],
+                                                       fixture, evaluation, polynomial_terms)
+        for key in ("genus_two_primitive_quartic_row", "genus_two_primitive_high_row"):
+            if key in incoming:
+                return source + genus_two_primitive_source(incoming[key], fixture, evaluation)
         if "primitive_two_markings_row" in incoming:
             row = incoming["primitive_two_markings_row"]
             surface = {"X0": "plane", "X1": "hirzebruchOne", "X2": "blowupTwo"}[row["target"]]
@@ -301,59 +378,262 @@ theorem exceptional_surface_comparison :
     return source
 
 
-def one_marked_binding_source(fixture, p, i, expression, accepted, evaluation, *, regular=None):
-    """Bind the full one-marked input and compare exact regular fraction representatives."""
+def marked_binding_source(fixture, p, i, expression, accepted, evaluation, *, regular=None):
+    """Bind the ordered request and compare exact regular fraction representatives."""
     unfold_input = "fixedInput, " if "fixedInput" in expression else ""
-    regular = regular or f"{fixture}.regular {p} {i}"
+    indices = str(i) if p is None else f"{p} {i}"
+    regular = regular or f"{fixture}.regular {indices}"
     return f"""
 /-- The producer and the ordinary reconstruction use the same class and marked state. -/
-theorem packet_binding : request = {fixture}.requests {p} {i} := by decide +kernel
+theorem packet_binding : request = {fixture}.requests {indices} := by decide +kernel
 
 theorem equivariant_comparison : {expression} = gkmFunction := by
   rw [{unfold_input}{fixture}.{accepted}, {fixture}.equivariant, gkmFunction]
   have hd : atZero gkmDenominator ≠ 0 := by norm_num [gkmDenominator, {evaluation}]
   apply (div_eq_div_iff (embed_ne_zero_of_atZero _ ({regular}))
     (embed_ne_zero_of_atZero _ hd)).mpr
-  first
-  | rfl
-  | norm_num [{fixture}.numerators, {fixture}.denominators, gkmNumerator, gkmDenominator,
-      map_add, map_mul, map_pow, embed_C, embed_X_zero, embed_X_one] <;> ring
+  conv =>
+    congr <;> (norm_num [{fixture}.numerators, {fixture}.denominators, gkmNumerator, gkmDenominator,
+      map_add, map_mul, map_pow, embed_C, embed_X_zero, embed_X_one]; ring_nf)
 
 """
 
 
-def genus_two_primitive_high_source(row, fixture, evaluation):
+# Retain the original helper name for Python callers of the one-marked certificate generator.
+one_marked_binding_source = marked_binding_source
+
+
+def primitive_polynomial_binding(row, surface, terms, evaluation):
+    """Check each required parity step against the native seeds and the polynomial recurrence."""
+    theory = "GKM.GenusTwoPrimitiveHigh"
+    ns = {"X0": "Plane", "X1": "OneBlowup", "X2": "TwoBlowups"}[row["target"]]
+    d, power, j = row["direction"], row["power"], row["state"]
+    args = f"{surface} {d}"
+    def poly(p):
+        return "reconstructedPolynomial" if p == power else f"polynomial{p}"
+    def step(p):
+        return f"step{p}"
+    maps = "map_mul, map_add, map_pow, embed_C, embed_X_zero, embed_X_one"
+    proof = f"""
+/-- Primitive generator, basis state and cotangent power of the ordered request. -/
+theorem packet_binding : request = ⟨2, GKM.SmallQuantumGeneratorComparison.generator {args},
+    [⟨GKM.SmallQuantumGeneratorComparison.state {surface} {j}, {power}⟩]⟩ := by decide +kernel
+"""
+    powers = [power] if power < 12 else range(6 + power % 2, power + 1, 2)
+    for p in powers:
+        access = "" if p == power else "private "
+        # Each polynomial proof grows with the requested degree. The CLI can bound replay by wall time.
+        proof += f"""
+{access}noncomputable def {poly(p)} : GKM.EquivariantCoefficients.Polynomial :=
+  {polynomial_text(terms[p], ring=True)}
+
+set_option maxHeartbeats 0 in
+private theorem {step(p)} : {theory}.value {args} {p-5} {j} = embed {poly(p)} := by
+"""
+        if p < 12:
+            if p < 7:
+                seed = f"GKM.GenusTwoPrimitiveHighReplay.{ns}.Generator{d}"
+                index = f"({p-5} : Fin 2) {j}"
+                value = f"{seed}.equivariant {index}"
+                defs = f"{seed}.equivariant, {seed}.numerators, {seed}.denominators"
+            else:
+                seed = f"GKM.GenusTwoPrimitiveHighSeeds.{ns}.Generator{d}"
+                index = f"({p-7} : Fin 5) {j}"
+                value = f"embed ({seed}.numerators {index})"
+                defs = (f"{seed}.numerators, GKM.GenusTwoPrimitiveHighSeeds.scaled, "
+                        "GKM.GenusTwoPrimitiveHighSeeds.homogeneous")
+            proof += f"  calc\n    _ = {value} := {seed}.exact_value {index}\n    _ = _ := by\n"
+            indent = "      "
+        else:
+            proof += f"  rw [{theory}.value_recurrence {args} {p-12} {j}, "
+            proof += ", ".join(step(p-t) for t in (2, 4, 6)) + "]\n"
+            defs = ", ".join([f"{theory}.sigma{k}" for k in (1, 2, 3)] +
+                             [poly(p-t) for t in (2, 4, 6)])
+            indent = "  "
+        proof += f"{indent}apply sub_eq_zero.mp\n{indent}conv_lhs =>\n"
+        proof += f"{indent}  norm_num [{poly(p)}, {defs}, {maps}]\n{indent}  ring_nf\n"
+    return proof + f"""
+/-- All coefficients of the expanded polynomial agree with the proved polynomial evaluator. -/
+theorem polynomial_reconstruction :
+    {theory}.polynomialValue {args} {power-5} {j} = reconstructedPolynomial :=
+  IsFractionRing.injective GKM.EquivariantCoefficients.Polynomial Coefficient
+    (({theory}.value_eq_embed {args} {power-5} {j}).symm.trans {step(power)})
+
+/-- Evaluation of the expanded polynomial at zero gives the ordinary specialization. -/
+theorem polynomial_at_zero : atZero reconstructedPolynomial = 0 := by
+  calc
+    _ = atZero ({theory}.polynomialValue {args} {power-5} {j}) := congrArg atZero polynomial_reconstruction.symm
+    _ = {theory}.ordinaryValue {surface} {power-5} {j} := {theory}.polynomialValue_atZero {args} {power-5} {j}
+    _ = 0 := by decide +kernel
+
+set_option maxHeartbeats 0 in
+/-- The recurrence's character polynomial is the full field element of the displayed fraction. -/
+theorem equivariant_comparison : {theory}.value {args} {power-5} {j} = gkmFunction := by
+  have hd : atZero gkmDenominator ≠ 0 := by norm_num [gkmDenominator, {evaluation}]
+  refine ({step(power)}).trans ((eq_div_iff (embed_ne_zero_of_atZero _ hd)).mpr ?_)
+  apply sub_eq_zero.mp
+  conv_lhs =>
+    norm_num [reconstructedPolynomial, gkmNumerator, gkmDenominator, {maps}]
+    ring_nf
+"""
+
+
+def genus_two_classical_pair_source(row, evaluation, literal):
+    """Evaluate the ordered constant-map vertex and bind its geometric and ordinary meanings."""
+    surface, section = {"X0": (".plane", "Plane"), "X1": (".hirzebruchOne", "OneBlowup"),
+                        "X2": (".blowupTwo", "TwoBlowups")}[row["target"]]
+    a, b = row["states"]
+    p, q = row["powers"]
+    theory = "GKM.GenusTwoClassicalPairBasis"
+    args = f"{surface} {a} {b} {p} {q}"
+    if p + q < 2 or p + q > 5:
+        computation = f"""  rw [{theory}.value_zero {args} (by decide +kernel)]
+  norm_num [gkmFunction, gkmNumerator, gkmDenominator, map_add, map_mul, map_pow,
+    embed_C, embed_X_zero, embed_X_one] <;> ring"""
+    else:
+        computation = f"""  have hd : atZero gkmDenominator ≠ 0 := by norm_num [gkmDenominator, {evaluation}]
+  rw [gkmFunction, eq_div_iff (embed_ne_zero_of_atZero _ hd)]
+  norm_num [{theory}.value, Fin.sum_univ_succ, GKM.GenusTwoPairHodgeMoments.weight,
+    GKM.GenusTwoPairHodgeMoments.coefficient, GKM.GenusTwoPairHodgeMoments.tangentFactor,
+    GKM.EquivariantCalibrationReplay.request, GKM.SurfaceFrames.{section}.request,
+    GKM.EllipticClassicalDiagonal.tangent, GKM.CurveFrames.{section}.request,
+    GKM.CurveConventionCertificate.character, gkmNumerator, gkmDenominator, map_add, map_mul,
+    map_pow, embed_C, embed_X_zero, embed_X_one, Matrix.cons_val_two, Matrix.cons_val_three,
+    Matrix.cons_val_four] <;>
+    (try simp only [← sub_eq_add_neg, neg_add_eq_sub, show y-x = -(x-y) by ring, inv_neg]) <;>
+    field_simp [x_ne_zero, y_ne_zero, x_sub_y_ne_zero] <;> ring"""
+    chosen = f"(X := SurfaceTarget{surface}) (a := {a}) (b := {b}) (p := {p}) (q := {q})"
+    arithmetic = "\n".join("  " + line for line in computation.splitlines())
+    return f"""
+open GKM.SmallQuantumGeneratorComparison (state)
+
+/-- The requested curve class, both marked states and both powers are retained in order. -/
+theorem packet_binding : request = ⟨2, 0,
+    [⟨state {surface} {a}, {p}⟩, ⟨state {surface} {b}, {q}⟩]⟩ := by decide +kernel
+
+local macro "check_classical_pair" : tactic => `(tactic|
+  (
+{arithmetic}
+  ))
+
+/-- The complete fixed-point sum equals the incoming rational function. -/
+theorem equivariant_comparison : {theory}.value {args} = gkmFunction := by check_classical_pair
+
+/-- The ordinary Chern pairing agrees with the rational output for this ordered query. -/
+theorem ordinary_comparison : {theory}.ordinary {args} = {literal} :=
+  (GKM.GenusTwoClassicalPairComparison.ordinary_eq {args}).trans (by decide +kernel)
+
+private abbrev pairDerivation :=
+  let law := @{theory}.geometric {chosen}
+  show _ from by
+    simp only [equivariant_comparison] at law
+    exact law
+
+/-- Geometric evaluation under constant-map realization and rational-tail comparison. -/
+theorem geometric_descendant_comparison : type_of% @pairDerivation := @pairDerivation
+
+private abbrev pairSpecialization :=
+  let law := @{theory}.descendant_specializes {chosen}
+  show _ from by
+    simp only [ordinary_comparison] at law
+    exact law
+
+/-- The stable-map descendant has the displayed ordinary specialization under the same inputs. -/
+theorem geometric_descendant_specialization : type_of% @pairSpecialization := @pairSpecialization
+
+private abbrev jointPairDerivation :=
+  let law := @GKM.GenusTwoClassicalPairComparison.descendant_specializes (X := SurfaceTarget{surface})
+    (a := state {surface} {a}) (b := state {surface} {b}) (p := {p}) (q := {q})
+  show _ from by
+    have hq : SurfaceGenusTwo.ClassicalPair.query (state {surface} {a}) (state {surface} {b}) {p} {q} =
+        request := by simpa only [SurfaceGenusTwo.ClassicalPair.query] using packet_binding.symm
+    have hv : SurfaceGenusTwo.ClassicalPair.value {surface} (state {surface} {a}) (state {surface} {b})
+        {p} {q} = {literal} := by decide +kernel
+    simp only [hq, hv] at law
+    exact law
+
+/-- Regular specialization agrees with the actual ordinary geometric evaluation of the same pair. -/
+theorem ordinary_geometric_comparison : type_of% @jointPairDerivation := @jointPairDerivation
+"""
+
+
+def genus_two_primitive_pair_source(row, fixture, evaluation):
+    """Bind both markings to the full submitted fraction and geometric descent theorem."""
     surface = {"X0": ".plane", "X1": ".hirzebruchOne", "X2": ".blowupTwo"}[row["target"]]
-    d, m, j = row["direction"], row["power"] - 5, row["state"]
-    regular = f"by norm_num [{fixture}.denominators, {evaluation}]"
-    binding = one_marked_binding_source(
-        fixture, m, j, f"GKM.GenusTwoPrimitiveHigh.value {surface} {d} ({m} : Fin 2).val {j}",
-        f"exact_value ({m} : Fin 2) {j}", evaluation, regular=regular)
+    d, r = row["direction"], row["power"]
+    a, b = f"({fixture}.first {r})", f"({fixture}.second {r})"
+    theory = "GKM.GenusTwoPrimitivePair"
+    binding = marked_binding_source(fixture, None, r, f"{theory}.value {surface} {d} {a} {b} {r}",
+                                    f"exact_value {r}", evaluation,
+                                    regular=f"by norm_num [{fixture}.denominators, {evaluation}]")
+    return binding + f"""
+private abbrev pairDerivation :=
+  let law := @{theory}.geometric (X := SurfaceTarget{surface}) (d := {d}) (a := {a}) (b := {b}) (r := {r})
+  show _ from by
+    simp only [equivariant_comparison] at law
+    exact law
+
+/-- The stable-map descendant is the reported two-character function, under the curve,
+localization, and rational-tail hypotheses of the reconstruction theorem. -/
+theorem geometric_descendant_comparison : type_of% @pairDerivation := @pairDerivation
+"""
+
+
+def genus_two_primitive_source(row, fixture, evaluation, polynomial_terms=None):
+    """Generate a stable-map comparison, including the top cotangent contribution at power four."""
+    surface = {"X0": ".plane", "X1": ".hirzebruchOne", "X2": ".blowupTwo"}[row["target"]]
+    d, power, j = row["direction"], row["power"], row["state"]
+    if power == 4:
+        theory = "GKM.GenusTwoPrimitiveQuartic"
+        binding = marked_binding_source(
+            fixture, None, j, f"{theory}.value {surface} {d} {j}", f"exact_value {j}", evaluation)
+        geometry_inputs = f"""
+    (Z : ConnectedDegreeZero C) (H : {theory}.MatchesCurveResolved {surface} Ω Z)"""
+        geometry_args = f"{surface} Ω Z {d} K H {j} R hloc"
+        loc_range = "Finset.range 3"
+        degree = f"quartic {surface} {d} {j}"
+    else:
+        theory = "GKM.GenusTwoPrimitiveHigh"
+        m = power - 5
+        if power >= 7:
+            binding = primitive_polynomial_binding(row, surface, polynomial_terms, evaluation)
+        else:
+            binding = marked_binding_source(
+                fixture, m, j, f"{theory}.value {surface} {d} ({m} : Fin 2).val {j}",
+                f"exact_value ({m} : Fin 2) {j}", evaluation,
+                regular=f"by norm_num [{fixture}.denominators, {evaluation}]")
+        geometry_inputs = f"""
+    (hmetric : ∀ i a, Ω.pairing.form (Pi.single i 1) a = ((tables {surface}).metric *ᵥ a) i)"""
+        geometry_args = f"{surface} {d} K {m} {j} R hmetric hloc"
+        loc_range = f"Finset.Ico {m} {m+4}"
+        degree = f"high {surface} {d} {m} {j}"
     return binding + f"""
 open GKM.BlowupQuantumIdempotents (Index)
 open GKM.SmallQuantumGeneratorComparison (generator)
 open GKM.EquivariantCalibrationReplay (tables)
 open Matrix
 
-/-- The primitive descendant follows from four genus-zero localization columns and
-the degree-zero genus-two ancestors, under the geometric rational-tail formula. -/
+/-- Scaling both torus characters gives the virtual dimension degree for this query. -/
+theorem equivariant_grading : CharacterDegree
+    (GKM.SurfaceCharacterDegrees.weight {surface} {j} + {power} -
+      (GKM.EquivariantCalibrationReplay.energy {surface} {d} + 2 : ℤ)) gkmFunction := by
+  rw [← equivariant_comparison]
+  exact GKM.PrimitiveCharacterDegrees.{degree}
+
+/-- The stable-map descendant equals the submitted equivariant fraction under the displayed geometric inputs. -/
 theorem geometric_descendant_comparison {{C : StableCurveCohomology Coefficient}}
     {{I : StableCurveIntegration C}} {{P : PsiClasses C}}
     {{Ω : GromovWittenTheory Coefficient (Index {surface} → Coefficient)
       (SurfaceTarget{surface}).Curve (SurfaceTarget{surface}).effective C}}
     {{M : StableMapDescendants Ω}} {{U : UnstableDescendantConventions M I}}
     {{G : StableMapIntersection U}} {{T : StableMapStabilization G}}
-    (K : RationalTailIntersection G T P)
-    (hmetric : ∀ i a, Ω.pairing.form (Pi.single i 1) a = ((tables {surface}).metric *ᵥ a) i)
-    (hloc : ∀ k ∈ Finset.Ico {m} {m+4}, ∀ i, U.invariant 0 (Fin 2) (generator {surface} {d})
-      ![0, k] ![Pi.single i 1, Pi.single {j} 1] = GKM.PrimitiveEllipticAllPowers.toric {surface} {d} k i {j})
-    (hzero : ∀ (s : Fin 5) a,
-      Ω.ancestorInvariant P I 2 (Fin 1) (GKM.GenusTwoLocalizationClass.stable 1) 0
-        (fun _ ↦ s.val) (fun _ ↦ a) = GKM.GenusTwoClassicalAncestors.value {surface}
-          ((GKM.EquivariantCalibrationReplay.request {surface}).restrictions *ᵥ a) s.val) :
+    (K : RationalTailIntersection G T P){geometry_inputs}
+    (R : GKM.GenusTwoPrimitiveGeometry.ClassicalRealization {surface} Ω P I)
+    (hloc : ∀ k ∈ {loc_range}, ∀ i, U.invariant 0 (Fin 2) (generator {surface} {d})
+      ![0, k] ![Pi.single i 1, Pi.single {j} 1] = GKM.PrimitiveEllipticAllPowers.toric {surface} {d} k i {j}) :
     M.invariant I 2 (Fin 1) (GKM.GenusTwoLocalizationClass.stable 1) (generator {surface} {d})
-      (fun _ ↦ {m+5}) (fun _ ↦ Pi.single {j} 1) = gkmFunction :=
-  (GKM.GenusTwoPrimitiveHigh.geometric {surface} {d} K {m} {j} hmetric hloc hzero).trans equivariant_comparison
+      (fun _ ↦ {power}) (fun _ ↦ Pi.single {j} 1) = gkmFunction :=
+  ({theory}.geometric_from_graph {geometry_args}).trans equivariant_comparison
 """
 
 
@@ -364,7 +644,7 @@ def elliptic_graph_source(row, fixture, evaluation):
     degree = "primary" if p == 0 else "cotangent"
     part = "1" if p == 0 else "2"
     insertion = "c" if p == 0 else "P.psi 1 (Fin 1) GenusOnePsi.stableArity 0 * c"
-    binding = one_marked_binding_source(fixture, p, i, f"{degree} {surface} fixedInput",
+    binding = marked_binding_source(fixture, p, i, f"{degree} {surface} fixedInput",
                                      degree + "_accepted", evaluation)
     return f"""
 open GKM.EllipticClassicalReplay
@@ -428,7 +708,7 @@ def primitive_elliptic_source(row, fixture, evaluation):
       c {p-2}) + I.integrate 1 (Fin 1) GenusOnePsi.stableArity (c {p-1})"""
         equality = f"graph_higher {surface} {d} F N P {p-2} {i} hk hp vol"
         accepted = "quadratic_accepted" if p == 2 else "cubic_accepted"
-    binding = one_marked_binding_source(fixture, p, i, expression, accepted, evaluation)
+    binding = marked_binding_source(fixture, p, i, expression, accepted, evaluation)
     return f"""
 open GKM.PrimitiveElliptic Matrix
 open GKM.BlowupQuantumIdempotents (Index)
@@ -592,6 +872,8 @@ def exceptional_insertion_source(query):
     if "pt" in labels:
         theorem = "oneBlowup_point" if target == "X1" else "twoBlowups_point"
         proof = f"{ns}.{theorem} request {decide} {decide} {decide}"
+    elif target == "X1" and "H" in labels:
+        proof = f"{ns}.oneBlowup_hyperplane request {decide} {decide} {decide}"
     elif target == "X2" and (beta[0] == 0 or beta[1] == 0):
         axis = 0 if beta[0] else 1
         foreign = 1 - axis
@@ -633,6 +915,12 @@ def incoming_claim(query, raw):
     import gkm_bl2_line_one_marking as line
     import gkm_bl2_line_point_unit_square as line_point_unit
     from gkm_f1_energy_two import FRAMES
+    import gkm_f1_exceptional_hyperplane_pairs as hyperplane_pairs
+    import gkm_f1_higher_hyperplane as higher_hyperplane
+    import gkm_f1_energy_four_singletons as energy_four_singletons
+    import gkm_f1_line_singletons as line_singletons
+    import gkm_f1_higher_exceptional as higher_singletons
+    import gkm_bl2_higher_exceptional_divisor_pairs as higher_divisor_pairs
     import gkm_f1_fiber_h as fiber_h
     import gkm_f1_fiber_one_marking as fiber_single
     import gkm_f1_fiber_remaining as fiber
@@ -644,7 +932,12 @@ def incoming_claim(query, raw):
     import gkm_genus_two_degree_zero as degree_zero
     import gkm_genus_two_divisor_pairs as divisor_pairs
     import gkm_genus_two_energy_one as primitive_frame
+    import gkm_genus_two_classical_pair_basis as classical_basis
+    import gkm_genus_two_classical_pair_units as classical_units
+    import gkm_genus_two_primitive_pair_top as primitive_pair
     import gkm_genus_two_primitive_high as primitive_high
+    import gkm_genus_two_primitive_high_seeds as primitive_seeds
+    import gkm_genus_two_primitive_quartic as primitive_quartic
     import gkm_genus_two_one_marking as singleton
     import gkm_genus_two_positive_pairs as positive_pairs
     import gkm_genus_two_unit_pairs as unit_pairs
@@ -660,7 +953,10 @@ def incoming_claim(query, raw):
     genus_two_frames = {module.KIND: module.REQUESTS for module in
                         (fiber, singleton, line, canonical, unit_pairs, divisor_pairs, positive_pairs,
                          line_point_unit, primitive_frame, f1_line, fiber_single, mixed_exceptional,
-                         double_pairs, double_singles, double_all, primitive_high)}
+                         double_pairs, double_singles, double_all, primitive_high, primitive_quartic,
+                         primitive_pair, primitive_seeds, hyperplane_pairs, higher_hyperplane, higher_singletons,
+                         line_singletons, energy_four_singletons, higher_divisor_pairs, classical_basis,
+                         classical_units)}
     genus_two_frames.update({positive_plane.kind(name): frame
                              for name, frame in positive_plane.REQUESTS.items()})
     divisor_targets = {zero_divisors.kind(t): t for t in zero_divisors.FRAMES}
@@ -730,6 +1026,20 @@ def incoming_claim(query, raw):
         if four_row is not None:
             claim["four_point_basis_row"] = four_row
         ordered = (beta, powers, labels)
+        if kind in (KIND, classical_basis.KIND, classical_units.KIND):
+            constant_row = classical_pair_row(query)
+            if constant_row is not None:
+                claim["genus_two_classical_pair_row"] = constant_row
+        if kind in (KIND, primitive_pair.KIND):
+            pair_row = primitive_pair_top_row(query)
+            if pair_row is not None:
+                claim["genus_two_primitive_pair_top_row"] = pair_row
+        high_row = primitive_polynomial_row(query)
+        if high_row is not None:
+            claim["genus_two_primitive_polynomial_row"] = high_row
+        if query["genus"] == 2 and ordered in primitive_quartic.REQUESTS[target]:
+            claim["genus_two_primitive_quartic_row"] = {"target": target, "direction": beta.index(1),
+                "state": primitive_quartic.BASIS[target].index(labels[0]), "power": powers[0]}
         if query["genus"] == 2 and ordered in primitive_high.REQUESTS[target]:
             claim["genus_two_primitive_high_row"] = {"target": target, "direction": beta.index(1),
                 "state": primitive_high.BASIS[target].index(labels[0]), "power": powers[0]}
@@ -751,6 +1061,18 @@ def incoming_claim(query, raw):
             claim["exceptional_cubic"] = EXCEPTIONAL_CUBICS[target, beta, labels]
         elif query["genus"] == 2 and ordered in double_singles.REQUESTS[target]:
             claim["double_exceptional_singleton_row"] = double_singles.REQUESTS[target].index(ordered)
+        elif query["genus"] == 2 and ordered in energy_four_singletons.REQUESTS[target]:
+            claim["f1_energy_four_singleton_row"] = energy_four_singletons.REQUESTS[target].index(ordered)
+        elif query["genus"] == 2 and ordered in line_singletons.REQUESTS[target]:
+            claim["f1_line_singleton_row"] = line_singletons.REQUESTS[target].index(ordered)
+        elif query["genus"] == 2 and ordered in higher_singletons.REQUESTS[target]:
+            claim["higher_exceptional_singleton_row"] = higher_singletons.REQUESTS[target].index(ordered)
+        elif query["genus"] == 2 and ordered in higher_hyperplane.REQUESTS[target]:
+            claim["higher_hyperplane_row"] = higher_hyperplane.REQUESTS[target].index(ordered)
+        elif query["genus"] == 2 and ordered in hyperplane_pairs.REQUESTS[target]:
+            claim["exceptional_hyperplane_row"] = hyperplane_pairs.REQUESTS[target].index(ordered)
+        elif query["genus"] == 2 and ordered in higher_divisor_pairs.REQUESTS[target]:
+            claim["higher_exceptional_divisor_pair_row"] = higher_divisor_pairs.REQUESTS[target].index(ordered)
         elif query["genus"] == 2 and ordered in double_pairs.REQUESTS[target]:
             claim["double_exceptional_pair_row"] = double_pairs.REQUESTS[target].index(ordered)
         elif query["genus"] == 2 and ordered in primitive_frame.REQUESTS[target]:

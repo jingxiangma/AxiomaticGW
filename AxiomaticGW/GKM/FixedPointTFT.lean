@@ -28,7 +28,7 @@ namespace AxiomaticGW.GKM.FixedPointTFT
 open scoped BigOperators
 open TensorProduct FixedPointAlgebra
 
-variable {K ι : Type*} [Field K] [Fintype ι] [DecidableEq ι]
+variable {K ι : Type*} [CommRing K] [Fintype ι] [DecidableEq ι]
 
 /-- The actual canonical Casimir is the inverse Euler-metric tensor. -/
 theorem casimir_eq (euler : ι → Kˣ) :

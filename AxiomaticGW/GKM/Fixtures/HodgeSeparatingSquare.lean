@@ -27,9 +27,11 @@ open LoopSeparatingGysin SeparatingSquareGysin AdmcyclesHodgeStrataCandidates
 open HodgeDegreeTwoRawRelation
 open scoped TensorProduct
 
+/-- The fundamental stratum on the elliptic component bearing the old marking. -/
 noncomputable def markedUnit : TautologicalStratum 1 MarkedLabels :=
   TautologicalStratum.fundamental 1 MarkedLabels markedStable
 
+/-- The fundamental stratum on the elliptic component bearing only the node marking. -/
 noncomputable def unmarkedUnit : TautologicalStratum 1 UnmarkedLabels :=
   TautologicalStratum.fundamental 1 UnmarkedLabels unmarkedStable
 

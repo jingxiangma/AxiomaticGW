@@ -1,0 +1,560 @@
+{
+  "admcycles": "1.4",
+  "complete_relative_to_native_enumeration": false,
+  "counts": {
+    "supported_candidate": 0,
+    "uncovered": 1,
+    "zero_insertion": 7,
+    "zero_vertex_degree": 0
+  },
+  "exporter_sha256": "98f38010b154cdc268f2c802d317946cf864c1795de589481afed1aeb51181a0",
+  "frame_sha256": "062a32a9919fa5ddf806c353f5bb56256ca5dca31d170c246b9bfa39c3b11376",
+  "kind": "gkm_localization.fixed_locus_inventory",
+  "loci": [
+    {
+      "id": "0cbc799d8d6fb5448baed18623e50cd44fed2c2bd06588b00571c7e0bcf6e983",
+      "rational_vertex_excess": [],
+      "request": {
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "genus": 0,
+        "insertions": [
+          [
+            "E1",
+            0
+          ],
+          [
+            "E2",
+            0
+          ],
+          [
+            "E2",
+            0
+          ]
+        ],
+        "schema_version": 1,
+        "target": "X2",
+        "vertices": [
+          {
+            "genus": 0,
+            "image": 2,
+            "marks": [
+              1
+            ]
+          },
+          {
+            "genus": 0,
+            "image": 3,
+            "marks": [
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "status": "uncovered",
+      "unsupported_geometry": [
+        {
+          "arity": 2,
+          "kind": "unstable_contracted_vertex",
+          "vertex": 0
+        }
+      ],
+      "zero_marks": []
+    },
+    {
+      "id": "27cf9a123e3288b5d904e931b11203a9d58036bdeb836a90291dee138715877f",
+      "rational_vertex_excess": [],
+      "request": {
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "genus": 0,
+        "insertions": [
+          [
+            "E1",
+            0
+          ],
+          [
+            "E2",
+            0
+          ],
+          [
+            "E2",
+            0
+          ]
+        ],
+        "schema_version": 1,
+        "target": "X2",
+        "vertices": [
+          {
+            "genus": 0,
+            "image": 2,
+            "marks": []
+          },
+          {
+            "genus": 0,
+            "image": 3,
+            "marks": [
+              1,
+              2,
+              3
+            ]
+          }
+        ]
+      },
+      "status": "zero_insertion",
+      "unsupported_geometry": [
+        {
+          "arity": 1,
+          "kind": "unstable_contracted_vertex",
+          "vertex": 0
+        }
+      ],
+      "zero_marks": [
+        1
+      ]
+    },
+    {
+      "id": "4c445ee5354ec1564d8e2397b2d95b02db5453d73666c4b732ae2142792d0af4",
+      "rational_vertex_excess": [],
+      "request": {
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "genus": 0,
+        "insertions": [
+          [
+            "E1",
+            0
+          ],
+          [
+            "E2",
+            0
+          ],
+          [
+            "E2",
+            0
+          ]
+        ],
+        "schema_version": 1,
+        "target": "X2",
+        "vertices": [
+          {
+            "genus": 0,
+            "image": 2,
+            "marks": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "genus": 0,
+            "image": 3,
+            "marks": []
+          }
+        ]
+      },
+      "status": "zero_insertion",
+      "unsupported_geometry": [
+        {
+          "arity": 1,
+          "kind": "unstable_contracted_vertex",
+          "vertex": 1
+        }
+      ],
+      "zero_marks": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": "7ebfa5ae77ef85a197277283ac1cd32b6f10aa073a02146fe09b08c343b1f548",
+      "rational_vertex_excess": [],
+      "request": {
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "genus": 0,
+        "insertions": [
+          [
+            "E1",
+            0
+          ],
+          [
+            "E2",
+            0
+          ],
+          [
+            "E2",
+            0
+          ]
+        ],
+        "schema_version": 1,
+        "target": "X2",
+        "vertices": [
+          {
+            "genus": 0,
+            "image": 2,
+            "marks": [
+              2
+            ]
+          },
+          {
+            "genus": 0,
+            "image": 3,
+            "marks": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "status": "zero_insertion",
+      "unsupported_geometry": [
+        {
+          "arity": 2,
+          "kind": "unstable_contracted_vertex",
+          "vertex": 0
+        }
+      ],
+      "zero_marks": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "8c1faaa8d393bb5d4c4a73292e81e4c51db50715e8d23449271fc7bb42ceca9f",
+      "rational_vertex_excess": [],
+      "request": {
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "genus": 0,
+        "insertions": [
+          [
+            "E1",
+            0
+          ],
+          [
+            "E2",
+            0
+          ],
+          [
+            "E2",
+            0
+          ]
+        ],
+        "schema_version": 1,
+        "target": "X2",
+        "vertices": [
+          {
+            "genus": 0,
+            "image": 2,
+            "marks": [
+              1,
+              3
+            ]
+          },
+          {
+            "genus": 0,
+            "image": 3,
+            "marks": [
+              2
+            ]
+          }
+        ]
+      },
+      "status": "zero_insertion",
+      "unsupported_geometry": [
+        {
+          "arity": 2,
+          "kind": "unstable_contracted_vertex",
+          "vertex": 1
+        }
+      ],
+      "zero_marks": [
+        3
+      ]
+    },
+    {
+      "id": "a4bb64ec876297e0d5ec0b4b30c33a99188937add0ca664a7d31ff6f50eade32",
+      "rational_vertex_excess": [],
+      "request": {
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "genus": 0,
+        "insertions": [
+          [
+            "E1",
+            0
+          ],
+          [
+            "E2",
+            0
+          ],
+          [
+            "E2",
+            0
+          ]
+        ],
+        "schema_version": 1,
+        "target": "X2",
+        "vertices": [
+          {
+            "genus": 0,
+            "image": 2,
+            "marks": [
+              3
+            ]
+          },
+          {
+            "genus": 0,
+            "image": 3,
+            "marks": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "status": "zero_insertion",
+      "unsupported_geometry": [
+        {
+          "arity": 2,
+          "kind": "unstable_contracted_vertex",
+          "vertex": 0
+        }
+      ],
+      "zero_marks": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "a7d30630a5933603e805482b30c9712503b70eb3e1969cbd93b1d5993159455f",
+      "rational_vertex_excess": [],
+      "request": {
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "genus": 0,
+        "insertions": [
+          [
+            "E1",
+            0
+          ],
+          [
+            "E2",
+            0
+          ],
+          [
+            "E2",
+            0
+          ]
+        ],
+        "schema_version": 1,
+        "target": "X2",
+        "vertices": [
+          {
+            "genus": 0,
+            "image": 2,
+            "marks": [
+              2,
+              3
+            ]
+          },
+          {
+            "genus": 0,
+            "image": 3,
+            "marks": [
+              1
+            ]
+          }
+        ]
+      },
+      "status": "zero_insertion",
+      "unsupported_geometry": [
+        {
+          "arity": 2,
+          "kind": "unstable_contracted_vertex",
+          "vertex": 1
+        }
+      ],
+      "zero_marks": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "b0fa9e1e47a5b095e9601138c1860a8a6c01238cb27e31c6a242499c3419b12e",
+      "rational_vertex_excess": [],
+      "request": {
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "edges": [
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        "genus": 0,
+        "insertions": [
+          [
+            "E1",
+            0
+          ],
+          [
+            "E2",
+            0
+          ],
+          [
+            "E2",
+            0
+          ]
+        ],
+        "schema_version": 1,
+        "target": "X2",
+        "vertices": [
+          {
+            "genus": 0,
+            "image": 2,
+            "marks": [
+              1,
+              2
+            ]
+          },
+          {
+            "genus": 0,
+            "image": 3,
+            "marks": [
+              3
+            ]
+          }
+        ]
+      },
+      "status": "zero_insertion",
+      "unsupported_geometry": [
+        {
+          "arity": 2,
+          "kind": "unstable_contracted_vertex",
+          "vertex": 1
+        }
+      ],
+      "zero_marks": [
+        2
+      ]
+    }
+  ],
+  "native_count": 8,
+  "query": {
+    "class": [
+      0,
+      0,
+      1
+    ],
+    "genus": 0,
+    "insertions": [
+      [
+        "E1",
+        0
+      ],
+      [
+        "E2",
+        0
+      ],
+      [
+        "E2",
+        0
+      ]
+    ],
+    "schema_version": 1,
+    "target": "X2"
+  },
+  "sage": "10.9",
+  "schema_version": 1,
+  "source": {
+    "project": "gkm_localization",
+    "python_sources": {
+      "gkm_localization/__init__.py": "00d7e7813c8d1d60adc432430d35fa6a4806bceee008984c2b754091354375ec",
+      "gkm_localization/hodge_integral.py": "862d4f8c9b4915b96ce9f62c789f079ea82c8fecdb43d5f1c407a00ba424d043",
+      "gkm_localization/stable_map.py": "4e88e18487577642f86bcf1d8762c8ac117d4bfe4329c095bbb6fdd38258c53a",
+      "gkm_localization/target.py": "e0466e4ea6ba1db8c584051147831f2b11e59102fba533107623549b28bfc4e5",
+      "gkm_localization/target_builders.py": "b17fb2cfb2f9db8453601bf5e7e5a571a313f58bae7755915e890206fc06b9b5"
+    },
+    "reuse_license": "not established; no producer code is vendored",
+    "revision": "a09c6625b280312721c5e0f2f915791781339aa5",
+    "schema_version": 1
+  }
+}

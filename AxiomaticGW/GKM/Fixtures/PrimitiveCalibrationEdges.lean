@@ -36,6 +36,7 @@ def wall : (X : SurfaceTarget) → Fin 3 → Index X
   | .hirzebruchOne => ![2,0,3]
   | .blowupTwo => ![2,4,3]
 
+/-- The wall indexed by `t` represents the full primitive class indexed by `d`. -/
 def Active (X : SurfaceTarget) (d : Direction X) (t : Fin 3) : Prop :=
   ((fan X).edges (wall X t)).curve = generator X d
 
@@ -90,6 +91,7 @@ theorem realized (X : SurfaceTarget) (d : Direction X) (t : Fin 3) (h : Active X
   rw [one_smul]
   exact h
 
+/-- The tangent character of the oriented invariant curve indexed by `t`. -/
 def tangent (X : SurfaceTarget) (t : Fin 3) : Coefficient :=
   character ((fan X).edges (wall X t)).weight
 

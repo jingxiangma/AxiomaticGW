@@ -1,0 +1,45 @@
+{
+  "f1-line": {
+    "target": "X1",
+    "rows": 45,
+    "plan": "cbcde9d127a197e69add9a316d81637d6528234732d9b9b7d84ba2941eff5973",
+    "library": "e12152c785eddc588a542a766f25dbbce48f432720065fd72f8a8d7a2a929d10"
+  },
+  "f1-other": {
+    "target": "X1",
+    "rows": 184,
+    "plan": "711c69b01ea14a25c3908f4394721edceb43c965b2c158e15831b676ff31d364",
+    "library": "31d36d12d9c96e401581c1b0ec876b00a19b046b3d9076c778850052c4efdb65"
+  },
+  "bl2-triple": {
+    "target": "X2",
+    "rows": 44,
+    "plan": "b00c8acd8ee71331d180465e01e3ccdd4d33e3397ded2742bf1c1eb757a3a4e9",
+    "library": "54898851d1449d36c94e3884a727bfd6e9b9d1f29938f375de8492dd0aab4ab7"
+  },
+  "bl2-marked": {
+    "target": "X2",
+    "rows": 1096,
+    "plan": "20331dbbd876600e19755bba320243b4988b07e5b624f02fd8f0e024f3b4cc83",
+    "library": "e95114f04eb9c98f1e97dbd67f098d46b037c231028bad9c251217f285dc1380"
+  },
+  "bl2-direct": {
+    "target": "X2",
+    "rows": 1962,
+    "plan": "ea48a13968713a676709b72bab2f0664780bb9c4da39f1a3785e1e5d0a99776d",
+    "library": "435a196a941eb09e8522a6ea7a0a158d9e7ad9641298c6508c3ffb1ef0b56885"
+  },
+  "bl2-rulings": {
+    "target": "X2",
+    "rows": 56,
+    "plan": "3f187e2f86e53381907ae5639a62fe654c6abd973577e2ed0b7be155fbbe83d7",
+    "library": "ef84335134905ba78fd82f1c25e34f27366866b4e0566f48dd4247e1d4efa00e"
+  },
+  "bl2-triple-pairs": {
+    "target": "X2",
+    "rows": 75,
+    "plan": "771b8fdff7d6e02a47e79582b0b51e0e564d898b8f708a15599d4d28cf44417b",
+    "library": "229984219b64cd23698d2b9933251fe26b384235abe7dee00c56c0d4e33b8fb7",
+    "subset_of": "bl2-direct"
+  }
+}

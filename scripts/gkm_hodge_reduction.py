@@ -22,6 +22,9 @@ SEEDS = (((0, 0), (4,)), ((0, 0), (2, 3)), ((0, 0), (2, 2, 2)),
          ((0, 1), (3,)), ((0, 1), (2, 2)), ((0, 2), (2,)),
          ((1, 1), (2,)), ((1, 2), ()))
 KIND = "axiomatic_gw.exploration.genus_two_vertex_string_dilaton.v1"
+# The first control has repeated survivors; the fourth has an empty dilaton tail.
+DIRECT_CONTROLS = (((0, 0), (0, 3, 3)), ((0, 0), (1, 4)), ((1, 0), (0, 4)),
+                   ((2, 1), (1,)), ((0, 2), (0, 1, 3)), ((0, 1), (2, 1, 2)))
 
 
 def reduction(seeds):
@@ -57,11 +60,7 @@ def run(producer, pin, query=None):
     seeds = {(ls, psis): QQ(direct(2, list(ls), list(psis))) for ls, psis in SEEDS}
     value = reduction(seeds)
 
-    # Repeated survivors must appear separately in the string sum. The empty tail
-    # in the last dilaton control is stable in genus two.
-    controls = [((0, 0), (0, 3, 3)), ((0, 0), (1, 4)), ((1, 0), (0, 4)),
-                ((2, 1), (1,)), ((0, 2), (0, 1, 3)), ((0, 1), (2, 1, 2))]
-    for ls, psis in controls:
+    for ls, psis in DIRECT_CONTROLS:
         require(value(ls, psis) == direct(2, list(ls), list(psis)),
                 f"String/dilaton disagrees with direct integration at {ls}, {psis}")
     def entry(ls, psis, v):
@@ -72,7 +71,7 @@ def run(producer, pin, query=None):
     ledger = [entry(ls, psis, v) for (ls, psis), v in seeds.items()]
     result = {"kind": KIND, "source": pin, "environment": {"sage": sage_version,
               "admcycles": version("admcycles")}, "seeds": ledger,
-              "direct_controls": [{"lambda": list(ls), "psi": list(psis)} for ls, psis in controls]}
+              "direct_controls": [{"lambda": list(ls), "psi": list(psis)} for ls, psis in DIRECT_CONTROLS]}
     if query is None:
         return result
     signatures = set()

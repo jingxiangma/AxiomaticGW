@@ -73,7 +73,10 @@ private theorem multinomial_string {S : Type} [Fintype S] [DecidableEq S] (d : S
   rw [multinomial, h, Nat.cast_mul, mul_div_assoc]
 
 
-variable {C : StableCurveCohomology ℚ} {I : StableCurveIntegration C}
+section Coefficients
+
+variable {R : Type*} [CommRing R] [Algebra ℚ R]
+    {C : StableCurveCohomology R} {I : StableCurveIntegration C}
     (U : ForgetfulPushforward C I) (F : SeparatingPushforward C I)
     (N : NonseparatingPushforward C I) (P : PsiClasses C) (K : PsiForgetFormula P)
     (hK : TailCompatible K F N) (T : TailForgetCompatible C)
@@ -84,7 +87,7 @@ include U F N K hK T vol
 private theorem multinomial_geometry (n : ℕ) :
     ∀ (S : Type) [Fintype S], Fintype.card S = n →
       ∀ (_h : StableArity 0 S) (d : S → ℕ), (∑ s, d s) = n - 3 →
-        intersectionNumber P I 0 S d = multinomial d := by
+        intersectionNumber P I 0 S d = algebraMap ℚ R (multinomial d) := by
   classical
   induction n using Nat.strong_induction_on with
   | h n ih =>
@@ -95,13 +98,12 @@ private theorem multinomial_geometry (n : ℕ) :
       have hd : d = fun _ ↦ 0 :=
         funext (fun s ↦ Finset.sum_eq_zero_iff.mp hsum s (Finset.mem_univ s))
       subst d
-      have src := DVVCalculation.initial_zero P I (by decide : Fintype.card (Option Bool) = 3)
-        tailStable vol
-      have hb := DVVCalculation.value_of_powers P I 0 (fun _ : S ↦ 0) (p := [0,0,0]) (by
-        rw [Multiset.map_const', ← Finset.card, Finset.card_univ, hn, hthree]; rfl)
-      rw [← hb, src]
-      simp only [multinomial, Finset.sum_const_zero, Nat.factorial_zero, Nat.cast_one,
-        Finset.prod_const_one, div_one]
+      let e := Fintype.equivOfCardEq (α := Option Bool) (β := S)
+        (by rw [hn, hthree]; decide)
+      rw [intersectionNumber_of_stable P I 0 S h, PsiClasses.monomial_zero]
+      simpa only [map_one, multinomial, Finset.sum_const_zero, Nat.factorial_zero, Nat.cast_one,
+        Finset.prod_const_one, div_one] using
+        (I.integrate_rename 0 _ _ tailStable h e 1).trans vol
     obtain ⟨z, hz⟩ : ∃ s, d s = 0 := by
       by_contra! hall
       have ble := Finset.sum_le_sum (s := (Finset.univ : Finset S)) (f := fun _ ↦ 1)
@@ -136,17 +138,43 @@ private theorem multinomial_geometry (n : ℕ) :
         simp only [Equiv.symm_symm, he, intersectionNumber_of_stable P I 0 _ hs'.option,
           intersectionNumber_of_stable P I 0 _ hs']
         simpa only [map_one, one_mul] using string_integral U F N P K hK T vol hs' 1 k
-      _ = ∑ s, if k s = 0 then 0 else multinomial (Function.update k s (k s - 1)) := by
+      _ = algebraMap ℚ R (∑ s, if k s = 0 then 0 else
+          multinomial (Function.update k s (k s - 1))) := by
+        rw [map_sum]
         apply Finset.sum_congr rfl
         intro s _
         by_cases h0 : k s = 0
-        · rw [if_pos h0, if_pos h0]
+        · rw [if_pos h0, if_pos h0, map_zero]
         rw [if_neg h0, if_neg h0]
         apply ih (Fintype.card S') (by omega) S' rfl hs'
         rw [sum_lower k s h0, hsum, ht]
         omega
-      _ = multinomial k := multinomial_string k (by omega)
+      _ = algebraMap ℚ R (multinomial k) := congrArg _ (multinomial_string k (by omega))
       _ = _ := by rw [multinomial, multinomial, hsum, hprod]
+
+/-- The string equation and unit three-point volume determine rational multinomials
+in every coefficient algebra, including equivariant coefficient fields. -/
+theorem genusZeroPsiFormula_of_geometry_over : GenusZeroPsiFormula P I where
+  formula n h d := by
+    have hn : 3 ≤ n := by
+      simpa only [StableArity, Nat.mul_zero, zero_add, Fintype.card_fin] using h
+    simp only [genusZeroPsiValue, hn, true_and]
+    by_cases ht : (∑ s, d s) = n - 3
+    · rw [if_pos ht, multinomial_geometry U F N P K hK T vol n _ (Fintype.card_fin n) h d ht,
+        multinomial, ht, Nat.cast_prod]
+    · rw [if_neg ht, map_zero]
+      apply intersectionNumber_eq_zero_of_degree_ne P I _ _ h
+      simpa only [StableArity.dimension, Nat.mul_zero, zero_add, Fintype.card_fin] using ht
+
+end Coefficients
+
+variable {C : StableCurveCohomology ℚ} {I : StableCurveIntegration C}
+    (U : ForgetfulPushforward C I) (F : SeparatingPushforward C I)
+    (N : NonseparatingPushforward C I) (P : PsiClasses C) (K : PsiForgetFormula P)
+    (hK : TailCompatible K F N) (T : TailForgetCompatible C)
+    (vol : I.integrate 0 (Option Bool) tailStable 1 = 1)
+
+include U F N K hK T vol
 
 /-- All stable finite labeling sets have the top-dimensional factorial ratio and exact
 off-dimension vanishing. -/
@@ -155,19 +183,15 @@ theorem genusZero_intersection_of_geometry {S : Type} [Fintype S]
     intersectionNumber P I 0 S d = if (∑ s, d s) = Fintype.card S - 3 then
       ((Fintype.card S - 3).factorial : ℚ) / ∏ s, ((d s).factorial : ℚ) else 0 := by
   by_cases ht : (∑ s, d s) = Fintype.card S - 3
-  · rw [if_pos ht, multinomial_geometry U F N P K hK T vol _ S rfl h d ht, multinomial, ht]
+  · rw [if_pos ht, multinomial_geometry U F N P K hK T vol _ S rfl h d ht, multinomial, ht,
+      Algebra.algebraMap_self_apply]
   · rw [if_neg ht]
     apply intersectionNumber_eq_zero_of_degree_ne P I _ _ h
     simpa only [StableArity.dimension, Nat.mul_zero, zero_add] using ht
 
 /-- The rational string equation and the three-point volume realize the existing genus-zero
 multinomial interface, including the vanishing away from the top degree. -/
-theorem genusZeroPsiFormula_of_geometry : GenusZeroPsiFormula P I where
-  formula n h d := by
-    have hn : 3 ≤ n := by
-      simpa only [StableArity, Nat.mul_zero, zero_add, Fintype.card_fin] using h
-    rw [genusZero_intersection_of_geometry U F N P K hK T vol h d, Fintype.card_fin,
-      genusZeroPsiValue, Algebra.algebraMap_self_apply]
-    simp only [hn, true_and, Nat.cast_prod]
+theorem genusZeroPsiFormula_of_geometry : GenusZeroPsiFormula P I :=
+  genusZeroPsiFormula_of_geometry_over U F N P K hK T vol
 
 end AxiomaticGW.PointTarget

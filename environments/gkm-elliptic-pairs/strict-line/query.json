@@ -1,0 +1,20 @@
+{
+  "class": [
+    0,
+    0,
+    1
+  ],
+  "genus": 1,
+  "insertions": [
+    [
+      "H",
+      0
+    ],
+    [
+      "E2",
+      1
+    ]
+  ],
+  "schema_version": 1,
+  "target": "X2"
+}

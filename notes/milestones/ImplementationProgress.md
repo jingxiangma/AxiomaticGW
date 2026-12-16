@@ -6,6 +6,1337 @@ Each entry records the accepted scope, implementation commit, a link to the cano
 
 Older entries preserve their then-current scope and next gate; explicit follow-up paragraphs record work completed by later revisions.
 
+## 2026-12-16. Phase 2 ordered work lists and the triple-line unit ancestor
+
+The [verified count](#2026-12-16-phase-2-point-descendant-in-the-pullback-of-a-line) remains **1,812 of 5,199**. In class $(E_1,E_2,H-E_1-E_2)=(0,0,3)$ Lean checked all ten raw boundary terms separately at the unit with residual power three. Each term is zero. Thus the power-five **ancestor** vanishes. The descendant requires the proper terms in the calibration transfer. This calculation adds no numerical descendant row.
+
+The [offline replay](../../scripts/replay_blowup_phase2.py) accepts `triple-unit-ancestor` and reconstructs the twelve checked modules from the existing triple-line templates. The [base table](../../environments/bl2-triple-line-point/Base.lean) binds ancestor key 50 to the full curve, unit and power. The replay checks the source digest and all eleven axiom reports.
+
+The [work-list exporter](../../scripts/blowup_phase2_work.py) retains each original open index within its target. The [coverage intervals](../../environments/blowup-phase2/covered.json) are inclusive zero-based positions within the frozen request manifest. They encode the [Lean finite-set export](../../environments/blowup-phase2/Coverage.lean) for 417 first-blowup and 1,307 second-blowup rows. Two second-ruling point pairs entered that export after numbering. The exporter restores their positions before removing the completed rows. It also checks the 40 individual additions against pinned proof inputs. The intervals and source checks reproduce the recorded allocation. They confer no numerical acceptance.
+
+```sh
+python3 -BS scripts/blowup_phase2_work.py X1
+python3 -BS scripts/blowup_phase2_work.py X2
+```
+
+The two lists contain 229 and 3,158 requests respectively, with ordered insertions and full effective coordinates. To check the compressed base against a fresh export with the dependencies built, run the following in the serial Lean slot.
+
+```sh
+lake env lean --threads=1 -DwarningAsError=true environments/blowup-phase2/Coverage.lean > /tmp/blowup-coverage.log &&
+  python3 -BS scripts/blowup_phase2_work.py X1 --check-base /tmp/blowup-coverage.log
+```
+
+## 2026-12-16. Phase 2 point descendant in the pullback of a line
+
+The positive-degree genus-two ledger through two markings contains **1,812 of 5,199** distinct ordered requests. The plane has 48 carried rows, the first blowup 427 verified and 229 open, and the second blowup 1,337 verified and 3,158 open. These counts combine the existing finite-set results with individually verified ordered rows.
+
+In second-blowup coordinates $(E_1,E_2,H-E_1-E_2)=(1,1,1)$, the [ten graph terms](../../environments/bl2-pullback-point/Square079.lean) give the ancestor $-119/5760$. The [proper terms](../../environments/bl2-pullback-point/Input79.lean) contribute $95/5760$ using the [lower ancestors](../../environments/bl2-pullback-point/Lower.lean). Thus $\tau_3(\mathrm{pt})$ is $-1/240$. The [eleven ordered claims](../../environments/bl2-pullback-point/Uses79.lean) retain the complete marking order.
+
+| Original indices | Insertions, both orders for pairs | Value |
+| --- | --- | ---: |
+| 1535 | $\tau_3(\mathrm{pt})$ | $-1/240$ |
+| 1561, 1635 | $\tau_0(1),\tau_4(\mathrm{pt})$ | $-1/240$ |
+| 1562, 1634 | $\tau_1(1),\tau_3(\mathrm{pt})$ | $-1/80$ |
+| 1585, 1639 | $\tau_0(H),\tau_3(\mathrm{pt})$ | $-1/240$ |
+| 1599, 1603 | $\tau_0(E_1),\tau_4(E_1)$ | $1/240$ |
+| 1623, 1627 | $\tau_0(E_2),\tau_4(E_2)$ | $1/240$ |
+
+The divisor pairing of $E_i$ with $H$ vanishes, leaving the lowered insertion with $E_i^2=-\mathrm{pt}$. The [offline replay](../../scripts/replay_blowup_phase2.py) shares the triple-line calibration code, checks its recurrence anew on the seven nonzero subcurves, and binds each result to its literal CheckedDescendant statement. Run `python3 -BS scripts/replay_blowup_phase2.py pullback` with the library imports built. The [geometric inputs](../mathematics/SurfaceReconstructionInputs.md) remain explicit.
+
+## 2026-12-16. Phase 2 hyperplane pairs on the exceptional curve
+
+The positive-degree genus-two ledger through two markings contains **1,801 of 5,199** ordered requests. The 48 plane rows are carried forward. The first blowup has 427 verified and 229 open, the second has 1,326 verified and 3,169 open.
+
+On the first blowup the [seven ordered requests](../../environments/f1-hyperplane-pairs/Exact.lean) have value zero. Both insertions are hyperplanes. In class $3E$ the powers are $(1,3),(2,2),(3,1)$, original indices 188–190. In class $4E$ they are $(1,4),(2,3),(3,2),(4,1)$, indices 219–222. The [transfer proof](../../environments/f1-hyperplane-pairs/Pairs.lean) kills each positive tail by its hyperplane calibration column. The four distinct leading ancestors require 44 individual signed graph checks, including the fundamental corrections. The [315 shared components](../../environments/f1-hyperplane-pairs/Components.md) are proved by the lower-genus recurrence with exact keys. No support hypothesis is added.
+
+Run `python3 -BS scripts/replay_blowup_phase2.py hyperplane` after building `AxiomaticGW.GKM.Fixtures.F1InteriorGraded` and `AxiomaticGW.Surfaces.Fixtures.ComponentVirtualDimension`. The offline archive reproduces all 122 Lean modules. The count records separate ordered proofs, without assuming a new aggregate coverage theorem.
+
+## 2026-12-16. Phase 2 ordered point insertions on the blowups
+
+The positive-degree genus-two ledger through two markings contains **1,794 of 5,199** ordered requests. The plane contributes 48 carried rows, the first blowup 420 and the second blowup 1,326. The remaining counts are 236 and 3,169 respectively on the blowups. All indices below refer to the [original assignments](#2026-12-16-phase-2-ordered-blowup-queries) within each surface.
+
+On the first blowup in class $(E,F)=(1,1)$, [claims 99 and 106](../../environments/f1-line-exceptional-point/Pair099.lean) each give $1/2880$ for the two orders of $\tau_3(E_1),\tau_0(\mathrm{pt})$. The [eleven signed contributions](../../environments/f1-line-exceptional-point/Leading099Data.lean) sum to $13/2880$ and the eight terms in each proper correction sum to $-12/2880$. [Virtual dimension pruning](../../AxiomaticGW/GKM/Fixtures/F1InteriorGraded.lean) preserves each original summand, including the fundamental correction.
+
+On the second blowup in class $(E_1,E_2,H-E_1-E_2)=(0,0,3)$, [row 4](../../environments/bl2-triple-line-point/Uses54.lean) gives zero for $\tau_3(\mathrm{pt})$. All ten terms of the [one-marking square](../../environments/bl2-triple-line-point/Square054.lean) vanish separately. The [calibration](../../environments/bl2-triple-line-point/Calibration.lean) and [singleton transfer](../../environments/bl2-triple-line-point/Input54.lean) give the mixed value. Both orders of the string (30, 114), dilaton (31, 113) and divisor pairs (56, 118 for $H$, 81, 122 for $E_1$, 106, 126 for $E_2$) also give zero. The string pair has $\tau_4(\mathrm{pt})$, the other pairs have $\tau_3(\mathrm{pt})$.
+
+The [offline replay](../../scripts/replay_blowup_phase2.py) uses only the archived Lean sources and built project imports. Run `python3 -BS scripts/replay_blowup_phase2.py line` and `python3 -BS scripts/replay_blowup_phase2.py triple-line` serially. Each row has a literal CheckedDescendant theorem with only standard Lean axioms. These are reconstruction results under the [existing geometric inputs](../mathematics/SurfaceReconstructionInputs.md). No new geometric support assumption or equivariant comparison is used.
+
+## 2026-12-16. Phase 2 squared unit and exceptional insertions
+
+The positive-degree genus-two ledger contains **1,781 of 5,199** ordered requests with at most two markings. The plane contributes 48 carried rows, the first blowup 418 and the second blowup 1,315. The remaining blowup counts are 238 and 3,180.
+
+The [standalone two-ruling replay](../../scripts/replay_bl2_ruling_squares.py) verifies both orders of $\tau_2(1),\tau_2(E_i)$ in classes $(1,0,1)$ for $i=1$ and $(0,1,1)$ for $i=2$. The value is $1/1440$ in each case. In the [native archive](../../environments/gkm-bl2-positive-plane-energy-two-pairs.json) these are rows 213, 247, 118 and 167, respectively. Their original second-blowup work indices are 1218, 1231, 291 and 310. Each of the eleven signed terms in the leading square evaluates to zero separately on each ruling. The entire value comes from the proper correction. Lean checked the ordinary reconstruction, equality in the character field and regular specialization with only standard axioms. The [geometric inputs](../mathematics/SurfaceReconstructionInputs.md) remain explicit.
+
+For offline replay with the prerequisites built, run `python3 -BS scripts/replay_bl2_ruling_squares.py`. The program reconstructs the exact checked source from the [earlier profile](../../AxiomaticGWTest/GKM/BlowupRulingUnitExceptional.lean), pins the resulting source digest and checks the new signed sums independently in Lean. The 1,315 rows are the disjoint union of 1,307 covered by the finite-set theorem and eight separately verified ruling rows. The general point-free coverage lemmas alone supply no numerical rows. There are 56 point-free ruling requests left.
+
+## 2026-12-16. Phase 2 ordered product and ruling replay
+
+The [previous allocation](#2026-12-16-phase-2-ordered-blowup-queries) retains its original indices. The positive-degree genus-two ledger now contains **1,777 of 5,199** requests with at most two markings.
+
+| Target | Verified | Open |
+| --- | ---: | ---: |
+| Plane, carried forward | 48 | 0 |
+| First blowup | 418 | 238 |
+| Second blowup | 1,311 | 3,184 |
+
+**First blowup.** At $(E,F)=(1,1)$, original interior row 110, [F1LinePointProduct.accepted](../../AxiomaticGW/Surfaces/Fixtures/F1LinePointProduct.lean) proves $\langle\tau_1(\mathrm{pt}),\tau_1(\mathrm{pt})\rangle_{2,H}=1/144$ in the mixed reconstruction. It evaluates the 25 signed graph sources and retains all six positive-tail terms. The three proper ancestor values vanish. The isolated build and the literal query test passed with standard Lean axioms. This is one arithmetic certificate. Interpretation as a GW value still uses the [geometric inputs](../mathematics/SurfaceReconstructionInputs.md). The remaining blocks at $2F,H,H+E,3E,4E$ have 64, 47, 64, 27 and 36 rows respectively.
+
+**Second blowup.** All 280 representatives passed for the shift from $(0,1,1)$ to $(1,1,1)$. The [second-ruling replay](../../AxiomaticGW/GKM/Fixtures/BlowupTwoSecondRulingPointPairReplay.lean) built for native rows 198 and 199. Both orders give zero. The [coverage theorem](../../AxiomaticGW/GKM/Fixtures/BlowupRulingPointBenchmark.lean) gives 1,307 rows. The export contains exactly the previous 1,305 plus the two new queries.
+
+The [unit and exceptional-divisor replay](../../AxiomaticGWTest/GKM/BlowupRulingUnitExceptional.lean) adds native rows 246, 214, 166 and 119. On $(1,0,1)$ with $E_1$ and $(0,1,1)$ with $E_2$, both orders of $\tau_3(1),\tau_1(E_i)$ give $1/960$. The eleven leading terms vanish separately on each ruling. The proper correction gives the full value. These four rows have separate ordinary, field and specialization proofs. The ledger counts the disjoint union by exact ordered query. The finite-set theorem alone covers 1,307. There are 60 point-free ruling requests left.
+
+## 2026-12-16. Phase 2 ordered blowup queries
+
+The [previous checkpoint](#2026-12-16-higher-energy-singletons-and-ordered-pairs) had 1,666 of the 5,199 positive-degree genus-two requests with at most two markings. The two blowup assignments are the complements of the checked finite sets in the [frozen request manifest](../../environments/genus-two-few-markings-requests.json). Each request carries its target, genus, full effective coordinates and ordered labels and cotangent powers. The fixed 48 plane queries have been carried forward. The separate class-zero suite is unchanged. Hosted checks remain paused.
+
+| Target | Assigned at checkpoint | Newly verified | Numerical total | Remaining |
+| --- | ---: | ---: | ---: | ---: |
+| Plane | 0 | 0 | 48 / 48 | 0 |
+| First blowup | 343 | 104 | 417 / 656 | 239 |
+| Second blowup | 3,190 | 0 | 1,305 / 4,495 | 3,190 |
+| Total | 3,533 | 104 | 1,770 / 5,199 | 3,429 |
+
+**First blowup.** The [line calculation](../../AxiomaticGW/Surfaces/Fixtures/F1LineSingletons.lean) and [energy-four calculation](../../AxiomaticGW/Surfaces/Fixtures/F1EnergyFourSingletons.lean) evaluate every singleton at the three remaining classes with positive plane degree. The square calculation uses ten signed graph contributions per singleton. The calibration recursion retains the full class in each tail. On $H+E$, the point ancestor $1/1152$ cancels the tail $-1/1152$.
+
+| Effective coordinates $(E,F)$ | $d=c_1$ degree | $\tau_{d+2}(1)$ | $\tau_{d+1}(H)$ | $\tau_{d+1}(E)$ | $\tau_d(\mathrm{pt})$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| $(1,1)$ | 3 | $19/2880$ | $-1/960$ | $1/960$ | $-1/240$ |
+| $(0,2)$ | 4 | $25/1152$ | $-21/1280$ | $-29/3840$ | $13/2880$ |
+| $(2,1)$ | 4 | $83/11520$ | $0$ | $1/320$ | $0$ |
+
+The [line replay](../../AxiomaticGW/GKM/Fixtures/F1LineSingletonReplay.lean) and [energy-four replay](../../AxiomaticGW/GKM/Fixtures/F1EnergyFourSingletonReplay.lean) bind the 12 ordinary answers to the exact GKM requests, full character fractions and regular specializations. The pinned producer ran with Sage and admcycles with online lookup disabled. It shares the chosen basis and query frame with the ordinary calculation. The [32 line rows](../../AxiomaticGW/GKM/Fixtures/F1LineMarkedBenchmark.lean) and [72 energy-four rows](../../AxiomaticGW/GKM/Fixtures/F1EnergyFourMarkedBenchmark.lean) include the same 12 answers and 92 ordered consequences of string, dilaton and the two divisor equations. The latter retain the signed cup correction. At $E+F$ the four already verified zero-divisor rows are excluded. All 104 new rows have ordinary certificates. Only the 12 singletons received a separate native calculation. The [geometric inputs](../mathematics/SurfaceReconstructionInputs.md) are still needed for interpretation.
+
+**Pending verification.** The next two-point blowup requests are indices 653 and 654 in the zero-based target list, or 198 and 199 in the positive-plane pair archive. They have class $(0,1,1)=E_2+L$ and ordered insertions $(\mathrm{pt},\tau_1(\mathrm{pt}))$ and $(\tau_1(\mathrm{pt}),\mathrm{pt})$. The fixed shift adds $E_1$, giving $(1,1,1)$. The first 200 of 280 graph representatives, the signed sum of the candidate table and the three divisor coefficients have passed Lean. Both numerical requests remain open until the remaining representatives and the ordinary and native comparisons pass. The first ruling has a different shifted class.
+
+The 239 open $F_1$ requests are all ordered pairs. The five blocks at $2F,H,H+E,3E,4E$ have 64, 48, 64, 27 and 36 rows. The isolated worktree groups these into 123 candidate leading ancestor keys while retaining each ordered transfer. This preparation adds no numerical certificates.
+
+**Phase 2 proof preparation.** The 239 ordered rows on the first blowup now have candidate corrections from exact calibration inversion. Of 149 distinct proper ancestor keys, 122 have candidate rational values and 27 are themselves leading keys of lower-energy open requests. Those 27 enter 68 ordered corrections. The other 171 corrections have no remaining variable. In particular seven hyperplane pairs on $3E$ and $4E$ have empty proper transfers. The search reproduced 27 existing square ancestors and the signed calibration tables through order six. The numerical ledger still requires the Lean proofs of the leading graph sums and transfers.
+
+On the second blowup, the 64 remaining ruling pairs without a point are disjoint from the two pending point pairs. Using the [proper ancestor values](../../AxiomaticGW/Surfaces/Fixtures/RulingPairs/ProperKeys.lean) and the [single-marking coefficients](../../AxiomaticGW/Surfaces/Fixtures/RulingSingletons/Transfer.lean) reproduces all 1,072 signed tail terms of the [ordered transfer](../../AxiomaticGW/Surfaces/Fixtures/RulingPairs/Transfer.lean), including repeated terms. Subtracting each correction from the native target specifies 32 full-class sums to check, sixteen per ruling. Neither these targets nor the first-blowup candidates add verified rows.
+
+**Graph calculations awaiting kernel checks.** Using the pinned admcycles [square](../../environments/genus-two-psi-square-exploration.json) and [product](../../environments/genus-two-psi-product-exploration.json) relations, the isolated calculation now supplies all 123 leading sums for $F_1$. It also reproduces the 134 proper ancestors with total cotangent power at least two obtained by inverting the mixed transfer. The 15 low-power proper ancestors still require their terminal checks. The 239 ordered candidates include 176 nonzero values. For example the proposed value of $\langle\tau_1(\mathrm{pt})\tau_1(\mathrm{pt})\rangle_{2,H}$ is $1/144$ with six signed tail terms and zero net correction. On the second blowup all 32 proposed leading sums agree with the native values after the proper corrections. These calculations share primary tables, class-zero normalizations and the marked relation frames with the reconstruction. No candidate has been added to the numerical totals.
+
+**Ordered proof inputs, pending Lean.** Each of the 239 open $F_1$ pairs now has a draft claim bound to its full class, both insertions in order and a rational answer in the isolated worktree. The 3,012 signed transfer terms retain repeated occurrences. Among the 149 proper ancestors, 50 keys and proposed values match earlier [fiber](../../AxiomaticGW/Surfaces/Fixtures/BlowupF1FiberInteriorPairs.lean) and [double exceptional](../../AxiomaticGW/Surfaces/Fixtures/BlowupF1DoubleExceptionalInteriorPairs.lean) tables. Another 27 share a lower-energy leading calculation. This leaves 64 square calculations, four products and four low-power evaluations beyond the leading calculations. The source checks establish the assignment and arithmetic only. No new row has passed the kernel at this checkpoint.
+
+**Second-blowup preparation, pending Lean.** The [higher marked frame](../../AxiomaticGW/Surfaces/Fixtures/BlowupTwoHigherMarked.lean) gives 1,162 open requests at energies three and four. They use 125 singleton inputs, including nine point singletons already covered by support. The ordinary calculation reproduced all 45 held positive-energy singletons through energy two. Direct two-mark transfer agrees with the 232 string, 232 dilaton and 582 divisor reductions. Both methods use the same primary tables and calibration. Among the 1,962 other ordered pairs at energies three and four, 206 have a nonzero coefficient of the pending second-ruling point ancestor. The calculation retains it as a variable. These are preparatory results only. The 66 energy-two rows, including the two running orders, are separate.
+
+**Two-mark proof preparation, pending Lean.** The 1,962 remaining direct pairs at energies three and four have draft proofs grouped by 1,004 leading ancestor keys. Among 85,410 signed terms, 214 ordered requests contain the point ancestor on $E_2+L$. Its net coefficient vanishes in eight. The other 206 retain the canonical point state until the [shifted hyperplane proof](../../AxiomaticGW/Surfaces/Fixtures/RulingPairs/SecondPointPoint.lean) passes. The proposed reduction uses the [point terminal](../../AxiomaticGW/Surfaces/Fixtures/RulingPairs/PointTerminal.lean) and [BP dependencies](../../AxiomaticGW/Surfaces/Fixtures/RulingPairs/BPValues.lean). The 1,756 independent direct pairs and 1,162 marked requests have numerical proof inputs. No new result has been counted.
+
+## 2026-12-16. Higher-energy singletons and ordered pairs
+
+**Numerical coverage.** The research worktree has **1,666 of 5,199** distinct positive-degree genus-two requests with few markings. The 1,050 class-zero requests remain separate. The [previous checkpoint](#2026-12-14-gkm-fan-shared-calibration-and-replay-checkpoint) records the base counts. Hosted CI remains paused.
+
+| Target | Numerical certificates | Planned | Still to evaluate |
+| --- | ---: | ---: | ---: |
+| Plane | 48 | 48 | 0 |
+| $F_1$ | 313 | 656 | 343 |
+| Two-point blowup | 1,305 | 4,495 | 3,190 |
+| Total | 1,666 | 5,199 | 3,533 |
+
+**New numbers.** On $F_1$ the [ordinary calculation](../../AxiomaticGW/Surfaces/Fixtures/F1HigherExceptionalHyperplane.lean) proves that $\tau_{d+1}(H)$ at $dE$ vanishes for $d=3,4$. The calibration preserves the hyperplane and point vanishing, then each of the ten cotangent-square contractions vanishes. [Ordered equations](../../AxiomaticGW/GKM/Fixtures/F1HigherExceptionalHyperplaneBenchmark.lean) yield sixteen more zeros by string, dilaton and the two divisor reductions. The 18 requests are disjoint from the previous 267 and include both marking orders.
+
+**Independent comparison.** The [producer archive](../../environments/gkm-f1-higher-hyperplane.json) was generated with the pinned local GKM source, Sage 10.9 and admcycles 1.4, with online lookup disabled. [Lean replay](../../AxiomaticGW/GKM/Fixtures/F1HigherHyperplaneReplay.lean) verifies the equality of the ordered frames, every ordinary answer, zero insertion product on every connected support, and regular specialization of each full character fraction. The independent numerical calculation shares the target conventions and request frame. The geometric interpretation still needs the [surface reconstruction inputs](../mathematics/SurfaceReconstructionInputs.md). The query command now proves the equality of the exported rational $0/1$ with the theorem's zero.
+
+**Nonzero exceptional descendants.** The [ordinary ancestors](../../AxiomaticGW/Surfaces/Fixtures/F1HigherExceptionalAncestors.lean) use ten lower-genus graphs at each state and class. Only the exceptional insertion at $3E$ gives a nonzero leading term, $-1/1152$. The [calibration proof](../../AxiomaticGW/Surfaces/Fixtures/F1HigherExceptionalSingletons.lean) checks all four basis columns of each positive exceptional class through inverse-loop power six, one recurrence step at a time. The complete transfer includes point outputs even when the point ancestor subsequently vanishes.
+
+| Class | $\tau_{d+2}(1)$ | $\tau_{d+1}(E)$ |
+| --- | ---: | ---: |
+| $3E$ | $-431/51840$ | $-7/864$ |
+| $4E$ | $1657/276480$ | $19/4608$ |
+
+[Native replay](../../AxiomaticGW/GKM/Fixtures/F1HigherExceptionalReplay.lean) matches these four queries with the [GKM archive](../../environments/gkm-f1-higher-exceptional.json). Two isolated producer runs used the same source hashes, target, Sage/admcycles versions and offline cache policy. Their case lists were concatenated after validating both reports and checking all other fields for equality. The ordinary calculation imports no localization result. The [ordered frame](../../AxiomaticGW/GKM/Fixtures/F1HigherExceptionalFrame.lean) adds the four singletons and 24 marked consequences to the 285 earlier queries. [The proof](../../AxiomaticGW/GKM/Fixtures/F1HigherExceptionalBenchmark.lean) evaluates the signed cup term and both marking orders. Only the four singletons are compared to the new native archive.
+
+**Formula coverage.** The [calibration bound](../../AxiomaticGW/Surfaces/GenusTwoSingletonTransferBound.lean) ensures that a nonzero tail of a dimension-compatible singleton leaves at least as many ancestor cotangent powers as the remaining anticanonical energy. Consequently only energies zero and one can reach the low-power genus-two table. Higher powers use the ten lower-genus square graphs. [On $F_1$](../../AxiomaticGW/GKM/Fixtures/F1HigherMarkedBenchmark.lean), eight terminal states give formulas for 20 singleton keys and their marked reductions. There are 55 and 95 ordered formulas at energies three and four, including the 46 numerical rows above. [On the second blowup](../../AxiomaticGW/GKM/Fixtures/BlowupTwoHigherMarkedBenchmark.lean), twenty terminal states supply 125 singleton keys and 458 and 704 new ordered formulas. The proof of disjointness applies to any continuation by indices of the positive-plane energy-two packet. The remaining 104 and 1,162 formulas still need numerical replay.
+
+**Ruling pairs.** On each ruling of the two-point blowup, the [eleven signed contributions](../../AxiomaticGW/Surfaces/Fixtures/RulingPairs/UnitPoint.lean) give $7/1440$ at $\tau_3(1),\mathrm{pt}$ and $7/480$ before the proper-class correction at $\tau_2(1),\tau_1(\mathrm{pt})$. The correction $-1/960+1/2880$ gives $1/72$. The [native replay](../../AxiomaticGW/GKM/Fixtures/BlowupTwoRulingUnitPointReplay.lean) matches the original expressions and both marking orders at $(0,1,1)$ and $(1,0,1)$. [Coverage](../../AxiomaticGW/GKM/Fixtures/BlowupRulingUnitPointBenchmark.lean) adds those eight entries to the previous 1,297, including the four previously verified shifted entries exactly once. There are now 234 of 300 numerical pairs in the positive-plane energy-two archive.
+
+The [point-free reduction](../../AxiomaticGW/GKM/Fixtures/BlowupTwoRulingPointFree.lean) binds 64 ordered requests to the native packet. Each class has sixteen leading sums, each with the smooth correction and ten signed boundary contributions. The required leading value is obtained by subtracting the checked proper-class correction from each native value. `comparison_iff` proves exactly which contraction equality remains. No such numerical agreement is counted here.
+
+**Offline validation.** Run the following from the research checkout with the pinned Lean toolchain and dependencies already available. The first two commands check the generated Lean sources byte for byte. Only regeneration of the producer archive needs the Sage environment.
+
+~~~sh
+env PYTHONPATH=scripts python3 -BS -W error scripts/gkm_f1_higher_exceptional.py replay \
+  environments/gkm-f1-higher-exceptional.json \
+  --output AxiomaticGW/GKM/Fixtures/F1HigherExceptionalReplay.lean --check
+env PYTHONPATH=scripts python3 -BS -W error scripts/gkm_f1_higher_hyperplane.py replay \
+  environments/gkm-f1-higher-hyperplane.json \
+  --output AxiomaticGW/GKM/Fixtures/F1HigherHyperplaneReplay.lean --check
+env LEAN_NUM_THREADS=1 lake --no-cache --no-ansi build \
+  AxiomaticGW.GKM.Fixtures.F1HigherExceptionalReplay \
+  AxiomaticGW.GKM.Fixtures.F1HigherExceptionalBenchmark \
+  AxiomaticGW.GKM.Fixtures.F1HigherHyperplaneReplay \
+  AxiomaticGW.GKM.Fixtures.F1HigherMarkedBenchmark \
+  AxiomaticGW.GKM.Fixtures.BlowupTwoHigherMarkedBenchmark \
+  AxiomaticGW.GKM.Fixtures.BlowupRulingUnitPointBenchmark \
+  AxiomaticGW.GKM.Fixtures.BlowupTwoRulingPointFree \
+  AxiomaticGW.Surfaces.GenusTwoBlowupDescendantReconstruction
+env PYTHONPATH=scripts python3 -BS -W error -m unittest \
+  test_gw_query.ResearchQuery.test_shifted_point_and_ruling_unit_point_routes \
+  test_gw_query.ResearchQuery.test_higher_exceptional_routes \
+  test_gw_query.ResearchQuery.test_higher_exceptional_archive \
+  test_gw_query.ResearchQuery.test_higher_exceptional_reconstruction \
+  test_gw_query.ResearchQuery.test_higher_exceptional_hyperplane_routes \
+  test_gw_query.ResearchQuery.test_higher_hyperplane_archive \
+  test_gw_query.ResearchQuery.test_higher_hyperplane_reconstruction
+~~~
+
+To regenerate independently, run `python -B scripts/gkm_f1_higher_hyperplane.py explore --producer "$GKM_ROOT" --output "$NEW_REPORT"` with the pinned Sage Python and a new output path. The checked archive has SHA-256 `0387027cfb1c2dd26d6bf22d12c2fbe38cb434226ebef28d344aeb8eb83f9f34`.
+
+## 2026-12-16. GKM comparison and reconstruction restart
+
+The three fixed-window checks below passed in the research worktree. Reconstruction resumed from the [1,612-query checkpoint](#2026-12-14-gkm-fan-shared-calibration-and-replay-checkpoint). The offline GKM checks use existing ordinary results and add no rows to that count. Hosted checks remain paused.
+
+* [`truncated_of_strata`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicClassClosure.lean) combines the ordered elliptic cut and gluing calculation with the weighted κ pushforward. Its conclusion is equality in the quotient by degree four on the one-marked genus-two space, before integration. The comparison uses the stated realization, elliptic detection and rational-stratum base-change hypotheses.
+* [`PrimitiveCubicSubmitted.invariant`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicSubmitted.lean) uses the submitted graph tensor and separate two-point columns. The [offline certificates](../references/GKMNonzeroDescendants.md#packet-to-number-replay) bind the normalized loop, translation and ordinary WDVV calculation to each labelled request. The geometric interpretation still requires virtual localization, regular specialization and the recorded GW laws and seeds. The [three scalar comparisons](../../AxiomaticGWTest/GKM/NonzeroDescendants.lean) check the independently calculated numbers.
+* At $2E$ on $F_1$, the [cubic replay](../references/GKMExchange.md#cubic-precision-at-twice-the-exceptional-class) retains the $E+E$ split. The generated `mixed_gram` checks a nonzero contribution and `mixed_unit` checks cancellation. The joint proof `submitted_through_three` compares the marked classes in all four retained degrees. Its use in `submitted_checked_of_wdvv` leaves the top primary at class level.
+
+The strict aggregate build passed 4,138 jobs. Running `shasum -a 256 -c SHA256SUMS` in each of `tmp/gkm-three-submitted` and `tmp/gkm-f1-2e-submitted` checked all 30 and 39 files respectively. The [earlier record](#2026-12-15-submitted-graph-tensors-for-every-term-of-the-marked-comparison) gives the inputs and audit scope. General positive-degree CohFT comparison beyond the verified windows remains open.
+
+## 2026-12-15. Submitted graph tensors for every term of the marked comparison
+
+[Benchmark work](#2026-12-14-paused-benchmark-work) is paused at **1,612 of 5,199** positive-degree genus-two few-marking requests. The 1,050 degree-zero requests are separate. The remaining 3,587 positive-degree requests and the two unfinished benchmark calculations stay at that checkpoint. Hosted checks are paused. These GKM comparisons reuse the existing ordinary calculations. [Mathematics-to-Lean map](../MathematicsToLean.md) · [Scope and replay](../references/GKMExchange.md#thirty-marked-fixed-loci-at-twice-the-exceptional-curve)
+
+**Primitive curves.** The [zero-curve identity](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicZero.lean) identifies the classical graph with its cubic tensor for arbitrary flat states. The proof uses the marked projector comparison, including the quartic cancellation. It covers the final tail even when no exterior cotangent factor remains. [The submitted integral](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicSubmitted.lean) takes every ancestor from a single jet. The raised two-point columns have a separate derivation.
+
+**Three labelled replays.** [The offline workflow](../references/GKMNonzeroDescendants.md#packet-to-number-replay) generated and checked `submitted_nonzero_of_wdvv` for the line on the plane with $\tau_3(\mathrm{pt})$ at $-1/240$, for $E$ on $F_1$ with $\tau_3(1)$ at $13/2880$, and for $E_1$ on the two-point blowup with $\tau_3(1)$ at $13/2880$. The certificates bind the labels and full curve vectors. The scalar agreement between archived localization and ordinary reconstruction is unconditional. Geometric specialization uses the stated stable-curve laws, virtual localization through codimension three, regular base change, rational-tail intersection, WDVV, divisor and other ordinary reconstruction hypotheses and seeds. Both blowups share the same descendant reduction. The calibration is reconstructed from the local inputs.
+
+**Twice the exceptional class.** The [lower-row proof](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedLower.lean) uses the submitted norms, forward basis and first three loop coefficients. The inverse and flat-unit equations determine the remaining lower entries. The [single-packet theorem](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedSubmitted.lean) uses the actual $0,E,2E$ graph tensors and independently computed two-point columns. Virtual localization against the thirty fixed loci is required only through degree three for this theorem. Equality holds in the four retained graded components before integration. The final untested primary remains in the class formula. Its ordinary integral vanishes by the geometric reduction. The truncated primary integral vanishes by the degree bound. The complete submitted expression specializes to the labelled query at every positive power. There is no claim of equality in degree four.
+
+**Local verification.** The strict build passed 4,138 jobs. The eight offline $2E$ modules passed 349 declaration audits and the local proof audit covered 169 more. All used only standard Lean axioms. The local bundle `tmp/gkm-f1-2e-submitted` contains 39 checksummed files, including the two inputs, lower reference, generated sources, exact commands and logs. The receipt SHA-256 is `8902a26504a08aad5cdc93a60a2e27b7d8a815ccaebf3c15486507d08ea379c4`. The local producer also reproduced the pinned primitive first moments with the upstream Sage deprecation warning.
+
+**Independent replay checks.** The local bundle `tmp/gkm-three-submitted` contains 30 checksummed files, including the exact queries, calibrations, packets, combined proofs and axiom reports. The three standalone certificates passed with 80, 81 and 81 axiom checks respectively. The exported two-point blowup proof also matched a separately generated copy byte for byte. The offline Python suite passed 77 of 80 tests with three opt-in skips. The marked kernel replay and the Sage first-moment regeneration passed separately. The separate primitive-only opt-in test was skipped. The full packet runs checked the three primitive imports. A separate Lean control disproved the lower-row predicate after swapping the norm and inverse norm. The initial attempt to recompile the corrupted packet was stopped in favor of this explicit proof.
+
+**Remaining scope.** The [positive-degree CohFT comparison](GWReconstructionPlan.md#gkm-and-semisimple-cohft-exchange-contract) outside these windows remains open. A next GKM step is to compare the stabilized one-marked genus-two ruling on $F_1$ with the energy-two packet. The ruling has the same energy as $2E$ but a different curve vector and no $E+E$ splitting. Neither this extension nor a proof of the general virtual localization theorem follows from the scalar checks.
+
+## 2026-12-15. Marked cubic graph coefficients at twice the exceptional curve
+
+[Benchmark work](#2026-12-14-paused-benchmark-work) remains at **1,612 of 5,199** positive-degree genus-two few-marking requests and 1,050 separate degree-zero requests. Hosted checks and benchmark expansion remain paused. This work is local to the research checkout. [Mathematics-to-Lean map](../MathematicsToLean.md) · [Comparison and hypotheses](../references/GKMExchange.md#thirty-marked-fixed-loci-at-twice-the-exceptional-curve)
+
+**Class calculation.** The [fixed-locus formula](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedFanCubic.lean) expresses the cubic component on the same 49 ordered graph columns as the [moving packet](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedJetCubic.lean). The two corrections for the elliptic loop and separating boundary are certified linear combinations of archived PPZ relations. Their images vanish under the realization laws. The packet calculation preserves the graph automorphism orders, the two ordered edge powers, and the mixed $E+E$ terms from multiplying the series before extraction.
+
+**Packet checks.** The [support proof](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedCubicSupport.lean) discharges all 49 cubic checks for the pullback line and all 49 for the point. Their class comparisons hold before integration. For the unit and exceptional divisor, only the endpoints of the exceptional curve contribute. The [factor generator](../../scripts/gkm_hirzebruch_marked_factors.py) verifies 78 vertex, 48 signed-leg and 66 ordered-edge coefficients against the supplied calibration. Lean assembles those coefficients into the 98 graph sums for the unit and exceptional divisor, giving all 196 equalities. All seven proof modules regenerate offline.
+
+**Scope.** The class comparison holds in degrees zero through three for arbitrary flat inputs. The labelled comparison holds for every basis state at every positive power. The main term uses the submitted jet at $2E$. Its lower tails still use the classical graph at zero and the canonical primitive packet at $E$. The virtual pushforward, stable-curve realization laws, elliptic projector disjointness, ordinary regular base change and lower-degree inputs remain explicit hypotheses. The Sage calculation is independent of the Lean proof but shares the calibration, graph ordering and conventions.
+
+**Verification.** The seven modules regenerate byte for byte. Their 293 axiom audits and 155 local theorem audits use only standard Lean axioms. All 44 changed Lean files passed direct checks. The strict build passed 4,134 jobs. The offline suite reported 79 tests, with 76 passing and three opt-in checks skipped. The optional marked archive Lean replay passed separately. The local bundle `tmp/gkm-f1-2e-cubic` contains 31 checksummed files with the inputs, generated sources, exact commands, logs and audit results.
+
+**Next step.** Identify the two lower tails with the zero and exceptional rows of the same submitted $2E$ packet. Keep the final primary at class level and use its vanishing ordinary integral only upon specialization.
+
+## 2026-12-15. Marked comparison through codimension two at twice the exceptional curve
+
+[Benchmark work](#2026-12-14-paused-benchmark-work) remains at **1,612 of 5,199** positive-degree genus-two few-marking requests and 1,050 separate degree-zero requests. Benchmark expansion and hosted checks remain paused. Work is in the research checkout. [Mathematics-to-Lean map](../MathematicsToLean.md) · [Assumptions and commands](../references/GKMExchange.md#thirty-marked-fixed-loci-at-twice-the-exceptional-curve)
+
+**Proved.** The [thirty fixed loci](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedFanQuadratic.lean) and [the moving packet](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedJetQuadratic.lean) have equal coefficients on all seventeen boundary-square columns, for each of the four original basis vectors. The calculation keeps the mixed $E+E$ splittings, the merged translations and all four tails on the three-marked elliptic space. [The class theorem](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedQuadratic.lean) proves equality through degree two for any flat insertion before integration. The products with $\psi^r$ agree for $r\ge2$. The tests isolate an $E+E$ term in a polynomial evaluation and check the unit coefficients on $\kappa_2$ and $\psi^2$.
+
+**Conditional inputs.** The geometric hypotheses are those of the divisor calculation, including the gluing and forgetful realization laws and disjointness of the elliptic projectors. The labelled query also uses virtual localization, regular base change, the lower-degree calculations and ordinary reconstruction inputs. The numerical primary integrals in the archive are unused by the proof.
+
+**Verification.** All 19 Lean files in this checkpoint passed individual checks after rebuilding dependencies. The strict aggregate build passed 4,109 jobs. The pinned offline stages checked 59 calibration, 15 marked archive and 13 joint declarations, including `degree_two`, `tested_quadratic` and `quadratic_checked_of_wdvv`. Those 87 audits and 61 local audits used only `propext`, `Classical.choice` and `Quot.sound`. The Python suite ran 79 tests with 76 passes and three opt-in skips. The separate marked kernel test passed. The two primitive opt-in runs were not repeated. The producer refresh and optional Sage comparison passed with the upstream deprecation warning. Dropping $E+E$ changed 34 of the 68 quadratic entries. The Sage calculation is independent of the proof replay and shares its calibration and graph conventions.
+
+The local replay bundle `tmp/gkm-f1-2e-quadratic` contains 21 checksummed files, including the pinned inputs, generated sources, individual build and test logs and exact commands. The three stages were run individually in one fresh directory with strict Lean settings. Their source bytes and axiom outputs were compared against the pinned preparation before writing the receipt, SHA-256 `a3a3477567eb9bd421bbf3bacfb5b7fd100bbf7477e976ace59705fc86e4d3c3`. The [earlier commands](#2026-12-15-divisor-comparison-and-higher-components-at-twice-the-exceptional-curve) apply with three threads for the aggregate build.
+
+**Next comparison.** Power one requires the full cubic class. The exact Sage calculation matches 196 cubic basis entries. It does not prove their geometric interpretation.
+
+## 2026-12-15. Divisor comparison and higher components at twice the exceptional curve
+
+[Benchmark work](#2026-12-14-paused-benchmark-work) remains paused at **1,612 of 5,199** positive-degree genus-two few-marking requests, with 1,050 separate class-zero requests. Hosted checks remain paused. This GKM work is in the research checkout. [Mathematics-to-Lean map](../MathematicsToLean.md) · [Formulas, inputs and commands](../references/GKMExchange.md#thirty-marked-fixed-loci-at-twice-the-exceptional-curve)
+
+**Proved.** In the original four-dimensional flat frame, the [fixed-locus sum](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedFanLinear.lean) agrees with the [cubic jet](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedJetProjection.lean) in each of the ψ, κ, loop and separating coefficients. Each packet product retains the three ordered placements of $E+E$ alongside the three single-double placements. The [comparison](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedLinear.lean) extends the basis identities to every flat insertion before testing. With the degree-zero comparison, the full products by $\psi^r$ agree for $r\ge3$. The earlier proof for $r\ge4$ remains available with fewer hypotheses.
+
+**Geometric inputs.** Divisor equality uses the stable-curve realization laws, disjointness of distinct elliptic fixed projectors at curve zero and the stated constant-map geometry. The checked ordinary descendant also uses virtual localization at $2E$, primitive localization at $E$, regular base change, the rational-tail and ordinary reconstruction laws and seeds. The last tail is retained before specialization. No assumption equates the packet with the localized class.
+
+**Remaining work.** [The two differences](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedHigher.lean) have explicit expressions in terms of the graded tree and boundary factors and the 17 quadratic and 49 cubic packet columns. The [optional Sage/admcycles search](../../scripts/gkm_hirzebruch_marked_columns.py) matched all 284 entries in degrees zero through three over the exact character field. Omitting the primitive row changed 142 entries. An extra half on slot 13 changed 62. Both computations use the classical calibration, state basis and decorated graph conventions. The search uses classical graph expansions on elliptic components. Lean still needs to verify the cuts and their multiplicities in these coordinates, first on the seventeen quadratic columns. In the cubic comparison this includes the three-marked elliptic projector through degree two at slot 13.
+
+**Verification.** The strict build completed 4,092 jobs and the 22 touched Lean files passed individual strict checks. The offline stages checked 58 packet, 15 archive and 10 joint declarations. Those and 70 local audits used only `propext`, `Classical.choice` and `Quot.sound`. The Python suite ran 77 tests with 74 passes and three opt-in skips. The marked kernel test passed separately. The primitive regeneration and full primitive kernel test were not repeated. Regeneration of the thirty-locus archive from the pinned local GKM producer passed. Sage emitted a deprecation warning in `unique_representation.py:598`.
+
+The local bundle `tmp/gkm-f1-2e-linear` contains both inputs, the proofs, audit, logs and replay commands. The strict stage run used the prepared input modules, checked the regenerated source bytes against both pins and assembled the receipt from the three verified audit lists. Receipt SHA-256 is `0b49e8561375438eebf692b323af2dbcce83d28dec15ac3b29224f67b5c31e1c`. All 21 files and all 13 files of the earlier `tmp/gkm-f1-2e-fan` bundle passed their separate checksum checks.
+
+~~~sh
+env LEAN_NUM_THREADS=1 lake --no-cache --no-ansi --wfail build \
+  AxiomaticGW \
+  AxiomaticGW.GKM.Interoperability \
+  AxiomaticGWTest.GKM.PrimitiveFlatSewing \
+  AxiomaticGWTest.GKM.HirzebruchTwoWindow \
+  AxiomaticGWTest.GKM.CalibrationSewing \
+  AxiomaticGWTest.GKM.NonzeroDescendants \
+  AxiomaticGW.GKM.Fixtures.GenusTwoOneMarkingReplay \
+  AxiomaticGW.GKM.Fixtures.GenusTwoEnergyOneEquivariant
+env PYTHONPATH=scripts python3 -BS -W error -m unittest \
+  test_gkm_cubic_descendant \
+  test_gkm_offline_build \
+  test_gkm_primitive_cubic_moment \
+  test_gkm_primitive_cubic \
+  test_gkm_primitive_cubic_replay \
+  test_gkm_hirzebruch_two \
+  test_gkm_hirzebruch_two_cubic \
+  test_gkm_packet_descendant \
+  test_gkm_hirzebruch_marked_export \
+  test_gkm_hirzebruch_marked_binding \
+  test_gkm_hirzebruch_marked_replay
+env GKM_CUBIC_LEAN=1 python3 -BS -W error scripts/test_gkm_hirzebruch_marked_binding.py MarkedBinding.test_offline_lean_replay -v
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/gkm_hirzebruch_marked_export.py --producer /Users/jma/Documents/gitlab/gkm_localisation/gkm_localization --check
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/gkm_hirzebruch_marked_columns.py
+~~~
+
+## 2026-12-15. Thirty marked fixed loci at twice the exceptional curve
+
+[Benchmark expansion](#2026-12-14-paused-benchmark-work) and hosted-check troubleshooting remain paused. The verified checkpoint stays at **1,612 of 5,199** positive-degree genus-two requests with few markings, plus 1,050 separate class-zero requests. No draft examples were counted. This work is in the research checkout. [Mathematics-to-Lean map](../MathematicsToLean.md) · [Formula, assumptions and replay](../references/GKMExchange.md#thirty-marked-fixed-loci-at-twice-the-exceptional-curve)
+
+**What the two calculations prove.** The [native support](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedSupport.lean) has six double covers, twenty chains and four parallel pairs. The [tautological expansion](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedExpansion.lean) replaces all thirty stabilized terms by classical strata, κ, ψ and boundary operations modulo degree four. The [double-cover calculation](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedDoubleCover.lean) independently matches all six placements with the oriented cover formula through degree three. The [cubic jet](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedScalar.lean) and the [fixed sum](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedSum.lean) have the same fundamental coefficient $-a_0-3(x+y)a_2$ for any flat insertion. The inverse metric and restriction product includes the $E+E$ term.
+
+**Scope.** The [packet theorem](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedComparison.lean) gives equality after any cotangent test of order at least four before integration. Under the stated localization, ordinary base change and reconstruction laws, `checked_of_wdvv` specializes the reduced packet integral to the labelled ordinary query. At lower positive powers only the fixed-sum expansion and the tail reduction are established here. Virtual localization is an external input. The next gate is to compare the stabilized sum with the moving jet in degrees one to three, starting with the ψ, κ, separating and loop coefficients in [the four-divisor frame](../../AxiomaticGW/GKM/Fixtures/MarkedProjectorLow.lean).
+
+**Checks.** The strict build completed 4,075 jobs. All 17 touched Lean files passed direct checks with warnings treated as errors. The 67 local theorem audits and 77 generated checks used only `propext`, `Classical.choice` and `Quot.sound`. The 76-test suite had 73 passes and three opt-in skips. The marked kernel test and the primitive Sage regeneration passed separately. The all-target primitive kernel test was not repeated. A pinned Sage/admcycles re-export reproduced the 30-row archive byte for byte. Sage emitted its upstream `unique_representation.py:598` deprecation warning.
+
+The clean offline replay and the independent strict run produced byte-identical Lean sources. The local replay bundle in `tmp/gkm-f1-2e-fan` contains the inputs, the three generated proofs, the audit, commands and logs. The receipt SHA-256 is `4c2a99a53c4edf543470738315d865b834d416de317d2c4df3c2793433ed2c7b`. The earlier `tmp/gkm-f1-2e-marked` bundle remains intact.
+
+~~~sh
+env LEAN_NUM_THREADS=1 lake --no-cache --no-ansi --wfail build AxiomaticGW \
+  AxiomaticGW.GKM.Interoperability AxiomaticGWTest.GKM.PrimitiveFlatSewing \
+  AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing \
+  AxiomaticGWTest.GKM.NonzeroDescendants AxiomaticGW.GKM.Fixtures.GenusTwoOneMarkingReplay \
+  AxiomaticGW.GKM.Fixtures.GenusTwoEnergyOneEquivariant
+env PYTHONPATH=scripts python3 -BS -W error -m unittest test_gkm_cubic_descendant \
+  test_gkm_offline_build test_gkm_primitive_cubic_moment test_gkm_primitive_cubic \
+  test_gkm_primitive_cubic_replay test_gkm_hirzebruch_two test_gkm_hirzebruch_two_cubic \
+  test_gkm_packet_descendant test_gkm_hirzebruch_marked_export \
+  test_gkm_hirzebruch_marked_binding test_gkm_hirzebruch_marked_replay
+~~~
+
+## 2026-12-14. One-marked genus-two tails at twice the exceptional curve
+
+[Benchmark work](#2026-12-14-paused-benchmark-work) and hosted checks remain paused. [Mathematics-to-Lean map](../MathematicsToLean.md) · [Formula and replay](../references/GKMExchange.md#genus-two-rational-tails-at-twice-the-exceptional-class)
+
+**Precision.** The [one-marking formula](../../AxiomaticGW/GW/Descendants/BoundedOneMarking.lean) retains at most five inverse-loop orders for each of $(0,2E)$ and $(E,E)$. At power $r>0$ the last order has zero remaining cotangent power. The [cubic graph computation](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedPacket.lean) uses a higher solution for that order alone. It proves class equality before integration and then recovers the existing stable packet evaluator for an extension of order at least four. Existence and geometric applicability of such an extension are separate questions.
+
+**Ordinary limit.** [Base change on moving states](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicTailBaseChange.lean) applies on both lower curves. The [signed transfer](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedTails.lean) at power one on the exceptional state is the negative primitive primary. [The reduction](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedReduction.lean) uses primitive localization on all four basis states and the tangent graph to replace earlier orders. The last primary correction is retained in the class. Its integral has ordinary limit zero. Under regular base change of the virtual classes and the stated reconstruction hypotheses, `checked_of_wdvv` shows that both expressions yield the same labelled ordinary request. The next geometric step is the independent fixed-locus calculation of the main $2E$ class through codimension three.
+
+**Local validation.** The strict aggregate build completed 4,061 jobs. All seven changed comparison and test modules passed individual strict checks. The 17 theorem audits used only `propext`, `Classical.choice` and `Quot.sound`. The focused Python tests ran 50 cases, 48 passed and two opt-in cases were skipped. Regression cases cover the exceptional sign at power one, the five surviving orders at power six and the two distinct uses of the cubic and extended jets.
+
+The [pinned replay](../references/GKMExchange.md#cubic-precision-at-twice-the-exceptional-class) checked 55 distinct declarations offline. Its new conclusions are `marked_mod_top`, `marked_mul_psi`, `marked_completion` and `marked_descendant`. The generated Lean source has SHA-256 `57720c202f69b0f74d0ff3a34b6a137d5c2d0b553ef8923709e1a2960937af54`. The local bundle in `tmp/gkm-f1-2e-marked` preserves the source, exact calibration, receipt, audit and replay commands. The earlier `tmp/gkm-wdvv-descendants` bundle remains unchanged. The commands below run from the research checkout.
+
+~~~sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGW.GKM.Interoperability \
+  AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow \
+  AxiomaticGWTest.GKM.CalibrationSewing AxiomaticGWTest.GKM.NonzeroDescendants \
+  AxiomaticGW.GKM.Fixtures.GenusTwoOneMarkingReplay AxiomaticGW.GKM.Fixtures.GenusTwoEnergyOneEquivariant
+env PYTHONPATH=scripts python3 -BS -W error -m unittest test_gkm_cubic_descendant \
+  test_gkm_offline_build test_gkm_primitive_cubic_moment test_gkm_primitive_cubic \
+  test_gkm_primitive_cubic_replay test_gkm_hirzebruch_two \
+  test_gkm_hirzebruch_two_cubic test_gkm_packet_descendant
+~~~
+
+## 2026-12-14. Paused benchmark work
+
+The [verified counts](#2026-12-14-gkm-fan-shared-calibration-and-replay-checkpoint) remain **1,612 of 5,199** positive-degree genus-two requests with few markings. The 1,050 class-zero requests are separate. Hosted-check troubleshooting is paused.
+
+* On the two-point blowup, the build of [ProperKeys](../../AxiomaticGW/Surfaces/Fixtures/RulingPairs/ProperKeys.lean) passed. It separates the signed proper contributions from the leading ancestor. Verification stopped before the [unit and point](../../AxiomaticGW/Surfaces/Fixtures/RulingPairs/UnitPoint.lean) calculation and the shifted-point rebuild finished. The eight proposed rows are excluded. Resume at the ordinary calculation, then verify the [exact bindings](../../AxiomaticGW/GKM/Fixtures/BlowupTwoRulingUnitPointReplay.lean) and coverage theorem.
+* On the one-point blowup, the [hyperplane calculation](../../AxiomaticGW/Surfaces/Fixtures/F1HigherExceptionalHyperplane.lean) is a draft. The calibration and transfer portion compiled in isolation. Separate probes checked all ten contractions for $4E$ and cases 0 and 9 for $3E$. The complete $3E$ proof, final file and pair coverage remain unverified.
+
+## 2026-12-14. GKM fan, shared calibration and replay checkpoint
+
+The [benchmark ledger](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged. Work on additional benchmark examples and hosted checks is paused. The GKM comparisons reuse existing ordinary proofs.
+
+| Positive-degree genus-two requests with few markings | Verified | Planned | Outstanding |
+| --- | ---: | ---: | ---: |
+| Plane | 48 | 48 | 0 |
+| One blowup | 267 | 656 | 389 |
+| Two blowups | 1,297 | 4,495 | 3,198 |
+| Total | 1,612 | 5,199 | 3,587 |
+
+The eight exploratory ruling requests remain excluded. Keep the 1,050 class-zero requests separate. The [verified coverage theorem](../../AxiomaticGW/GKM/Fixtures/BlowupShiftedPointBenchmark.lean) is the starting point for further reconstruction. The previously started benchmark verification was interrupted during a resource-intensive rebuild. The counts refer to the existing checkpoint.
+
+**Native fan.** [`PrimitiveCubicFan.stabilized_eq`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicFan.lean) identifies the full sum over eligible fan walls with the indexed localization expression. It proves existence of the outgoing tangent unit and the edge contribution. Both orientations and all three genus distributions survive the reindexing. The comparison with the graph action in `packet` then holds modulo degree four on the one-marked genus-two space.
+
+**Shared ordinary inputs.** The [packet adapter](../../scripts/gkm_primitive_cubic_query.py) now emits `packet_checked_of_wdvv`. The [nonzero replay](../../scripts/gkm_nonzero_descendants.py) derives the ordinary two-point matrix with the same WDVV data, seeds and rational-tail law as the independent ordinary evaluation. The earlier theorems remain available. Lean inspection of all three new `packet_nonzero_of_wdvv` types confirmed that the conclusion specializes the packet expression, with one rational-tail law and no explicit matrix identity among the hypotheses. The values are $-1/240$ on the plane and $13/2880$ on each blowup. [Requests, provenance and commands](../references/GKMNonzeroDescendants.md)
+
+**Energy two.** The [cubic replay](../references/GKMExchange.md#cubic-precision-at-twice-the-exceptional-class) now audits 51 declarations. A fixed moving frame, classical data and normalized equations determine the loop, the [translation and tensors](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoTensor.lean) through their certified orders. For the one-marked genus-two ancestor, [`marked_mod_top`](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoMarkedPrecision.lean) compares the cubic packet with higher-order solutions modulo degree four, including at $2E$. Multiplication by any positive cotangent power removes the ambiguity before integration.
+
+**Local verification.** The strict aggregate build passed 4,057 jobs. The three new modules and the interoperability import passed direct strict checks. The eight new theorem audits used only `propext`, `Classical.choice` and `Quot.sound`. The focused suite ran 48 tests, with 46 passes and two opt-in tests skipped. The import regression caught two missing modules in the offline setup for the blowups. All 22 primitive class and state combinations at each of powers 2, 3 and 9 passed staged replay, with 1,056 declaration checks. Replacing the first exceptional curve by the equal-valued second one failed both request identities. The aggregate lint command still reports the same 139 pre-existing diagnostics. The local bundle in `tmp/gkm-wdvv-descendants` includes a 19-file SHA-256 manifest and offline instructions.
+
+~~~sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGW.GKM.Interoperability \
+  AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow \
+  AxiomaticGWTest.GKM.CalibrationSewing AxiomaticGWTest.GKM.NonzeroDescendants \
+  AxiomaticGW.GKM.Fixtures.GenusTwoOneMarkingReplay AxiomaticGW.GKM.Fixtures.GenusTwoEnergyOneEquivariant
+env PYTHONPATH=scripts python3 -BS -W error -m unittest test_gkm_cubic_descendant \
+  test_gkm_offline_build test_gkm_primitive_cubic_moment test_gkm_primitive_cubic \
+  test_gkm_primitive_cubic_replay test_gkm_hirzebruch_two \
+  test_gkm_hirzebruch_two_cubic test_gkm_packet_descendant
+python3 -BS scripts/gkm_nonzero_descendants.py
+(cd tmp/gkm-wdvv-descendants && shasum -a 256 -c SHA256SUMS)
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+~~~
+
+**Open geometry.** The comparison relies on virtual localization and regular base change of the complete classes. A geometric construction of the normalized moving-frame connection, the primary degree-four term, the genus-two virtual pushforward and stable-map tails for $2E$, and sewing beyond the proven windows remain open. The next GKM step is to compare the one-marked $2E$ graph with its stabilized fixed loci through degree three, retaining both the double cover and the two degree-one edges.
+
+## 2026-12-04. Benchmark checkpoint and GKM priority
+
+Hosted-check troubleshooting is paused. The last user-reported GitHub status included failed checks. The November 26 entry records the earlier runner disconnects and the local validation performed at the time. [Previous check investigation](#2026-11-26-complete-energy-one-reconstruction-on-both-blowups)
+
+The existing primary archive covers all 506 positive curve classes through anticanonical energy twelve in each of genus zero and genus one across the three surfaces. The genus-two plane archive also has its twelve primary and one-descendant requests through plane degree four under the recorded geometric inputs. The corresponding genus-two blowup programmes are partial. These figures come from the archived milestone validations. [Genus-zero and genus-one acceptance](GWReconstructionPlan.md#r6-reconstruct-genera-zero-and-one) · [Genus-two application status](GWReconstructionPlan.md#r7-reconstruct-genus-two-for-the-fixed-applications)
+
+Benchmark expansion is paused. The last verified positive-degree genus-two few-marking counts are 48 of 48 for the plane, 267 of 656 for the one-point blowup, and 1,297 of 4,495 for the two-point blowup. This gives 1,612 distinct requests out of 5,199, with 3,587 outstanding. The proposed eight additional ruling requests have native exploratory calculations and still await their complete ordinary witnesses. They are excluded from the counts. The class-zero archive separately covers 1,050 ordered basis and cotangent requests through total power five. [Coverage theorem](../../AxiomaticGW/GKM/Fixtures/BlowupShiftedPointBenchmark.lean) · [Class-zero comparison](../../AxiomaticGW/GKM/Fixtures/GenusTwoClassicalPairComparison.lean)
+
+The active priority is the versioned semisimple GKM exchange, including class-valued input, exact R-matrix and unit-translation checks, the stable-map descendant comparison, and ordinary specialization of complete expressions. The pinned producer revision is `a09c6625b280312721c5e0f2f915791781339aa5`. Its public integration routine supplies scalar descendants. The adapter must identify which data come from that routine and which class or calibration inputs researchers supply separately. [GKM exchange contract](GWReconstructionPlan.md#gkm-and-semisimple-cohft-exchange-contract)
+
+## 2026-12-14. One-marked GKM classes and the ordinary invariant
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) remains at **1,612 of 5,199** positive-degree genus-two few-marking requests. The three nonzero comparisons below reuse existing ordinary derivations and add no benchmark rows. Hosted-check troubleshooting remains paused. This work concerns the [GKM bridge](../references/GKMExchange.md#from-a-submitted-packet-to-a-stable-map-descendant) in the research checkout.
+
+**Class comparison.** For a retained primitive class and one surface basis state, [`PrimitiveCubicClassClosure.truncated_of_strata`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicClassClosure.lean) proves equality of the graph coefficient and the stabilized fixed-locus sum in the quotient by codimension four on $\overline M_{2,1}$. [The kappa comparison](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicKappaComparison.lean) counts the actual symmetry divisors on both sides of adding a decoration. Gluing induction realizes the insertion as logarithmic kappa multiplication. [The elliptic comparison](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicEllipticComparison.lean) orders the branches by the old marking, pushes forward the decorated pair and controls the omitted terms by dimension. The inputs include the curve operations and realization laws, constant-map geometry, rational base change of strata and top-degree detection on $\overline M_{1,2}$. This statement precedes integration. It leaves the primary degree-four test open.
+
+**Projector calculation.** [The curve-zero comparison](../../AxiomaticGW/GKM/Fixtures/MarkedProjectorComparison.lean) uses compatibility of the unweighted rational and equivariant strata through degree three. Lean computes the four divisors, all 17 quadratic strata and [all 62 cubic strata](../../AxiomaticGW/GKM/Fixtures/MarkedCubicFrame.lean). Gluing and component dimensions kill the 13 omitted cubic graphs, so the 49 archived columns suffice. The earlier rational quartic relation and the precision estimate give the required equality modulo degree four. The submitted proof no longer needs the separate full projector identification.
+
+**Two-point operator and ordinary comparison.** [`PrimitiveCubicCalibration.calibration_eq_iff`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicCalibration.lean) proves that the lowered one-edge columns determine the two-point operator at power $k+1$. The first raised column specializes to the ordinary surface matrix. The scalar archive supplies no positive virtual class. The [descendant theorem](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicDescendant.lean) uses the independent virtual-localization pushforward through degree three, [regular base change](../../AxiomaticGW/GKM/Fixtures/GenusTwoClassSpecialization.lean) of the complete virtual classes, and the ordinary rational-tail law. It proves specialization of the submitted pairing to the labelled ordinary $\tau_1$ invariant and vanishing of that invariant. The only possible positive tail leaves a curve-zero primary that vanishes for every attaching state. The normalized connection and localization formulas still require geometric justification.
+
+**All positive powers.** [The extension](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicPowers.lean) tests the same positive class at every power $r>0$. The codimension-four ambiguity disappears. The stable-map formula includes at most five curve-zero terms at inverse-loop orders $\max(1,r-4)$ through $r$. [Raised columns](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicTailColumns.lean) specialize to the ordinary matrix determined from genus-zero WDVV. [Regular base change](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicTailBaseChange.lean) now covers moving attaching states. The receipt distinguishes the first-moment test from the higher-power calculation.
+
+**Critical issue corrected during review.** A trial formulation imposed the ordinary GW degree law over the localized character field. At genus two the unit's nonzero second cotangent moment would force dimension two, making every fourth cotangent moment vanish. The nonzero fourth moment at a fixed projector contradicts that consequence. The corrected interface uses an ungraded equivariant `CurveClassCohFT` and an ordinary graded GW theory over the rationals. The [receipt](../../scripts/gkm_primitive_cubic_query.py) selects `packet_invariant` for the ordinary conclusion and identifies the separate helper that assumes an action comparison.
+
+**Nonzero checks.** [The three offline replays](../references/GKMNonzeroDescendants.md) give $-1/240$ for the plane line with $\tau_3(\mathrm{pt})$, and $13/2880$ for $\tau_3(1)$ on the exceptional curve of the first blowup and the first exceptional curve of the second blowup. The plane uses the checked line table. The blowups share the cotangent-square reduction, lower-genus evaluation and signed calibration. The scalar comparison never enters the class proof. The [longer replay](../references/GKMNonzeroDescendants.md#packet-to-number-replay) proves equality of the submitted and ordinary requests, then composes the packet specialization with the reconstruction theorem. Its conclusion `packet_nonzero` retains the explicit virtual-class, calibration and reconstruction inputs. No requested number is assumed. Lean rejected an equal-valued substitution of the second exceptional curve for the first.
+
+**Twice the exceptional curve.** The [energy-two calibration](../references/GKMExchange.md#cubic-precision-at-twice-the-exceptional-class) retains the ruling and the double exceptional class as distinct rows. The exact moving-frame calculation checks the normalized equation through the cubic loop and the diagonal of the next commutator. The $E+E$ splitting occurs once. Its contribution is nonzero in the $(1,3)$ cubic metric equation. The two mixed contributions to the quartic unit correction cancel. The separating pullback uses the genus-two sewing laws. Lean verifies the classical Bernoulli coefficients, all 208 normalized scalar equations and [uniqueness](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoTransport.lean) at fixed frame and initial data. The 49-declaration replay used calibration SHA-256 `c2766a9e157da07b29e2b71c0191b244ba591bd7cf1ff2750d07768efa5636a1`. This calculation leaves the geometric connection and the virtual pushforward at $2E$ open.
+
+**Verification.** The strict build passed 4,051 jobs. Strict single-file compilation passed on the 44 implementation modules, the import module and the nonzero test. All 206 audited implementation declarations used only standard Lean axioms. The linter reported the same 139 pre-existing diagnostics as the preceding checkpoint. The focused Python suite ran 46 tests with two opt-in tests skipped and no failures. The 22 generator-and-state requests passed 462 Lean declaration audits. Two altered two-point-blowup requests failed their Lean binding theorems as expected. The three submitted point requests replayed with 73 audited declarations per surface. The local bundle under `tmp/gkm-cubic-class-closure` includes all three inputs, proofs and receipts with a 16-file checksum manifest.
+
+The higher-power tests audited 420 declarations for all 22 third-power requests and powers two and nine on one state per surface. All three named third powers passed staged replay both alone and with the ordinary numeric theorem. The local bundle `tmp/gkm-checked-descendants` contains the three submitted packets, combined proofs and receipts, and the separate energy-two proof. The final scalar and composed query stages also passed with networking disabled and local compiled dependencies. Altered power and exceptional-curve requests were rejected. [Reproduction commands and shared inputs](../references/GKMNonzeroDescendants.md#packet-to-number-replay)
+
+**Remaining GKM work.** The proof covers one marking and retained primitive directions. Full positive-degree virtual localization, identification of the geometric calibration, the primary degree-four term, and the other dimension-three unit and sewing cases remain outside these checks. The benchmark ledger and hosted workflows were left untouched.
+
+~~~sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing AxiomaticGW.GKM.Interoperability AxiomaticGWTest.GKM.NonzeroDescendants
+lake env lean --threads=1 -DwarningAsError=true "$file"
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+env PYTHONPATH=scripts python3 -B -W error -m unittest test_gkm_cubic_descendant test_gkm_primitive_cubic_moment test_gkm_primitive_cubic test_gkm_primitive_cubic_replay test_gkm_hirzebruch_two test_gkm_hirzebruch_two_cubic test_gkm_packet_descendant
+python3 -BS scripts/gkm_nonzero_descendants.py
+python3 -B -W error scripts/gkm_hirzebruch_two_cubic.py check environments/gkm-hirzebruch-two-cubic.json
+(cd tmp/gkm-cubic-class-closure && shasum -a 256 -c SHA256SUMS)
+out=$(mktemp -d)
+for target in X0 X1 X2; do
+  b=tmp/gkm-cubic-class-closure/$target
+  python3 -B scripts/gkm_packet_descendant.py "$b/request.json" --packet "$b/packet.json" \
+    --calibration "$b/calibration.json" --native-cubic --certificate "$out/$target.lean" >"$out/$target.json"
+  cmp "$b/First.lean" "$out/$target.lean"
+done
+python3 -B -W error scripts/gkm_hirzebruch_two_cubic.py replay environments/gkm-hirzebruch-two-cubic.json \
+  --calibration-sha256 c2766a9e157da07b29e2b71c0191b244ba591bd7cf1ff2750d07768efa5636a1 \
+  --output "$out/HirzebruchCubic.lean" >"$out/receipt.json"
+git diff --check
+~~~
+
+## 2026-12-14. Primitive graph coefficients in the submitted GKM frame
+
+[Benchmark progress](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged at 1,612 of 5,199 positive-degree genus-two few-marking requests. Hosted checks and all application benchmark work remain paused. This checkpoint covers the [GKM graph comparison](../references/GKMExchange.md#primitive-graph-decomposition) in the research checkout.
+
+**Proved.** [`PrimitiveCubicGraphVariation.decomposition`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicGraphVariation.lean) resolves the entire primitive coefficient of the normalized cubic graph action through codimension three, for arbitrary genus and markings with surface basis insertions. The proof uses the two ordered effective splittings. It handles vanishing classical weights, loops, parallel edges and automorphism orders of decorated graphs. The change of color occurs at a single separating edge. With at least one marking the edge-orbit stabilizer order is the product of the two cut orders.
+
+For a genus-two input with one mark, [`packet_decomposition` and `packet_reduction`](../../scripts/gkm_primitive_cubic_query.py) start with the submitted series and named curve. The latter uses the external cotangent realization law. The [marked reduction](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicMarkedReduction.lean) separates the motion of the frame, the marked inverse leg, a distinguished kappa insertion and the two elliptic components. [`PrimitiveCubicMarkedPrecision.multiply`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicMarkedPrecision.lean) bounds the error from replacing the truncated classical projector by the full degree-four graph after multiplication.
+
+**Geometric boundary.** [`localization_iff`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicMarkedResidual.lean) assumes the stated constant-map and curve data, the external cotangent law and identification of each full Bernoulli projector with the curve-zero vertex in the chosen realization. Under these assumptions, comparison with the stabilized class through order three is equivalent to membership of the combined forgetful and gluing difference in degree four. That membership, virtual localization and geometric calibration remain open. The existing public statements and benchmark coverage were preserved.
+
+**Next step.** Count the two ways of distinguishing a vertex and removing or adding one kappa index, including changes of automorphism group. Realize this sum by the forgetful projection formula. For the node sum, cut the distinguished edge of a glued elliptic pair, keep the marked component first and prove the inverse bijection on edge orbits. The bound on the sum of source codimensions is two, including the powers at the node.
+
+**Validation.** The strict build passed 4,001 jobs. All 32 new modules, both edited implementation modules and the interoperability import passed direct strict checks. The 157 public declarations in the implementation modules used only `propext`, `Classical.choice` and `Quot.sound`. An intermediate proof elaborated a section hypothesis with unresolved terms. Explicitly binding the projector index and its type fixed it. The final signature and axiom audits include `difference` and `localization_iff`. The local linter exited unsuccessfully with all 139 pre-existing diagnostics unchanged after the declaration-count header.
+
+```sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing AxiomaticGW.GKM.Interoperability
+lake env lean --threads=1 -DwarningAsError=true "$file"
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+env PYTHONPATH=scripts python3 -B -m unittest test_gkm_cubic_descendant test_gkm_primitive_cubic_moment test_gkm_primitive_cubic test_gkm_primitive_cubic_replay test_gkm_packet_descendant
+GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation conda run -n axiomatic-gw-sage python -B scripts/test_gkm_primitive_cubic_moment.py -v
+python3 -B scripts/gkm_primitive_cubic_moment.py check environments/gkm-primitive-cubic-moment.json
+python3 -B scripts/gkm_primitive_cubic_moment_replay.py --check
+```
+
+The Python suite passed 24 tests and skipped two opt-in tests. The separate Sage run passed all five tests and regenerated the signed archive from producer `a09c6625b280312721c5e0f2f915791781339aa5`. Sage emitted a category deprecation warning. Offline archive validation and replay-source comparison passed. Strict Lean replay of all 22 named requests checked 352 declarations against byte-matched packet sources. A separate downstream test applied the geometric comparison criterion to each imported request. Lean rejected mismatched direction and state indices on X2. The five retained primitive vectors do not include the X1 ruling.
+
+**Fresh offline replay.** The point-state queries with one external cotangent power passed both staged generation and independent standalone Lean compilation for X0 `[1]`, X1 `[1,0]` and X2 `[0,0,1]`. The checked files matched byte for byte, with 68 audited declarations per certificate. The local bundle `tmp/gkm-cubic-graph-split/` includes the inputs, certificates, receipts and replay instructions. All 16 manifest entries passed SHA-256 verification. The directory is ignored by Git. The separate opt-in calibration-only test was skipped. The claim-bound runs exercised the full calibration stage on each target.
+
+```sh
+(cd tmp/gkm-cubic-graph-split && shasum -a 256 -c SHA256SUMS)
+for target in X0 X1 X2; do
+  d=tmp/gkm-cubic-graph-split/$target
+  out=$(mktemp -d)
+  python3 -B scripts/gkm_packet_descendant.py "$d/request.json" --packet "$d/packet.json" \
+    --calibration "$d/calibration.json" --native-cubic --certificate "$out/First.lean" >"$out/receipt.json"
+  cmp "$d/First.lean" "$out/First.lean"
+  cmp "$d/receipt.json" "$out/receipt.json"
+  lake env lean --threads=1 -DwarningAsError=true "$d/First.lean" || exit 1
+done
+```
+
+## 2026-12-14. Primitive GKM class comparison and signed localization terms
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) remains at 1,612 of 5,199 positive-degree genus-two few-marking requests. Hosted-check work and all benchmark expansion remain paused. This work is confined to [GKM compatibility](../references/GKMExchange.md#comparing-the-primitive-classes-before-integration) in the research checkout.
+
+**High-priority gap.** Agreement of first moments alone cannot detect sign changes that preserve the zero sum. The previous ordinary comparison also required the positive-curve action formula. [`PrimitiveCubicClassComparison.through_three`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicClassComparison.lean) now compares the stabilized fixed-locus class with the normalized infinitesimal action for each of the six primitive directions. It uses projector pullback and the genus-two dilaton identity. The difference lies in codimension four on the one-marked space. Every homogeneous stable-curve test of positive codimension annihilates it. The primary integral remains outside this argument.
+
+**Geometric inputs.** [`Geometry`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicRealization.lean) derives the projector pullback and all four source moment families from the same degree-zero theory, identified flat unit, rational Hodge and tautological data, coefficient extensions and curve operations. The new `ordinary_of_localization` certificate needs agreement of the positive-curve CohFT with the fixed loci through codimension three. It specializes the calibrated reduction to zero under these assumptions. The earlier `ordinary_comparison` remains available unchanged. No mathematical statement was weakened. The reusable calculations `PrimitiveCubicBackground.motion`, `taylor`, `smooth`, `bridge` and `PrimitiveCubicAction.node_eq` are now public.
+
+**Termwise check.** [`PrimitiveCubicPieces.decomposition`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicPieces.lean) reindexes the entire stabilized class in the producer's order. The genus-zero marked tip uses the opposite endpoint's stable vertex. [`PrimitiveCubicTermwise.resolution`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicTermwise.lean) proves the pairing of each unweighted class equals its nonzero archive fraction. The three source factors in order of marked genus are $1/1152$, $1/576$ and $-1/384$. The [query adapter](../../scripts/gkm_primitive_cubic_query.py) now emits `class_comparison`, `native_terms`, `localized_moment` and `ordinary_of_localization`. The receipt retains the virtual localization requirement.
+
+**Composed packet.** [`PrimitiveCubicImported.graph` and `entries`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicImported.lean) now bind the truncated graph and the highest-order local factors to the submitted tables. The [inverse leg](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicMarkedLeg.lean) includes both the adjoint variation and the moving input column. The quartic unit translation uses the same adjoint. The [two-flag calculation](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicPacketEdge.lean) checks both axes and the mixed term with its moving inverse norm. The adjoints, mixed identity and unit identity in `PrimitiveCubicLoop` are now public. The generator emits `packet_graph` and `packet_entries` and records that the global graph-action comparison is still required. [Formulas and scope](../references/GKMExchange.md#reading-the-composed-cubic-packet)
+
+**Local verification.** The final strict build passed with 3,969 jobs. The 22 new modules, three edited fixture modules and interoperability import passed individual strict checks. Direct compilation exposed a sign rewrite in two proofs that depended on the choice of quotient ring instances. Moving the calculation before projection fixed the discrepancy. Auditing 111 public declarations in the 25 implementation modules gave only `propext`, `Classical.choice` and `Quot.sound`. The local linter still exits unsuccessfully with 139 pre-existing diagnostics. They match the previous checkpoint line for line after the declaration-count header.
+
+```sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing AxiomaticGW.GKM.Interoperability
+lake env lean --threads=1 -DwarningAsError=true "$file"
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+env PYTHONPATH=scripts python3 -B -m unittest test_gkm_cubic_descendant test_gkm_primitive_cubic_moment test_gkm_primitive_cubic test_gkm_primitive_cubic_replay test_gkm_packet_descendant
+GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation conda run -n axiomatic-gw-sage python -B scripts/test_gkm_primitive_cubic_moment.py -v
+python3 -B scripts/gkm_primitive_cubic_moment.py check environments/gkm-primitive-cubic-moment.json
+python3 -B scripts/gkm_primitive_cubic_moment_replay.py --check
+GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation/gkm_localization
+conda run -n axiomatic-gw-sage python -B scripts/gkm_primitive_cubic_moment.py check environments/gkm-primitive-cubic-moment.json --producer "$GKM_PRODUCER"
+git diff --check
+```
+
+The Python suite passed 24 tests and skipped the opt-in Sage and standalone calibration replays. The separate Sage run passed all five tests and reproduced the archive from the pinned producer at `a09c6625b280312721c5e0f2f915791781339aa5`. Sage emitted a category deprecation warning. The offline archive checks passed. The combined packet replays below also include the cubic calibration proof.
+
+**Request binding.** The current bounded packets contain 22 named requests across five primitive vectors. The sixth vector, the X1 ruling, is in the native archive and outside the energy-one X1 packet. Strict Lean replay of the 22 generated queries against the matching compiled packet audited 308 declarations. Repeating the replay after the sign proof changes produced identical axiom reports. Lean rejected both a changed generator and a changed state at `request_binding` on X2.
+
+For the point insertion with one cotangent power at X0 `[1]`, X1 `[1,0]` and X2 `[0,0,1]`, the following query and independent strict replay passed. The emitted and independently assembled sources matched byte for byte. Each proof audited 66 declarations with only standard Lean axioms. The request, packet, calibration and projector archive digests all matched. The ignored local directory `tmp/gkm-cubic-packet-factors` contains three replay folders and a guide. The earlier `tmp/gkm-cubic-class-comparison` bundle preserves the first stage without the two packet-factor theorems. All 16 checksums passed. The [exchange guide](../references/GKMExchange.md#native-genus-two-first-moments-at-primitive-curves) gives the generation commands for a fresh checkout.
+
+```sh
+python3 -B scripts/gkm_packet_descendant.py "$d/request.json" --packet "$p/packet.json" \
+  --calibration "$p/calibration.json" --native-cubic --certificate "$d/First.lean" >"$d/receipt.json"
+lake env lean --threads=1 -DwarningAsError=true "$d/Combined.lean"
+cmp "$d/First.lean" "$d/Combined.lean"
+(cd tmp/gkm-cubic-packet-factors && shasum -a 256 -c SHA256SUMS)
+```
+
+**Next gate.** Group the decorated graphs in the composed sum by the unique positive-curve contribution. Show that forgetting and gluing their classical subgraphs gives the infinitesimal action through codimension three. Identifying the fixed loci with the virtual pushforward and proving the geometric interpretation of the calibrated descendant remain separate obligations.
+
+## 2026-12-13. Native GKM first moments and the primitive genus-two class action
+
+**Scope.** The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) stays at 1,612 of 5,199 positive-degree genus-two few-marking requests. Hosted-check work and benchmark expansion remain paused. This entry concerns the [GKM exchange](../references/GKMExchange.md#native-genus-two-first-moments-at-primitive-curves) in the research checkout.
+
+**High-priority comparison gap.** The cubic diagonal can move while the metric and flat-unit laws still hold. The earlier diagonal test needed a way to separate its contribution from the other terms of a marked localization integral. The [full scalar calculation](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicMoment.lean) now accounts for the moving handle and state, translation, inverse leg and ordered elliptic splitting. The mixed terms and frame variation cancel. Given the classical part, preceding transport equation and rational normalization, the [projector discrepancy](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicBinding.lean) is the tangent Euler class times the corresponding diagonal displacement divided by 24.
+
+**Producer evidence.** The [archive](../../environments/gkm-primitive-cubic-moment.json) has 26 projector requests across the six primitive directions of X0, X1 and X2. All totals vanish. The [replay](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicMomentReplay.lean) verifies the full curve, cone, signed Euler normalization and 54 nonzero terms with 17 nonvanishing denominators. The three genus allocations have factors $1/1152$, $2/1152$ and $-3/1152$ at each marked wall end. The negative regression reverses all three signs while preserving the zero sum.
+
+**Class and descendant comparison.** [`PrimitiveCubicAction.integrate_action`](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicAction.lean) derives the pairing by proper forgetting and separating pushforward using the degree-zero vertices of the same curve-class theory. [`GenusTwoPrimitiveFirst.descendant_eq_integral`](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitiveFirst.lean) eliminates the unique positive tail using the degree-zero class at the attached state. The [named query](../../scripts/gkm_primitive_cubic_query.py) requires the geometric class formula modulo codimension four. A first cotangent kills that remainder. The certificate derives the pairing without assuming its numerical value. The receipt distinguishes the predicted scalar from the conditional specialization of the reduction. Existing theorem statements and assumptions are unchanged.
+
+**Verification.** The following commands run from the research checkout. The Sage source path can also point at the package directory in the pinned checkout.
+
+```sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing AxiomaticGW.GKM.Interoperability
+env PYTHONPATH=scripts python3 -B -m unittest test_gkm_cubic_descendant test_gkm_primitive_cubic_moment test_gkm_primitive_cubic test_gkm_primitive_cubic_replay test_gkm_packet_descendant
+GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation conda run -n axiomatic-gw-sage python -B scripts/test_gkm_primitive_cubic_moment.py -v
+python3 -B scripts/gkm_primitive_cubic_moment.py check environments/gkm-primitive-cubic-moment.json
+python3 -B scripts/gkm_primitive_cubic_moment_replay.py --check
+GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation/gkm_localization
+conda run -n axiomatic-gw-sage python -B scripts/gkm_primitive_cubic_moment.py check environments/gkm-primitive-cubic-moment.json --producer "$GKM_PRODUCER"
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+git diff --check
+```
+
+The strict build passed with 3,947 jobs. A separate `#print axioms` audit of 96 public declarations in the 15 new modules found only `propext`, `Classical.choice` and `Quot.sound`. The Sage 10.9 and admcycles 1.4 run passed all five tests and reproduced the exact archive bytes at producer revision `a09c6625b280312721c5e0f2f915791781339aa5`. Sage emitted an upstream category deprecation warning. Both offline archive checks passed. The local linter still exits unsuccessfully with the same 139 diagnostics as the preceding GKM checkpoint. The diagnostic lines match after excluding the declaration-count header.
+
+All 15 modules and `AxiomaticGW/GKM/Interoperability.lean` also passed `lake env lean --threads=1 -DwarningAsError=true "$file"` individually. The Python suite passed 24 tests and skipped two opt-in tests for Sage regeneration and the standalone cubic calibration replay. The Sage run above covers regeneration. A separate `env PYTHONPATH=scripts python3 -B -m unittest test_gkm_cubic_descendant` passed all six tests. Regenerating the guide's X1 packet and calibration reproduced both files byte for byte.
+
+The [query workflow](../references/GKMExchange.md#native-genus-two-first-moments-at-primitive-curves) checks all 22 named basis and curve combinations in the cubic windows, with 3 on X0, 4 on X1 and 15 on X2. Lean audited eight declarations for each generated query and rejected two deliberately altered X2 proofs at `request_binding` after changing the generator index or the basis index. The X1 ruling is in the projector archive and lies outside the energy-one packet.
+
+For a point insertion at X0 `[1]`, X1 `[1,0]` and X2 `[0,0,1]`, the query command below and a separate strict replay of the combined source both passed. The standalone proofs matched the emitted certificates byte for byte. All 60 audited declarations per certificate used only standard Lean axioms. Input and archive digests matched. The local replay copies are in the ignored directory `tmp/gkm-cubic-first-moment`. Running `shasum -a 256 -c SHA256SUMS` there verified all 16 files. The guide above explains how to generate the inputs in a fresh checkout.
+
+```sh
+python3 -B scripts/gkm_packet_descendant.py "$d/request.json" --packet "$p/packet.json" \
+  --calibration "$p/calibration.json" --native-cubic --certificate "$d/First.lean" >"$d/receipt.json"
+lake env lean --threads=1 -DwarningAsError=true "$d/Combined.lean"
+cmp "$d/First.lean" "$d/Combined.lean"
+```
+
+Here `p` is the input directory for that target and `d` is a staging directory with its request and independently assembled combined proof.
+
+**Next geometric gate.** Derive the positive class formula through codimension three from composition of the calibrated graph actions, then identify that action with the target's stable-map pushforward. This requires geometric calibration, degree-zero vertex realizations and descendant comparison. Agreement of these scalar integrals alone does not certify those classes or establish an unrestricted CohFT.
+
+## 2026-12-13. GKM comparison on the full unmarked genus-two space and primitive cubic transport
+
+Benchmark expansion and hosted checks remain paused at the [recorded checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority). The 1,612 of 5,199 completed requests are unchanged. The following checks concern the GKM exchange.
+
+**High-priority gap addressed at curve zero.** Both normalizations of $\overline M_{2,0}$ have dimension two. Consequently boundary sewing cannot determine the cubic contribution to the ambient class. [UnmarkedGenusTwo.comparison](../../AxiomaticGW/GKM/Fixtures/UnmarkedGenusTwoComparison.lean) now compares the entire order-three graph expression with the tangent Hodge CohFT, as a class before integration. The [tangent adapter](../../scripts/gkm_tangent_calibration.py) exports `tangent_genusTwoHodge` at orders three and above in the original surface basis. The handle replay shares the same axiom audit.
+
+The [frame proof](../../AxiomaticGW/GKM/Fixtures/UnmarkedGenusTwoColumns.lean) finds 24 formal cubic strata. Seven have excess decoration on a component. Lean derives the nodal moments by gluing, including the seven zeros. [Three monomial FZ rows](../../AxiomaticGW/GKM/Fixtures/UnmarkedGenusTwoRelations.lean) determine the smooth integrals of $\kappa_3$, $\kappa_1\kappa_2$ and $\kappa_1^3$ as $5,24,86$ in units of $1/5760$. The [diagonal calculation](../../AxiomaticGW/GKM/Fixtures/UnmarkedGenusTwoDiagonal.lean) includes the actual decorated symmetry factors. The [Hodge proof](../../AxiomaticGW/GKM/Fixtures/UnmarkedGenusTwoHodge.lean) derives $\int\lambda_1\lambda_2=1/5760$ independently. The realization and boundary laws, Picard and Hodge identifications, geometric vanishing of the selected rows, Mumford square identity and top degree detection remain explicit hypotheses.
+
+**Positive-degree calibration.** A coherent shift of the odd cubic diagonal and the quartic translation passes the generic packet laws. [PrimitiveCubicTransport](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicTransport.lean) proves the normalized recurrence off the diagonal. Extension to the next commutator forces the diagonal to vanish. [PrimitiveCubicLoop](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicLoop.lean) proves the moving metric equation and the formula for the shifted unit. [PrimitiveCubicWindow](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicWindow.lean) transfers both to the bounded Novikov ring. These are algebraic results. They do not establish the geometric quantum differential equation for the producer.
+
+The [moving-frame proof](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicConnection.lean) constructs the inverse change of basis, differentiates by the actual anticanonical energy and proves existence and uniqueness for the cubic matrix extending one order. The [diagonal classification](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicDiagonal.lean) shows precisely what is lost without that extension. The remaining ambiguity is one diagonal per curve generator.
+
+**Independent marked test.** The [first cotangent moment](../../AxiomaticGW/GKM/Fixtures/GenusTwoCubicMoment.lean) evaluates the cubic row on the one-marked genus-two space as $120/2880=1/24$ using the checked relation witnesses, Picard realization, Hodge normalization and DVV inputs. The [response](../../AxiomaticGW/GKM/Fixtures/PrimitiveCubicResponse.lean) to changing the cubic diagonal by $s_i$ at projector $i$ is $e_i s_i/24$ after summing the 49 profiles. In the presence of the preceding matrix equation and the prescribed classical part, `native_cubic_moment` gives a necessary and sufficient test for agreement with the imported matrix on a single retained direction. This test needs no fourth-order equation. The residual has yet to be isolated in a positive-degree stable-map integral.
+
+**Claim binding and ordinary specialization.** The [cubic descendant adapter](../../scripts/gkm_packet_descendant.py) checks the provenance of the held calibration and the exact submitted entries separately. [UnmarkedGenusTwo.specializes](../../AxiomaticGW/GKM/Fixtures/UnmarkedGenusTwoDescendant.lean) uses the class comparison to specialize the complete integrated expression to zero. The proof cancels fractions across the entire fixed-point set. The receipt includes that value only for the unmarked zero-curve genus-two request. The positive classes retain their distinct vectors and conditional ordinary comparison.
+
+**Verification in the research checkout**
+
+- `conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/check_gkm_unmarked_genus_two.py --emit-lean "$out/Frame.lean"` and `lake env lean -DwarningAsError=true "$out/Frame.lean"` passed. Sage 10.9 and admcycles 1.4 ran offline with one upstream category deprecation warning. All 17 graphs, decorated symmetry orders and raw volumes agreed. All 34 monomial rows annihilated the integral vector, with rank 16. Rows 0, 2 and 5 had rank three on the smooth sector. Lean rejected both a changed endpoint decoration and a changed row coefficient.
+- The [tangent replay](../references/GKMExchange.md#carry-a-native-tangent-jet-into-the-novikov-adapter) at order three and energy zero passed for X0, X1 and X2. `lake env lean --threads=1 -DwarningAsError=true "$d/Replay.lean"` verified each generated file with 59 standard-only axiom reports. Regenerated proof sources matched byte for byte. The three inputs, proof and receipt per target are in `tmp/gkm-genus-two-hodge` in the local checkout. `shasum -a 256 -c SHA256SUMS` passed inside that directory.
+- `env PYTHONPATH=scripts python3 -B -m unittest test_gkm_tangent_calibration.TangentCalibration test_gkm_packet_handle_cycles` passed all 13 cases. `python3 -B scripts/test_gkm_tangent_calibration.py` passed all nine cases including the positive-order-one regression.
+- [Cubic export and source checks](../references/GKMExchange.md#cubic-calibration-in-the-first-positive-window) passed on the plane, the exceptional direction of the first blowup and the three retained directions of the second blowup. Running both `export` and `check` with the pinned producer under Sage reproduced the offline data byte for byte. The full vector order is fixed by the regression tests.
+- `env PYTHONPATH=scripts python3 -B -m unittest test_gkm_cubic_descendant test_gkm_primitive_cubic test_gkm_primitive_cubic_replay test_gkm_primitive_quadratic test_gkm_primitive_quadratic_replay` passed 23 cases, with two optional kernel replay tests skipped. `env PYTHONPATH=scripts python3 -B -m unittest test_gkm_packet_descendant` passed all seven cases. The negative tests reject an altered cubic diagonal with matching translation and a false provenance record. A distinct expression for a zero coefficient survives binding to the submitted packet.
+- [Native cubic replay](../references/GKMExchange.md#cubic-calibration-in-the-first-positive-window) passed for X0, X1 and X2. For each target, `python3 -B scripts/gkm_primitive_cubic_replay.py "$d/calibration.json" --target "$target" --lean-output "$d/Replay.lean"` checked 52 declarations. `python3 -B scripts/gkm_packet_descendant.py "$d/request.json" --packet "$d/packet.json" --calibration "$d/calibration.json" --native-cubic --certificate "$d/Descendant.lean"` passed for all three zero-curve requests. Each returned the conditional ordinary value $0/1$. The regenerated sources matched the exported files byte for byte, including the 60 audits in each combined proof.
+- In the local bundle `tmp/gkm-primitive-cubic`, `shasum -a 256 -c SHA256SUMS` verified all 25 files. The offline instructions in `README.md` in that checkout use `lake env lean --threads=1 -DwarningAsError=true -R "$d" -o "$d/Joined.olean" "$d/Joined.lean"` on a copy of the combined proof, then `env LEAN_PATH="$d" lake env lean --threads=1 -DwarningAsError=true "$d/Consumers.lean"`. Both steps passed for every target with only standard axiom dependencies. The consumers test all five retained positive directions, ordered elliptic insertions with powers $(1,0,2)$ and arbitrary diagonal perturbations.
+- `lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing AxiomaticGW.GKM.Interoperability` passed 3,930 jobs. `lake env lean -DwarningAsError=true /tmp/GKM16AllPublicAudit.lean` checked 132 explicit declarations across the 25 new modules. Their only axiom dependencies were `propext`, `Classical.choice` and `Quot.sound`. `lake lint -- --no-build AxiomaticGW.GKM.Interoperability` still reports the same 139 existing findings. The individual reports match the baseline. `git diff --check` and separate whitespace, placeholder and Python syntax checks passed.
+
+**Remaining geometric gate.** Separate the other terms of the producer's marked integral, including the descendant correction, to recover the diagonal response. The normalized connection still needs a geometric identification. The dimension-three unit and sewing laws at $(1,3)$ and $(0,6)$ and extension beyond the first window are open. See the [mathematics map](../MathematicsToLean.md) and [exchange guide](../references/GKMExchange.md#cubic-calibration-in-the-first-positive-window).
+
+## 2026-12-13. Both ordered boundaries of the unmarked GKM tensor in genus two
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) remains at 1,612 of 5,199 positive-degree genus-two few-marking requests. Benchmark expansion and hosted-check work remain paused.
+
+**High-priority gap addressed.** The dimension-two CohFT window excluded $\overline M_{2,0}$. The [new theorem](../../AxiomaticGW/GKM/Fixtures/SurfaceGenusTwoPacket.lean) proves the two [ordered gluing laws](../../AxiomaticGW/GKM/CurveClassGenusTwoSewing.lean) for this arity at every retained curve of the submitted packet. Its handle uses the inverse pairing on two flags at the original curve class. Its separating boundary sums the two elliptic factors over all ordered effective splittings. These are cohomology-valued identities before integration. The [geometric hypotheses](../../AxiomaticGW/GKM/Fixtures/SurfaceGenusTwoGeometry.lean) extend the existing elliptic data with the unmarked realization, pushforward compositions, pairing detection, Hodge and Picard identifications and vanishing of the geometric relation rows.
+
+**Relation search and proof.** Sage and admcycles reproduced the eight ordered columns and seven rows of the archived genus-two calculation. The row rank is six. [Lean certificates](../../AxiomaticGW/GKM/GiventalGenusTwoRelations.lean) reduce the six nodal columns to the two smooth columns. On the handle, the [contraction](../../AxiomaticGW/GKM/GiventalGenusTwoTrace.lean) compares the eight terms with all nineteen elliptic top terms. The [separating calculation](../../AxiomaticGW/GKM/GiventalGenusTwoBridgeTrace.lean) uses the ordered product and its two node flags. The translation identity was moved to [a shared module](../../AxiomaticGW/GKM/GiventalQuadraticTranslation.lean) under its existing name.
+
+**Precision and applicability.** Order two suffices after restriction to either boundary. [Order-three replay](../references/GKMExchange.md#unmarked-genus-two-sewing) binds $R_3$ and $T_4$ at the submitted curve classes and proves independence of higher orders on the ambient space. The zero-curve [jet](../../AxiomaticGW/GKM/GiventalNovikovClassicalLift.lean) and [frame](../../AxiomaticGW/GKM/Fixtures/SurfaceClassicalFrame.lean) certificates reuse the checked native laws at the unique splitting. The pinned producer supplies tangent characters. The adapter derives the classical Bernoulli loop. This leaves positive-degree cubic calibration and comparison with stable-map classes open.
+
+**Local validation.**
+
+- `lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing AxiomaticGW.GKM.Interoperability` passed 3,905 jobs. `lake env lean -DwarningAsError=true` checked the axiom reports of 114 declarations across 34 modules. They used only `propext`, `Classical.choice` and `Quot.sound`.
+- `conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/admcycles_smoke.py` reproduced the archived coordinates and arithmetic. The independent rational solve gave rank eight after adjoining the two smooth columns.
+- `python3 -B scripts/test_gkm_inputs.py` passed all 34 cases. `python3 -B scripts/test_gkm_calibration_sewing.py` passed four tests.
+- For each of X0, X1 and X2, the [tangent replay commands](../references/GKMExchange.md#carry-a-native-tangent-jet-into-the-novikov-adapter) with `--order 3` and energy zero gave identical native exports from the pinned producer and the archive. Each `gkm_tangent_calibration.py replay` passed. Rerunning `lake env lean --threads=1 -DwarningAsError=true` on the three generated files checked 58 axiom reports apiece, all standard. The regenerated proof sources matched byte for byte.
+- `env PYTHONPATH=scripts python3 -B -m unittest test_gkm_novikov_action test_gkm_tangent_calibration` passed 15 tests. After adding a noncanonical frame test and moving the formal order-three regression to energy three, the five tangent input tests and three Novikov window and binding tests all passed individually. The formal exponential tests the two curve rows and the ordered convolution. It makes no claim to a geometric calibration.
+- `env PYTHONPATH=scripts python3 -B -m unittest test_gkm_packet_handle_cycles` passed all seven tests. Strict Lean replay also passed for X0 at order zero, X1 at order one and X2 at order two. The order-zero generators now handle the single matrix coefficient without a redundant tactic on multiple goals. `git diff --check` passed.
+- `lake lint -- --no-build AxiomaticGW.GKM.Interoperability` still reported the same 139 pre-existing diagnostics. The diagnostic text agrees with the baseline.
+
+**Next GKM priority.** Compare the top-degree part of the unmarked tensor with the curve-zero Hodge theory. Both normalizations have dimension two and cannot see this degree-three contribution.
+
+## 2026-12-13. Original GKM cotangent powers and ordered certificates at twice the exceptional curve
+
+The [application checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) stays at 1,612 of 5,199 positive-degree genus-two few-marking requests. No application cases were added. Hosted-check work remains paused.
+
+**High-priority gap addressed.** The earlier comparison applied the attaching operators after stabilizing the primary archive. It left open whether inserting both original cotangents on the fixed loci gives the same class. The [direct calculation](../MathematicsToLean.md) now retains all 288 terms of the 40 ordered supports at $2E$ on X1. [Moving tips](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoPairTips.lean) use the original labels, image and sheet number. A collision on a rational four-point component matters at the elliptic center with two forgotten flags. Both first differences and the mixed difference recover the corresponding [calibrated tails](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoPairResidualSum.lean).
+
+**Mathematical scope.** [`source_transfer`](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoPairSource.lean) holds before integration for every ordered pair of natural powers and arbitrary flat states. It assumes elliptic sewing, the volume identities and the specified Hodge polynomial. This calculation does not use top-degree detection. The comparison with the packet also needs top operations and detection. The new `source_import` and `imported_query` require primary agreement on the restriction columns at $0,E,2E$ and the attaching-operator hypotheses. `EllipticPairIteration.transfer` is now public with its original statement. The geometric identification with the surface remains conditional.
+
+**Replay.** The [ordered certificate command](../references/GKMExchange.md#two-elliptic-markings-at-twice-the-exceptional-curve) accepts a version-one query and an exact rational claim. The receipt distinguishes the primary archive from this specific request. The three additional proofs check the ordinary query, the integrated source class and the imported reduction. The [live comparison](../../scripts/check_gkm_hirzebruch_pair.py) checks scalar values independently.
+
+**Local validation.** Sage 10.9 and admcycles 1.4 used producer `a09c6625b280312721c5e0f2f915791781339aa5`.
+
+- `lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing` passed 3,871 jobs. The initial build passed 3,846. `lake env lean -DwarningAsError=true` with `#print axioms` checked 124 public declarations, including the exposed iteration theorem. The only axioms reported were `propext`, `Classical.choice` and `Quot.sound`.
+- The offline replay regenerated the four pinned files. The first three matched the previous full CLI run byte for byte. Reusing their compiled objects, `lake env lean --threads=1` checked the new final stage and all 81 declarations (43 + 7 + 4 + 27), or 84 with a claim. It verified $5/24$ for two copies of $\tau_1(E_1)$, $1/24$ for $(\tau_2(1),\tau_1(E_1))$ and $-1/16$ for $(\tau_3(E_1),1)$. The direct source specialization composes with `EllipticPairGW.specializes_invariant` under its ordinary geometric hypotheses. Lean rejected a substituted curve, state, power, reversed power order and two incorrect values. The CLI rejected missing query or value arguments and a stale query digest before publishing any output.
+- `python3 -B -m unittest discover -s scripts -p 'test_gkm_hirzebruch*.py' -v` passed 45 tests with three opt-in skips. `python3 -B scripts/test_gkm_inputs.py` passed 34 cases. `GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/test_gkm_hirzebruch_pair.py -v HirzebruchPair.test_live_export` reproduced the primary archive.
+- `conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/check_gkm_hirzebruch_pair.py --producer /Users/jma/Documents/gitlab/gkm_localisation --archive environments/gkm-hirzebruch-two/pair.json --all-loci` matched 1,120 unit/unit integrals and all eight labelled totals. Sage emitted its pre-existing algebra category deprecation warning.
+- `git diff --check` passed. `lake lint -- --no-build AxiomaticGW.GKM.Interoperability` still reports the same 139 pre-existing findings. No new findings appeared.
+
+**Next GKM priority.** Check the handle and separating pullbacks of the genus-two unmarked tensor with the required loop and translation orders. The surface sewing result currently covers dimensions at most two. Virtual localization and applicability of the chosen semisimple action remain geometric inputs.
+
+## 2026-12-13. GKM coefficients and termwise stabilization at twice the exceptional curve
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) remains at 1,612 of 5,199 positive-degree genus-two few-marking requests. Hosted checks and expansion of application benchmarks remain paused. This work concerns the X1 GKM exchange on $2E=(2,0)$. The producer, archives and request hashes are unchanged.
+
+**High-priority gap addressed.** The earlier class comparison recovered a closed formula from the leading coefficient of each expansion. In the two-marked archive 160 terms lie below top degree. Another 44 one-marked terms integrate to zero. Their integrals cannot establish equality of classes. The [updated proofs](../MathematicsToLean.md) stabilize the terms before integrating them and check the following data.
+
+| Markings | Labelled supports | Ordered terms | Recorded scalar entries | Declarations audited by replay stage |
+| --- | ---: | ---: | ---: | --- |
+| [One](../references/GKMExchange.md#one-elliptic-marking-at-twice-the-exceptional-curve) | 16 | 90 | 64 | 41 + 8 + 4 + 26 = 79 |
+| [Two](../references/GKMExchange.md#two-elliptic-markings-at-twice-the-exceptional-curve) | 40 | 288 | 640 | 43 + 7 + 4 + 20 = 74 |
+
+**Revisions.** `graph_leading` and `graph_terms` identify the exact coefficients from the exceptional edge formula, both endpoint tables, graph and deck orders, and the signed flag and Hodge weights. `raw_class` identifies the termwise class with the calibrated packet. `term_degree` computes 24 times the integral of each unweighted monomial. `locus_degree` recovers every weighted entry under the stable-curve laws. The [shared scalar generator](../../scripts/gkm_hirzebruch_degrees.py) now supplies both replays. The [one-marked power calculation](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoOnePower.lean) retains the original cotangent on the source. The [ordered two-marked transfer](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoPairComparison.lean) takes the termwise primary as input at arbitrary powers.
+
+The public comparison statements and their geometric assumptions are preserved. The validator still checks the individual native fields and provenance. Applying the packet to an imported CohFT still requires the specified primary and attaching identities. The algebraic checks alone do not establish virtual localization.
+
+**Local validation.**
+
+- `lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing` passed 3,846 jobs, up from 3,828 at baseline. `lake lint -- --no-build AxiomaticGW.GKM.Interoperability` still reported the same 139 pre-existing diagnostics. `git diff --check`, Python syntax, whitespace and Lean placeholder scans passed.
+- `python3 -B -m unittest discover -s scripts -p 'test_gkm_hirzebruch*.py' -v` passed 43 tests with three opt-in skips. `GKM_QUADRATIC_LEAN=1 python3 -B scripts/test_gkm_hirzebruch_powers.py -v` passed all nine. `python3 -B scripts/test_gkm_inputs.py` passed all 34 input cases across X0, X1 and X2. The optional full ruling query replay was outside this check.
+- The live Sage/admcycles checks reproduced both primary archives at producer `a09c6625b280312721c5e0f2f915791781339aa5`. The [eight descendant probes](../../scripts/check_gkm_hirzebruch_pair.py) agreed with the producer. Sage emitted an algebra-category deprecation warning.
+- Both pinned offline commands in the [one-marked](../references/GKMExchange.md#one-elliptic-marking-at-twice-the-exceptional-curve) and [two-marked](../references/GKMExchange.md#two-elliptic-markings-at-twice-the-exceptional-curve) instructions passed from scratch before the final two graph identities were added to each receipt. I compared the first three regenerated sources in each replay byte for byte, reran `verify_stage` on each updated fourth module and audited all 79 and 74 declarations again. All eight final source digests matched their receipts.
+- `lake env lean -DwarningAsError=true` checked the public audit file. All 94 audited declarations and all names in both receipts used only standard Lean axioms. The ordinary `EllipticPairGW.specializes_invariant` application compiled. Lean rejected nine modified claims with altered signs, Hodge exponents, columns, curve, label or power.
+
+The live checks used the pinned checkout in `GKM_CHECKOUT`.
+
+~~~sh
+GKM_PRODUCER="$GKM_CHECKOUT" conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/test_gkm_hirzebruch_pair.py -v HirzebruchPair.test_live_export
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/gkm_hirzebruch_elliptic_export.py --producer "$GKM_CHECKOUT" --output environments/gkm-hirzebruch-two/elliptic.json --check
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/check_gkm_hirzebruch_pair.py --producer "$GKM_CHECKOUT" --archive environments/gkm-hirzebruch-two/pair.json
+~~~
+
+**Next GKM step.** Compare both original marked powers directly on the two-marked sources with calibrated transfer, keeping the ordered labels and unstable tip weights. Higher-dimensional sewing and geometric applicability remain open.
+
+## 2026-12-13. GKM comparison with two ordered elliptic markings at twice the exceptional curve
+
+[Benchmark progress](#2026-12-04-benchmark-checkpoint-and-gkm-priority) remains frozen at 1,612 of 5,199 positive-degree genus-two few-marking requests. No additional application examples or hosted checks were pursued. This entry covers the GKM exchange on X1 at $2E=(2,0)$.
+
+**High-priority issue.** The producer's primary integral matrix is zero. Inferring the primary class from that matrix would erase a fundamental term. The [packet proof](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoPairPacket.lean) detects it using the square of the first cotangent class, the independent rational-tail projection, and the two remaining degree tests. The [stabilized sum](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoPairFan.lean) independently gives the same class $(a_{E_1}b_{E_1})\,1$ before integration. The [two-tail regression](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoPairRegression.lean) proves the exact value $5/24$ for two copies of $\tau_1(E_1)$.
+
+**What changed.** The [new archive](../../environments/gkm-hirzebruch-two/pair.json) includes both orientations and every ordered placement, including covers, chains, stars and parallel edges. The [replay](../references/GKMExchange.md#two-elliptic-markings-at-twice-the-exceptional-curve) binds 40 labelled supports, 288 smoothing terms, graph and deck orders, and 640 individual matrix entries. The [class comparison](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoPairComparison.lean) works for any two flat inputs and both descendant powers. [Ordinary specialization](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoPairResult.lean) uses six ancestor moments at each of $0,E,2E$ for all 16 basis pairs. The imported class comparison requires the three primary identities on restriction columns and the geometric calibration laws.
+
+The existing unit integral is now a corollary of [the quadratic contraction on arbitrary inputs](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticUnitIntegral.lean). The single-genus and ordered transfer lemmas are public. Their statements and the existing unit result are unchanged. The two validators share the vertex factor checker. The replayers share the audited output writer.
+
+**Validation in the research worktree.**
+
+- `lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing` passed 3,828 jobs. The corresponding baseline passed 3,802. `lake env lean -DwarningAsError=true /tmp/GKM11PublicAudit.lean` checked 158 declarations including the shared lemmas. Only `propext`, `Classical.choice` and `Quot.sound` occurred.
+- `lake lint -- --no-build AxiomaticGW.GKM.Interoperability` still reports the same 139 pre-existing issues, with identical diagnostics. `git diff --check`, whitespace, Python syntax and placeholder scans passed.
+- `python3 -B -m unittest discover -s scripts -p 'test_gkm_hirzebruch*.py' -v` passed 43 tests with three opt-in skips. `GKM_QUADRATIC_LEAN=1 python3 -B scripts/test_gkm_hirzebruch_powers.py -v` passed all nine. `python3 -B scripts/test_gkm_inputs.py` passed 34 cases. `cd scripts && python3 -B -m unittest -v test_gkm_semisimple_action.ActionExchange.test_constant_and_bernoulli_coefficients test_gkm_semisimple_action.ActionExchange.test_weighted_nondiagonal_calibration test_gkm_semisimple_action.ActionExchange.test_source_and_order_held_independently` passed all three tests.
+- The [live producer commands](../references/GKMExchange.md#two-elliptic-markings-at-twice-the-exceptional-curve) reproduced the exact primary archive and checked eight descendant sums against the pinned integration API. The live export unit test passed independently. Sage issued its existing category deprecation warning.
+- All four generated Lean modules passed local replay. The check used `verify_stage` for the calibration and the final comparison, and `replay_lean` plus `checked_axioms` for the two source stages. The final assembly reused the checked objects after byte comparison with the regenerated sources. The stage counts are 43, 7, 4 and 14 audited declarations. A separate Lean application of `EllipticPairGW.specializes_invariant` to the generated `all_query` passed with standard axioms. Lean rejected each attempted substitution of a different curve, insertion or power.
+
+**Next GKM step.** The stabilized class is reconstructed using the leading coefficients of the verified expansions. Compare those formulas with the termwise geometric pushforward of all ordered flag and Hodge contributions. Start at the rational four-point vertices and the elliptic center with both flags. The finite coefficient proofs leave virtual localization, the geometric realization and the ordinary reconstruction assumptions explicit.
+
+## 2026-12-13. GKM comparison at all cotangent powers on the exceptional double
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged. Benchmark work and hosted-check troubleshooting remain paused. This entry concerns the GKM interface and verification against the pinned producer.
+
+**High-priority gap addressed.** The existing $2E$ table held three attaching orders. Using its zero padding at higher orders would miss equivariant information. For example, the power-four unit integral is $17(x+y)/192$ even though its ordinary limit vanishes. [The new calibration](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoAllTails.lean) agrees with the measured orders and extends them using 14 labelled rational placements. The [anticanonical recurrence](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoAllRecurrence.lean) includes the ordered product at $E+E$. Both primary attaching operators determine every order under these equations. [Ordinary specialization](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoAllOrdinary.lean) holds for every positive order on each of $E,F,2E$.
+
+**Mathematical scope.** At one elliptic marking the class comparison holds before integration for any flat vector and every original power. The 16 primary loci and all 90 raw terms are unchanged. The ordinary basis integrals are nonzero only at $(E_1,2)$ and $(1,3)$, with values $-1/16$ and $-7/96$. [The workflow](../references/GKMExchange.md#one-elliptic-marking-at-twice-the-exceptional-curve) separates the archived primary, measured orders, derived higher orders and ordinary stable-map comparison. [The transfer](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoTailUniqueness.lean) works at any stable arity covered by the jet given primary class identities there, agreement of the two starting operators and the geometric recurrence. A supplied family can also be tested directly through the requested order. Existing theorem statements are preserved. [Mathematics-to-Lean map](../MathematicsToLean.md)
+
+**Local validation.** The research checkout passed the strict build with 3,802 jobs. A separate audit of 122 declarations found only standard Lean axioms. The Python suite passed 34 tests with two opt-in skips. Running the power tests with Lean enabled passed all nine, including the ordered incidence test. The separate opt-in ruling replay was outside this change. The local linter exited with the same 139 findings as the preceding entry. The findings were identical after excluding its counts header.
+
+~~~sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing
+lake env lean -DwarningAsError=true AxiomaticGWTest/GKM/HirzebruchTwoWindow.lean
+python3 -B -m unittest discover -s scripts -p 'test_gkm_hirzebruch*.py' -v
+GKM_QUADRATIC_LEAN=1 python3 -B -m unittest discover -s scripts -p 'test_gkm_hirzebruch_powers.py' -v
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+git diff --check
+~~~
+
+**Replay evidence.** The [pinned replay command](../references/GKMExchange.md#one-elliptic-marking-at-twice-the-exceptional-curve) verified the measured version from scratch. The final replay used the byte-identical checked calibration and locus sources and rechecked the extended bridge with `verify_stage`. Its three stages audit 41, 8 and 20 declarations respectively. Scratch Lean applications of both `ordinary_of_calibration` and `one_marked_gw` passed with the generated packet. Lean rejected substitutions of the ruling, a different state and a shifted power in `all_query`. The two producer loops in the workflow passed for powers one through seven, covering 98 rational placements, 112 fixed matrix entries, 448 elliptic contributions and 28 totals. Sage issued a category deprecation warning.
+
+**Next gate.** Establish the two-marked elliptic primary comparison at the exceptional double, including the separating $E+E$ contribution. The transfer already covers two arbitrary powers once these classes are given. Virtual localization, the geometric applicability of the submitted calibration and the ordinary surface reconstruction hypotheses remain explicit inputs. This work does not certify a global CohFT from numerical localization.
+
+## 2026-12-13. One elliptic marking at twice the exceptional curve
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged. Hosted-check troubleshooting and benchmark expansion remain paused. This is a GKM compatibility result for the first nonprimitive class of the X1 calibration. [Research workflow and replay pins](../references/GKMExchange.md#one-elliptic-marking-at-twice-the-exceptional-curve) · [Mathematics-to-Lean map](../MathematicsToLean.md)
+
+**High-priority gap addressed.** The primitive comparison loses the splitting $(E,E)$. Integration also loses the fundamental coefficient of a class on $\overline M_{1,1}$. The [native archive](../../environments/gkm-hirzebruch-two/elliptic.json) preserves all 16 marked loci and 90 ordered Hodge and smoothing coefficients. Lean checks the unique representative of each support, including parallel edges, and the full ordered expansion. The replay compares the moving frame and loop on all four basis columns under the stable-curve realization laws.
+
+**Mathematical effect.** The primary class vanishes. The first descendant is $-a_2\,\mathbf1$ for an arbitrary flat input $a$ in basis $(1,H,E_1,\mathrm{pt})$. This coefficient comes from the exceptional-exceptional splitting. Both complete integrals specialize to zero. The [first cotangent at the original marking](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoFirstFan.lean) is evaluated on the native geometry before stabilization. The [packet calculation](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoFirst.lean) independently transfers the power to the ancestor and both possible tails. The primary and first descendant comparisons with an imported family require the class identifications and paired operators stated in the exchange guide.
+
+**Verification.** The strict build passed with 3,786 jobs. The new seven-module audit covered 62 public declarations. The offline replay verified 57 declarations across the three generated modules, using only standard Lean axioms. The final comparison module was replayed against the same byte-checked calibration and the rechecked inventory after extending the first descendant comparison. In a separate negative test, changing the first double-cover coefficient of $y^2$ from $1/16$ to $2/16$ with unchanged integral totals made Lean reject `raw_terms`. The targeted Python suite passed 26 tests with one optional generator replay skipped. The Sage export matched the archive. All 64 first-power contributions agreed, including 24 nonzero ones. Sage emitted its existing Algebras deprecation warning. The interoperability linter still reports the same 139 findings, with an identical diagnostic list to the preceding checkpoint.
+
+~~~sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing
+python3 -B -m unittest discover -s scripts -p 'test_gkm_hirzebruch*.py' -v
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/gkm_hirzebruch_elliptic_export.py --producer "$GKM_CHECKOUT" --output environments/gkm-hirzebruch-two/elliptic.json --check
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/check_gkm_hirzebruch_first.py --producer "$GKM_CHECKOUT" --archive environments/gkm-hirzebruch-two/elliptic.json
+python3 -B scripts/gkm_hirzebruch_elliptic_replay.py environments/gkm-hirzebruch-two/X1.json environments/gkm-hirzebruch-two/elliptic.json --calibration-sha256 ebd42cc91b3c0998f4bb7db661f1d38a09be8d00d57f74845ac4d17850b4526f --archive-sha256 a9145a72e53bf28539b736541da6a9f916e06d7a1a8ffff3913efcb5157b7ba1 --output /tmp/X1-elliptic-double
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+git diff --check
+~~~
+
+**Next GKM gate.** Check the original marking with power two, where the paired order-two table at $2E$ contributes. The normalized divisor equation, the identification of the localization and tail operations with virtual geometry, and higher-dimensional CohFT sewing still require proof. No unconditional positive-degree geometric identification is claimed.
+
+## 2026-12-13. Finite-energy surface sewing and the exceptional double
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged. Hosted checks and benchmark expansion remain paused. This work concerns the [GKM exchange](../references/GKMExchange.md#class-valued-unit-and-sewing).
+
+**High-priority gaps addressed.** The former proof of the six laws used the first positive window. Projection onto a single generator loses the interior $(E,E)$ term at $2E$. Further, the generator-only attaching operator is padded by zero off the generators. At order two its $(2,2)$ entry at $2E$ would be zero, while the raised native entry is $1/2$. The [regression](../../AxiomaticGWTest/GKM/HirzebruchTwoWindow.lean) checks that distinction and the character term $xy/4$ lost at the ordinary limit.
+
+**Mathematical effect.** The new [quadratic proof](../../AxiomaticGW/GKM/Fixtures/SurfaceQuadraticWindow.lean) uses the full bounded coefficient algebra for the flat-unit translation, the five-point rational cancellation and the elliptic integral. [Restriction to order two](../../AxiomaticGW/GKM/Fixtures/SurfacePacketWindow.lean) transfers the six laws to the submitted jet at any order at least two. The public primitive statements remain available. The dimension bound is two on the ambient stable-curve space. The geometric operations and the top-degree detection assumptions are unchanged. X1 replay now audits `surfaceWindow` and `double_separating`, with precisely the three ordered contractions at $2E$.
+
+For a [fixed-point class input](../../AxiomaticGW/GKM/PacketClassImport.lean), at any retained curve the comparisons before integration are needed only on effective summands, on all restriction columns. The two-point operators can be tested after lowering on ordered basis pairs. [X1 at twice the exceptional curve](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoImport.lean) now uses the native tables through Taylor order three. The [specialization proof](../../AxiomaticGW/GKM/Fixtures/HirzebruchTwoOrdinary.lean) checks all 48 double-class entries against ordinary reconstruction. Together with the generator calculation this supplies all 144 positive entries at $E,F,2E$ to [the ordinary descendant comparison](../../AxiomaticGW/GKM/Fixtures/PrimitivePacketOrdinary.lean). This last theorem requires the complete ancestor comparisons throughout the window and the stated geometric and seed hypotheses.
+
+**Validation in the research checkout.** The strict library and regression build passed 3,779 jobs. All 82 audited declarations used only standard Lean axioms. The aggregate linter exited with the same 139 pre-existing diagnostics. The export check and all four calibration sewing tests passed. The focused suite ran 29 tests with two opt-in skips. The full primitive replay suite passed separately on all five labelled cases across X0, X1 and X2. All eight X1 cover and pair cases passed staged replay with the shared compiled calibration. The standalone pinned ruling pair replay checked 121 distinct declarations and recovered $-1/12$. Its Lean digest was `d4f64f6ae57e4698bb9a730f6ccb58ff33d5f3d878959d2c768c44c578613dc4`. Two further Lean checks instantiated the imported reduction and ordinary comparison with the literal X1 frame and jet. The replays used the held inputs offline.
+
+~~~sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.PrimitiveFlatSewing AxiomaticGWTest.GKM.HirzebruchTwoWindow AxiomaticGWTest.GKM.CalibrationSewing
+python3 -B scripts/gkm_calibration_sewing.py --check
+python3 -B -m unittest discover -s scripts -p 'test_gkm_calibration_sewing.py' -v
+python3 -B -m unittest discover -s scripts -p 'test_gkm_*.py' -k test_gkm_hirzebruch_two -k test_gkm_primitive_quadratic_replay -v -k test_gkm_novikov_action
+GKM_QUADRATIC_LEAN=1 python3 -B -m unittest discover -s scripts -p 'test_gkm_primitive_quadratic_replay.py' -v
+python3 -B scripts/gkm_hirzebruch_two.py replay environments/gkm-hirzebruch-two/X1.json \
+  --pair environments/gkm-elliptic-pairs/ruling \
+  --calibration-sha256 ebd42cc91b3c0998f4bb7db661f1d38a09be8d00d57f74845ac4d17850b4526f \
+  --query-sha256 235013ead1acf8f09fa7e5a7cd72254581a71656a2d13715d67fd39c1bbcb499 \
+  --inventory-sha256 23a29abcd8e76a37f1452dfe17923eec0db91ba87462ab938ebafa1fc0c59c19 \
+  --classes-sha256 c848a4d745fff024c300d039717da4086595849109665629e2f20925093a2422 \
+  --output /tmp/GKM08Ruling.lean
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+git diff --check
+~~~
+
+**Next geometric gate.** Derive the stabilized one-marked elliptic primary class at $2E$ independently of the submitted jet. Account for double covers, split maps and automorphisms, then compare the entire class. The measured integrals and the algebraic laws through dimension two leave this identification, virtual localization and higher-dimensional sewing open. No claim of an all-degree CohFT or a numerical $2E$ descendant follows from this work.
+
+## 2026-12-13. Elliptic GKM descendants at every retained generator
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) remains unchanged. Benchmark expansion and hosted checks are paused.
+
+**High-priority gap addressed.** The first positive X1 window omitted the ruling. The [energy-two workflow](../references/GKMExchange.md#energy-two-on-the-one-point-blowup) now binds the full four-row calibration to a labelled one- or two-marked GKM inventory. The two ruling queries both specialize to $-1/12$. They have different classes on different moduli spaces and different certificates.
+
+**Mathematical effect.** The one-marked [class comparison](../../AxiomaticGW/GKM/Fixtures/GeneratorEllipticComparison.lean) and the [ordered-pair comparison](../../AxiomaticGW/GKM/Fixtures/GeneratorPairClass.lean) hold for any retained generator with native projected coefficients on the three surface frames. The former keeps both adjacent transfer orders at positive power. The latter compares the rational tail separately and assumes detection by integration on degree two. The [integrated pair](../../AxiomaticGW/GKM/Fixtures/GeneratorPairComparison.lean) needs no detection. Both comparisons use the stated stable-curve and localization inputs.
+
+The new [reduction lemma](../../AxiomaticGW/GW/Descendants/BoundedClassImport.lean) restricts comparisons to a set closed under curve splitting. The original bounded lemma retains its signature. For an imported fixed-point CohFT the [one-marked](../../AxiomaticGW/GKM/Fixtures/GeneratorEllipticImport.lean) and [two-marked](../../AxiomaticGW/GKM/Fixtures/GeneratorPairImport.lean) results require the appropriate primary classes at zero and the generator. [Lowered two-point tests](../../AxiomaticGW/GKM/Fixtures/GeneratorImportedCalibration.lean) determine the needed operators using the accepted pairing. In particular no identification of a $2E$ class is required for a ruling descendant.
+
+**Verification.** The strict build passed 3,768 jobs and all seven downstream targets passed. The 45 declarations audited across 18 new modules and the shared reduction API used only `propext`, `Classical.choice` and `Quot.sound`. The aggregate linter still reports the same 139 pre-existing findings. Its diagnostic text matched the previous run. The documented Lean example using the sixteen ordered two-point entries compiled. Two additional checks applied this lowered test directly to the generated `imported_cover` and `imported_pair` claims.
+
+All eight archived X1 queries passed kernel replay against a freshly compiled energy-two calibration. The five earlier first-window certificates and their 599 audit names regenerated unchanged. The Sage export checks passed at producer revision `a09c6625b280312721c5e0f2f915791781339aa5` with a Sage category deprecation warning. Negative tests reject a change to a class term invisible to the integral, transposed labels, swapped arity, wrong surface, stale digests, a $2E$ substitution and file aliases.
+
+The broader suite passed 57 of 60 tests with three opt-in skips. Its two live Sage checks passed separately. After adding the optional combined replay test, the focused suite passed 20 of 22 tests with both opt-in kernel suites skipped. The two standalone replay commands below ran independently. They included the calibrated class, the integral, its ordinary limit and the imported-family comparison. Regenerated Lean text, digests, receipts and theorem lists matched both runs exactly.
+
+| Ruling query | Audited statements | Lean SHA-256 |
+|---|---:|---|
+| One marking | 93 | `c858c4d4d13e1ab6982895fbdad80df24aeb05d72944def22e73a458a9072c26` |
+| Two markings | 117 | `18c358cc84c996ad1fb481ed13ca36a6e9cdc292d48c67c9b898d9e7253ef58f` |
+
+~~~sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.GeneratorProjection
+lake --no-cache --no-ansi --wfail build AxiomaticGWTest.GKM.EllipticClassicalReplay AxiomaticGWTest.GKM.EllipticHodgeEvaluation AxiomaticGWTest.GKM.SemisimpleCalibration AxiomaticGWTest.GKM.PrimitiveFlatSewing
+lake --no-cache --no-ansi --wfail build AxiomaticGWTest.GKM.CalibrationSewing AxiomaticGWTest.GKM.PrimitiveDescendantRequests AxiomaticGWTest.GKM.SmallQuantumGenerators
+lake env lean -DwarningAsError=true /tmp/GKM07PublicAudit.lean
+lake env lean -DwarningAsError=true /tmp/GKM07Metric.lean
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+python3 -B -m unittest discover -s scripts -p 'test_gkm_*.py' -k test_gkm_hirzebruch_two -k test_gkm_primitive_quadratic_replay -v
+python3 -B -m unittest discover -s scripts -p 'test_gkm_*.py' -k test_gkm_hirzebruch_two -k test_gkm_primitive_quadratic_replay -k test_gkm_elliptic_cover -k test_gkm_elliptic_pair -k test_gkm_primitive_quadratic. -k test_gkm_packet_descendant
+GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation/gkm_localization conda run --no-capture-output -n axiomatic-gw-sage python -B -m unittest discover -s scripts -p 'test_gkm_elliptic_*.py' -k test_gkm_elliptic_cover.EllipticCoverClass.test_live_export -k test_gkm_elliptic_pair.EllipticPairClass.test_live_export -v
+python3 -B scripts/gkm_hirzebruch_two.py replay environments/gkm-hirzebruch-two/X1.json \
+  --pair environments/gkm-elliptic-pairs/ruling \
+  --calibration-sha256 ebd42cc91b3c0998f4bb7db661f1d38a09be8d00d57f74845ac4d17850b4526f \
+  --query-sha256 235013ead1acf8f09fa7e5a7cd72254581a71656a2d13715d67fd39c1bbcb499 \
+  --inventory-sha256 23a29abcd8e76a37f1452dfe17923eec0db91ba87462ab938ebafa1fc0c59c19 \
+  --classes-sha256 c848a4d745fff024c300d039717da4086595849109665629e2f20925093a2422 \
+  --output /tmp/GKM07Ruling.lean
+python3 -B scripts/gkm_hirzebruch_two.py replay environments/gkm-hirzebruch-two/X1.json \
+  --cover environments/gkm-elliptic-covers/ruling \
+  --calibration-sha256 ebd42cc91b3c0998f4bb7db661f1d38a09be8d00d57f74845ac4d17850b4526f \
+  --query-sha256 8a97a3ae453a0fff0ee1c43168ca4962bc5104fad6906f28ae0ae8d29a53d54c \
+  --inventory-sha256 fa246880f504ddcad68cfb3c5b46e766571192607294c58a863b70b54e1e5c59 \
+  --classes-sha256 bb6a9208fcdb12831b624bb514fee7204ac90286cda8684299940c16c300691f \
+  --output /tmp/GKM07Cover.lean
+git diff --check
+~~~
+
+**Next priority.** Extend the bounded CohFT unit and sewing proofs to the full energy-two X1 tensor, retaining the $(E,E)$ term in the $2E$ coefficient. The normalized divisor equation selecting that coefficient, the applicability of virtual localization and the identification of the ungraded family with geometric classes remain separate obligations.
+
+## 2026-12-13. GKM calibration at energy two on the one-point blowup
+
+The [benchmark counts and hosted-check pause](#2026-12-04-benchmark-checkpoint-and-gkm-priority) are unchanged. This work concerns the semisimple adapter.
+
+**High-priority gap addressed.** The first positive X1 window omitted the ruling. Increasing the anticanonical bound to two also retains twice the exceptional curve, where the square of the exceptional monomial contributes. The [new exchange](../references/GKMExchange.md#energy-two-on-the-one-point-blowup) reconstructs the four complete curve rows from five digest-pinned reports. The two existing rows are unchanged. The [regression](../../AxiomaticGWTest/GKM/GeneratorProjection.lean) verifies the exceptional square and the two distinct generator projections.
+
+**Mathematical effect.** The [coefficient homomorphism](../../AxiomaticGW/GKM/Fixtures/GeneratorProjection.lean) and [graph projection](../../AxiomaticGW/GKM/Fixtures/GeneratorGraphProjection.lean) give the class at a generator in any window retaining it. [Order-two agreement](../../AxiomaticGW/GKM/Fixtures/GeneratorGraphAgreement.lean) fixes both translations from the loop. [Native agreement](../../AxiomaticGW/GKM/Fixtures/GeneratorCalibration.lean) transports surface classes through stable dimension two. The [first-window theorem](../../AxiomaticGW/GKM/Fixtures/GeneratorFirstWindow.lean) preserves the earlier primary fan comparison at the exceptional curve. All previous theorem statements and geometric assumptions are unchanged.
+
+**Scope.** The [adapter](../../scripts/gkm_hirzebruch_two.py) checks the candidate against all 120 positive-class primary inputs. The [second coefficient](../../scripts/gkm_hirzebruch_two_loop.py) uses the normalized divisor equation. Its choice and the geometric identification of stable maps are distinct from the Lean proofs of the frame and loop identities. The next step is to identify the projected ruling class with the oriented fan under the stated geometric operations and carry both calibrated tails into its descendant comparison. Full class comparison at twice the exceptional curve and general bounded CohFT sewing beyond the first window remain open.
+
+**Validation.** The strict library and generator test passed 3,750 jobs. Four downstream GKM targets passed. The 34 public declarations audited across the six new Lean modules used only standard Lean axioms. Interoperability lint still reports the identical 139 pre-existing findings. The Python regression selection ran 31 tests with 29 passing and two optional skips. All four blowup tests passed separately under Sage with a temporary cache. Regenerating the five earlier ordered-pair sources produced the same proof files and audit lists as the preceding run. Their 599 earlier audits were not counted again.
+
+The producer at the pinned revision matched 108 genus-zero and 12 genus-one scalar integrations. An independent exact test checked the normalized divisor equation on each retained curve. The calibration regenerated byte-for-byte with SHA-256 `ebd42cc91b3c0998f4bb7db661f1d38a09be8d00d57f74845ac4d17850b4526f`. Changing the bound, row order, metric, linear loop or provenance prevented replay before writing a certificate.
+
+The complete offline certificate passed all 35 axiom audits, including `native_generator`, `double_diagonal` and `generator_class`. Regenerating the source with the final notebook and command-line input checks gave the same Lean file byte-for-byte. Its SHA-256 is `319e297713b93a2c8c1fda92dbba12bfb3c61ada7a8d70c166dad952ed6e59da`. The generated namespace is `AxiomaticGW.GKM.ImportedNovikovJet_5c32af3da5e0fd34`. The certificate and receipt were generated locally. Only the inputs and regeneration code need to be retained.
+
+~~~sh
+lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.GeneratorProjection
+lake --no-cache --no-ansi --wfail build AxiomaticGWTest.GKM.EllipticClassicalReplay AxiomaticGWTest.GKM.EllipticHodgeEvaluation AxiomaticGWTest.GKM.SemisimpleCalibration AxiomaticGWTest.GKM.PrimitiveFlatSewing
+lake env lean -DwarningAsError=true /tmp/GKM06PublicAudit.lean
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+python3 -B -m unittest discover -s scripts -p 'test_gkm_*.py' -k test_gkm_primitive_quadratic -k test_gkm_blowup_primitive_calibration -k test_gkm_novikov_action -k test_gkm_hirzebruch_two
+python3 -B -m unittest discover -s scripts -p 'test_gkm_hirzebruch_two.py'
+DOT_SAGE="$(mktemp -d)" conda run --no-capture-output -n axiomatic-gw-sage python -B -m unittest discover -s scripts -p 'test_gkm_blowup_primitive_calibration.py'
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/gkm_hirzebruch_two.py check environments/gkm-hirzebruch-two/X1.json --producer /Users/jma/Documents/gitlab/gkm_localisation/gkm_localization
+python3 -B scripts/gkm_hirzebruch_two.py export /tmp/GKM06Regenerated.json && cmp /tmp/GKM06Regenerated.json environments/gkm-hirzebruch-two/X1.json && python3 -B scripts/gkm_hirzebruch_two.py check environments/gkm-hirzebruch-two/X1.json
+python3 -B scripts/gkm_hirzebruch_two.py replay environments/gkm-hirzebruch-two/X1.json --output /tmp/GKM06Hirzebruch.lean
+git diff --check
+~~~
+
+## 2026-12-13. Full elliptic pair classes from the quadratic GKM packet
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged. Hosted checks and benchmark expansion remain paused.
+
+**High-priority gap addressed.** The two old cotangents give zero on the rational tail in the twice-marked elliptic space. Identical moments could therefore hide different classes. [Forgetting and relabelling](../../AxiomaticGW/GKM/Fixtures/EllipticPairTailGeometry.lean) identify the two cotangents with the Hodge class plus this tail. The [projection](../../AxiomaticGW/GKM/Fixtures/EllipticPairClassDetection.lean) removes the span of the fundamental class, the Hodge class and degree two. The [packet](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticTail.lean) and [fan](../../AxiomaticGW/GKM/Fixtures/EllipticPairTailFan.lean) have the same image by the [signed edge sum](../../AxiomaticGW/GKM/Fixtures/EllipticPairTailWalls.lean). The previous three integral tests determine the remaining difference under detection by integration on degree two.
+
+**Results.** [`packet_fan_class`](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticClassComparison.lean) proves primary class equality in the first positive energy window. [`EllipticPairClassicalComparison.equality`](../../AxiomaticGW/GKM/Fixtures/EllipticPairClassicalEquality.lean) identifies the zero-curve Bernoulli class on arbitrary ordered states. [`elliptic_pair_class`](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticDescendantClass.lean) treats every pair of powers using the primitive ancestor and the two possible calibrated tails. The [replay](../../scripts/gkm_primitive_quadratic_replay.py) now proves `submitted_pair_class` for the labelled inventory before integration. `native_pair_class_integral` recovers the existing evaluator. The scalar theorem and its weaker hypotheses are unchanged.
+
+**Scope and next gate.** The [workflow](../references/GKMExchange.md#quadratic-calibration-and-two-ordered-elliptic-insertions) distinguishes the top-degree detection and stable-curve operations from the geometric interpretation of the localized fan. Identifying these classes with the virtual stable-map theory remains conditional. The next extension is the ruling of the one-point blowup at energy two, where twice the exceptional class has the same energy and different splittings.
+
+**Validation.** The strict library build passed 3,743 jobs and the four downstream targets passed. All 25 audited declarations used only the standard Lean axioms. The same 139 interoperability lint findings persist. The Python suite passed 13 tests with the opt-in replay skipped. All five replays ran directly and passed with 599 theorem audits, including the new class identities. The generated source, digests and theorem lists matched each receipt. The ordinary values in the order below were $0$, $1/12$, $-1/12$, $0$ and $-1/12$.
+
+The pinned local producer matched all three calibration archives and passed the ten live elliptic tests. The independent [trace check](../../scripts/check_gkm_elliptic_tail_trace.py) matched the ordered coefficients and 100 ordered state pairs over the exact equivariant field. Thirteen were nonzero and all 39 pairs containing the unit vanished. The admcycles test reproduced the 146 raw volumes and tail self-intersection $-1/24$. Sage emitted its existing algebra category deprecation warning.
+
+```bash
+lake --no-cache --no-ansi --wfail build AxiomaticGW
+lake --no-cache --no-ansi --wfail build \
+  AxiomaticGWTest.GKM.EllipticClassicalReplay \
+  AxiomaticGWTest.GKM.EllipticHodgeEvaluation \
+  AxiomaticGWTest.GKM.SemisimpleCalibration \
+  AxiomaticGWTest.GKM.PrimitiveFlatSewing
+lake env lean -DwarningAsError=true /tmp/GKM05PublicAudit.lean
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+python3 -B -m unittest discover -s scripts -p 'test_gkm_primitive_quadratic*.py'
+for target in X0 X1 X2
+do
+  conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/gkm_primitive_quadratic.py check \
+    "environments/gkm-primitive-quadratic/$target.json" --target "$target" \
+    --producer /Users/jma/Documents/gitlab/gkm_localisation/gkm_localization
+done
+GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation/gkm_localization \
+  conda run --no-capture-output -n axiomatic-gw-sage python -B -m unittest discover \
+    -s scripts -p 'test_gkm_elliptic_pair.py' -k EllipticPairClass
+conda run -n axiomatic-gw-sage python -B scripts/check_gkm_quadratic_unit.py
+python3 -B scripts/check_gkm_elliptic_tail_trace.py
+for item in X0/plane X1/both X1/exceptional X1/power5 X2/strict-line
+do
+  target=${item%/*}
+  name=${item#*/}
+  python3 -B scripts/gkm_primitive_quadratic_replay.py \
+    "environments/gkm-primitive-quadratic/$target.json" --target "$target" \
+    --pair "environments/gkm-elliptic-pairs/$name" --lean-output "/tmp/v09$name.lean" \
+    > "/tmp/v09$name.json"
+done
+lake env lean -DwarningAsError=true /tmp/v09both.lean
+git diff --check
+```
+
+The temporary Lean audit imported `AxiomaticGW.GKM.Interoperability` and called `#print axioms` on the public definitions, abbreviations and theorems in the eleven new modules.
+
+## 2026-12-13. Quadratic flat unit and bounded curve-class CohFT laws
+
+The [paused benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged. Hosted checks and benchmark expansion remain paused. This work covers the [class-valued GKM exchange](../references/GKMExchange.md#class-valued-unit-and-sewing) in the research worktree.
+
+**High-priority gap addressed.** The order-two packet had a unit law only through dimension one. [Reduction to degree two](../../AxiomaticGW/GKM/SurfaceQuadraticUnit.lean) uses the first-order law and the dimension bound. The [five-point frame](../../AxiomaticGW/GKM/GiventalFivePointTopFrame.lean) accounts for 22 smooth decorations, 90 decorated bridges and 15 trivalent trees. The [geometric integral](../../AxiomaticGW/GKM/GiventalFivePointTopIntegral.lean) includes all 40 decorations that exceed the dimension of the rational tail and proves that they contribute zero. The [five-point cancellation](../../AxiomaticGW/GKM/Fixtures/PrimitiveFivePointCancellation.lean) and [elliptic cancellation](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticUnitIntegral.lean) use the symplectic identities before coefficient extraction. The [unit theorem](../../AxiomaticGW/GKM/Fixtures/PrimitiveFlatUnit.lean) applies with arbitrary label sets and arbitrary states, for every retained coefficient, including curve zero.
+
+**Integration.** [`CurveClassWindow.Laws`](../../AxiomaticGW/GKM/CurveClassWindow.lean) restricts the six laws of the existing `CurveClassCohFT` to an energy and dimension bound. `ofWindows` gives the converse for a single family verified at every bound. The [application](../../AxiomaticGW/GKM/Fixtures/PrimitiveCohFTWindow.lean) checks all six in the first positive energy window through dimension two. The [generated certificate](../../scripts/gkm_primitive_quadratic_replay.py) transfers them to the submitted tensor via equality in that range. Its new audited names are `native_unit_normalization`, `native_unit_le_two` and `native_window`. The three-point normalization uses the accepted metric at zero curve and vanishes at nonzero curves. The [regressions](../../AxiomaticGWTest/GKM/PrimitiveFlatSewing.lean) include both noncanonical label sets and the round trip from a full theory.
+
+**Scope and next gate.** The realization, forgetful and intersection laws and detection by integration on the two top-degree pieces are explicit [inputs](../../AxiomaticGW/GKM/Fixtures/PrimitiveUnitGeometry.lean). Only the equations in the bounded range are proved. The remaining elliptic primary class comparison needs the rational-tail divisor coefficient. Both old cotangent tests vanish on this tail by [`tail_mul_psi`](../../AxiomaticGW/GKM/Fixtures/EllipticPairDivisorGeometry.lean), so agreement of their integral tests leaves that component undetermined. The independent admcycles test also found that the tail has self-intersection $-1/24$. General energy windows, higher stable dimensions and agreement with virtual localization remain open.
+
+**Validation.** The strict library build grew from 3,705 to 3,732 jobs and passed, as did all four downstream targets. The audit covered 90 declarations in 28 modules and reported only standard Lean axioms. The interoperability linter still reported the same 139 pre-existing findings, compared line by line. The Python suite passed 13 tests and skipped the opt-in replay. The local producer export matched the archive byte for byte. All 34 candidate-input tests and ten live elliptic exchange tests passed. The offline [admcycles volume check](../../scripts/check_gkm_quadratic_unit.py) matched 127 rational and 19 elliptic raw integrals, including 44 zeros. Sage also emitted the existing algebra category deprecation warning.
+
+All five offline replays for the three targets passed when run directly. They gave 584 theorem audits in total. The regenerated Lean sources, digests, listed theorems and ordinary results matched the receipts. In the order below the results were $0$, $1/12$, $-1/12$, $0$ and $-1/12$. The first X1 case also passed direct elaboration with warnings treated as errors.
+
+```bash
+lake --no-cache --no-ansi --wfail build AxiomaticGW
+lake --no-cache --no-ansi --wfail build \
+  AxiomaticGWTest.GKM.EllipticClassicalReplay \
+  AxiomaticGWTest.GKM.EllipticHodgeEvaluation \
+  AxiomaticGWTest.GKM.SemisimpleCalibration \
+  AxiomaticGWTest.GKM.PrimitiveFlatSewing
+lake env lean -DwarningAsError=true /tmp/GKM04PublicAudit.lean
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+python3 -B -m unittest discover -s scripts -p 'test_gkm_primitive_quadratic*.py'
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/export_gkm_inputs.py \
+  --producer /Users/jma/Documents/gitlab/gkm_localisation/gkm_localization > /tmp/gkm-04-live.json
+cmp /tmp/gkm-04-live.json environments/gkm-inputs-osx-arm64.json
+python3 -B scripts/check_gkm_inputs.py /tmp/gkm-04-live.json
+python3 -B scripts/test_gkm_inputs.py /tmp/gkm-04-live.json
+GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation/gkm_localization \
+  conda run --no-capture-output -n axiomatic-gw-sage python -B -m unittest discover \
+    -s scripts -p 'test_gkm_elliptic_pair.py' -k EllipticPairClass
+conda run -n axiomatic-gw-sage python -B scripts/check_gkm_quadratic_unit.py
+for item in X0/plane X1/both X1/exceptional X1/power5 X2/strict-line
+do
+  target=${item%/*}
+  name=${item#*/}
+  python3 -B scripts/gkm_primitive_quadratic_replay.py \
+    "environments/gkm-primitive-quadratic/$target.json" --target "$target" \
+    --pair "environments/gkm-elliptic-pairs/$name" --lean-output "/tmp/v08$name.lean" \
+    > "/tmp/v08$name.json"
+done
+lake env lean -DwarningAsError=true /tmp/v08both.lean
+git diff --check
+```
+
+The temporary Lean audit imported `AxiomaticGW.GKM.Interoperability` and called `#print axioms` on public declarations from the new modules and the revised translation calculation.
+
+## 2026-12-13. Separating gluing through dimension two for the GKM exchange
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged. Benchmark work and hosted checks remain paused. This entry covers the GKM adapter and its archived regression inputs.
+
+**High-priority gap addressed.** The four-point comparison only saw a zero-dimensional normalization. The [five-point rational calculation](../../AxiomaticGW/GKM/SurfaceFivePointSewing.lean) now keeps all nine columns of the four-point factor. Of the ten boundary divisors, six vanish, three restrict to nested splittings, and self-intersection gives the negative cotangent at the attaching flag. On the [twice-marked elliptic curve](../../AxiomaticGW/GKM/SurfaceEllipticTailSewing.lean) the cut retains the fundamental class, κ₁, the cotangent at the flag and the loop with its original symmetry factor. Both comparisons take place before integration.
+
+Stability gives [five ordered cases](../../AxiomaticGW/GKM/GiventalSmallSplits.lean). The [general proof](../../AxiomaticGW/GKM/SurfaceSmallSplits.lean) uses independent relabelling and exchange of components to cover all finite marking sets. For any certified jet of order at least one the [flat tensor](../../AxiomaticGW/GKM/SurfaceFlatSmallSplits.lean) satisfies the separating identity through ambient dimension two given a constant lifted metric and the stated [realization data](../../AxiomaticGW/GKM/SurfaceSmallSplitGeometry.lean). This proves a law of the truncated graph sum. The order-two packet includes every contributing codimension in this range.
+
+The [generated certificate](../../scripts/gkm_primitive_quadratic_replay.py) binds the two sides to the same submitted tensor. `native_separating_le_two` uses the complete ordered splitting set at the requested class, and `native_handle` keeps that class fixed. The local theorems `native_five_point` and `native_elliptic_tail` require only the operations for their respective marked curves. [Application guide](../references/GKMExchange.md#class-valued-unit-and-sewing) · [Lean API](../MathematicsToLean.md)
+
+**Scope and next gate.** The geometric hypotheses are explicit. The results do not identify the full primitive class with virtual localization. The next missing axiom in this dimension range is insertion of the flat unit in the quadratic packet on the five-point rational and twice-marked elliptic curves. Higher dimensions, extension beyond the energy window and general stabilization remain open.
+
+**Validation.** The strict 3,705-job build and the four downstream targets passed. The [test of component order](../../AxiomaticGWTest/GKM/PrimitiveFlatSewing.lean) puts a rational component labelled by `Bool` before an elliptic component labelled by `Empty`. The 64 public declarations inspected across 23 new modules used only standard Lean axioms. The targeted Python suite passed 13 tests, with one optional batch replay skipped. The separate interoperability linter reported 139 pre-existing findings with unchanged messages.
+
+```bash
+lake --no-cache --no-ansi --wfail build AxiomaticGW
+lake --no-cache --no-ansi --wfail build \
+  AxiomaticGWTest.GKM.EllipticClassicalReplay \
+  AxiomaticGWTest.GKM.EllipticHodgeEvaluation \
+  AxiomaticGWTest.GKM.SemisimpleCalibration \
+  AxiomaticGWTest.GKM.PrimitiveFlatSewing
+lake env lean -DwarningAsError=true /tmp/GKM03PublicAudit.lean
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+python3 -B -m unittest discover -s scripts -p 'test_gkm_primitive_quadratic*.py'
+git diff --check
+```
+
+The temporary audit file imported `AxiomaticGW.GKM.Interoperability` and issued `#print axioms` on the new declarations.
+
+**Live and offline checks.** The pinned local `gkm_localization` produced a byte-identical three-surface export. All 34 candidate-input tests passed, including rejection of 31 invalid variants. The ten elliptic class tests passed under Sage, including fresh comparison of all six inventories and class packets. This includes the ruling on the one-point blowup only at the producer level. The ruling is outside the quadratic window. The independent [admcycles test](../../scripts/check_gkm_rational_tail_pullback.py) checked the raw pullback for each of the 17 rational and six elliptic columns through divisor degree, then integrated the divisor rows. The ordered handle checks also passed. Sage issued the upstream `Algebras` deprecation warning.
+
+```bash
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/export_gkm_inputs.py \
+  --producer /Users/jma/Documents/gitlab/gkm_localisation/gkm_localization > /tmp/gkm-03-live.json
+cmp /tmp/gkm-03-live.json environments/gkm-inputs-osx-arm64.json
+python3 -B scripts/check_gkm_inputs.py /tmp/gkm-03-live.json
+python3 -B scripts/test_gkm_inputs.py /tmp/gkm-03-live.json
+GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation/gkm_localization \
+  conda run --no-capture-output -n axiomatic-gw-sage python -B -m unittest discover \
+    -s scripts -p 'test_gkm_elliptic_pair.py' -k EllipticPairClass
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/check_gkm_rational_tail_pullback.py
+conda run --no-capture-output -n axiomatic-gw-sage python -B scripts/check_gkm_elliptic_two_pullback.py
+for item in X0/plane X1/both X1/exceptional X1/power5 X2/strict-line
+do
+  target=${item%/*}
+  name=${item#*/}
+  python3 -B scripts/gkm_primitive_quadratic_replay.py \
+    "environments/gkm-primitive-quadratic/$target.json" --target "$target" \
+    --pair "environments/gkm-elliptic-pairs/$name" --lean-output "/tmp/v05$name.lean"
+done
+lake env lean -DwarningAsError=true /tmp/v05both.lean
+```
+
+The five offline replays passed. The ordinary values in the order shown were $0,1/12,-1/12,0,-1/12$. The input and Lean digests, regenerated source and all 569 theorem audit entries matched. Standalone compilation of the `both` certificate passed with warnings treated as errors. No producer files were modified.
+
+## 2026-12-13. Flat packet sewing and the integrated two-marked GKM comparison
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) remains in force. This entry concerns the GKM adapter and its existing regression requests. Hosted checks and benchmark expansion remain paused.
+
+**High-priority gap in the class interface.** The previous moving-basis contraction allowed a separate curve contribution from the inverse metric. For an accepted constant surface metric, [inverse uniqueness in the quotient](../../AxiomaticGW/GKM/SurfaceFlatMetric.lean) rules this out. The [flat-input tensor](../../AxiomaticGW/GKM/SurfaceFlatHandleTensor.lean) recovers the existing ancestor after testing and integration. The [Euler pairing](../../AxiomaticGW/GKM/SurfaceFlatPairing.lean) agrees with the transported `FixedPointClassInput` pairing. The tensor satisfies the three-point normalization and compatible relabellings. [Unit insertion](../../AxiomaticGW/GKM/SurfaceFlatUnit.lean) holds at first order under the first-order realization laws and for higher jets through upstairs dimension one.
+
+The two [canonical class contractions](../../AxiomaticGW/GKM/SurfaceBasisContraction.lean) use the same ordered inputs as `CurveClassCohFT`. A [handle](../../AxiomaticGW/GKM/SurfaceFlatHandle.lean) preserves the curve class. A [separating cut](../../AxiomaticGW/GKM/SurfaceFlatFourPoint.lean) uses every ordered effective splitting between the two components. These are algebraic identities at arbitrary order. The [native quadratic packet](../../AxiomaticGW/GKM/Fixtures/PrimitiveFlatSewing.lean) also satisfies geometric sewing on the four-point rational split and elliptic handles with one or two old markings under the stated realization hypotheses.
+
+**High-priority gap in the descendant comparison.** The [nineteen top strata](../../AxiomaticGW/GKM/Fixtures/EllipticPairTopFrame.lean) include both two-node orbits. In the classical action the smooth and separating subtotals are $-1/48$ and $1/48$ times the common trace, and the irreducible and two-node subtotals are $-1$ and $1$ times that trace. In the moving action the [contraction](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticContraction.lean) precedes [curve extraction](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticExtraction.lean). The integrated primary is the same [oriented wall sum](../../AxiomaticGW/GKM/Fixtures/EllipticPairQuadraticWalls.lean) as the fan. The [all-powers comparison](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticComparison.lean) then needs no assumed primary-class equality or bare classical integral. It covers all ordered toric basis states and powers in the five retained positive directions. It uses stable-curve operations and the one-marked Hodge and cotangent identifications.
+
+**Scope.** The [replay workflow](../references/GKMExchange.md#quadratic-calibration-and-two-ordered-elliptic-insertions) keeps the generic conditional theorem available. Generated `native_flat_tensor` and `native_separating` bind the submitted data to the class tensor and its four-point gluing identity. `submitted_pair` compares integrated descendants and their ordinary limits. Equality of the full untested primitive classes, compatibility beyond the window, and identification with the virtual stable-map theory remain open. The next geometric step is the separating restriction on a positive-dimensional normalization. [Mathematics-to-Lean map](../MathematicsToLean.md)
+
+**Local verification.** The strict library build passed with 3,682 jobs after the new unit module was built. The [normalization regression](../../AxiomaticGWTest/GKM/PrimitiveFlatSewing.lean) and the three downstream GKM test targets passed. The Python suite passed 13 tests and skipped its optional batch replay. Each of the five replays was exercised separately using the commands below.
+
+```bash
+lake --no-cache --no-ansi --wfail build AxiomaticGW
+lake --no-cache --no-ansi --wfail build AxiomaticGWTest.GKM.EllipticClassicalReplay AxiomaticGWTest.GKM.EllipticHodgeEvaluation AxiomaticGWTest.GKM.SemisimpleCalibration
+lake --no-cache --no-ansi --wfail build AxiomaticGWTest.GKM.PrimitiveFlatSewing
+python3 -B -m unittest discover -s scripts -p 'test_gkm_primitive_quadratic*.py'
+for item in X0/plane X1/both X1/exceptional X1/power5 X2/strict-line
+do
+  target=${item%/*}
+  name=${item#*/}
+  python3 -B scripts/gkm_primitive_quadratic_replay.py \
+    "environments/gkm-primitive-quadratic/$target.json" --target "$target" \
+    --pair "environments/gkm-elliptic-pairs/$name" --lean-output "/tmp/v03$name.lean"
+done
+lake env lean -DwarningAsError=true /tmp/v03both.lean
+git diff --check
+```
+
+The ordinary values in that order were $0,1/12,-1/12,0,-1/12$. The regenerated source, input hashes, theorem lists and 549 axiom reports matched. A separate `lake env lean -DwarningAsError=true /tmp/GKM02PublicAudit.lean` audit of 168 declarations from 47 implementation modules found only `propext`, `Classical.choice` and `Quot.sound`. The temporary file used `#print axioms` on the public declarations. `lake lint -- --no-build AxiomaticGW.GKM.Interoperability` still reports the same 139 baseline findings. The messages match line for line. These checks used the archived producer data. No fresh Sage calculation or hosted run was performed.
+
+## 2026-12-13. Quadratic GKM calibration in the first positive energy window
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) still applies. This work concerns the GKM exchange only. Hosted checks and application benchmark expansion remain paused.
+
+**High-priority gap addressed.** The previous concrete jet stopped at order one. The [quadratic calibration](../references/GKMExchange.md#quadratic-calibration-and-two-ordered-elliptic-insertions) now retains the full second R-matrix coefficient and the cubic unit translation. It covers the line on the plane, the exceptional curve on the one-point blowup and all three generators on the two-point blowup. The [normalized transport](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticTransport.lean) fixes the Bernoulli factor on the input column. The [mixed Hodge test](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticMixed.lean) distinguishes two orderings that both satisfy the metric identity.
+
+The [finite moment proof](../../AxiomaticGW/GKM/Fixtures/EllipticPairPacketMoments.lean) preserves the earlier class comparison API. The [positive cotangent comparison](../../AxiomaticGW/GKM/Fixtures/EllipticPairClassicalComparison.lean) proves all five nonconstant classical tests from elementary stratum images, elliptic laws and the one-marked Hodge identification. For a single cotangent the kappa, each leg, raw loop and rational tail pairings are respectively $2/24$, $1/24$, $1$ and $0$. Both powers above two force vanishing for any calibrated packet in a generator class.
+
+The [submitted packet comparison](../../AxiomaticGW/GKM/Fixtures/PrimitiveQuadraticMoments.lean) requires the positive primary comparison only through total power two, and the unweighted classical integral only for exactly one positive power. These are geometric inputs. The producer supplies scalar evidence, and the bridge constructs the candidate jet. The independent stable-map interpretation still uses virtual localization, stabilization and two-point comparisons.
+
+The following local checks use the pinned producer revision `a09c6625b280312721c5e0f2f915791781339aa5`. Set `GKM_PRODUCER` to its checkout.
+
+```bash
+lake --no-cache --no-ansi --wfail build AxiomaticGW
+lake --no-cache --no-ansi --wfail build AxiomaticGWTest.GKM.EllipticClassicalReplay AxiomaticGWTest.GKM.EllipticHodgeEvaluation AxiomaticGWTest.GKM.SemisimpleCalibration
+python3 -B scripts/test_gkm_primitive_quadratic.py
+python3 -B scripts/test_gkm_primitive_quadratic_replay.py
+conda run -n axiomatic-gw-sage python -B scripts/test_gkm_blowup_primitive_calibration.py
+for t in X0 X1 X2; do
+  conda run -n axiomatic-gw-sage python -B scripts/gkm_primitive_quadratic.py check \
+    "environments/gkm-primitive-quadratic/$t.json" --target "$t" --producer "$GKM_PRODUCER"
+done
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+git diff --check
+```
+
+The strict library and downstream builds passed with 3,642 and 2,741 jobs. The live Sage checks matched 257 native integrations. Eight reconstruction tests, five fast replay tests and four Sage blowup tests passed. The opt-in kernel test was skipped in the fast suite. All five combined replays were run directly using the following commands.
+
+```bash
+for item in X0/plane X1/both X1/exceptional X1/power5 X2/strict-line; do
+  t=${item%/*}
+  case_name=${item#*/}
+  python3 -B scripts/gkm_primitive_quadratic_replay.py \
+    "environments/gkm-primitive-quadratic/$t.json" --target "$t" \
+    --pair "environments/gkm-elliptic-pairs/$case_name" \
+    --lean-output "/tmp/Verified$case_name.lean"
+done
+lake env lean -DwarningAsError=true /tmp/Verifiedboth.lean
+```
+
+The five receipts returned $0$, $1/12$, $-1/12$, $0$ and $-1/12$ in that order, conditional on the stated geometric laws for packet interpretation. The separate fan calculations prove regular specialization of the complete equivariant sums. Regenerated proof sources, pinned inputs and theorem lists matched all five receipts, with 534 axiom checks counting repeated declarations across files. The exported certificate with both markings powered passed independent strict replay. An audit of 69 public declarations in 17 modules found only standard Lean axioms. The 139 existing interoperability lint findings were unchanged, including the diagnostic text. The earlier first-order certificate sources for both blowups were byte-identical. The whitespace check passed.
+
+**Next GKM step.** Evaluate the unweighted classical integral by including the codimension-two graph terms. The full positive primary comparison, the larger energy window for the ruling and the general geometric identification remain open.
+
+## 2026-12-13. Two ordered elliptic markings in the GKM exchange
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged. GitHub troubleshooting and application benchmark expansion remain paused. This work in the research checkout concerns the GKM interoperability requirement. [Mathematics-to-Lean map](../MathematicsToLean.md) · [Producer and offline workflow](../references/GKMFixedLocusInventory.md#two-marked-elliptic-covers)
+
+**Critical gap addressed.** The earlier one-marked exchange could not represent both ordered split placements or a stable rational tail bearing both marks. The [new adapter](../../scripts/gkm_elliptic_pair_class.py) keeps every labelled map and every Hodge and smoothing coefficient before integration. Six pinned interoperability requests on X0, X1 and X2 cover 72 maps and 252 terms. Live regeneration compares the integrals with the producer and checks the monomial pushforwards with admcycles. [Offline replay](../../scripts/gkm_elliptic_pair_replay.py) independently pins both files and retains the exact submitted rational function when proving a removable singularity.
+
+Under the [elliptic realization laws](../../AxiomaticGW/GKM/EllipticPairVolumes.lean), the [class comparison](../../AxiomaticGW/GKM/Fixtures/EllipticPairDescendant.lean) reconstructs every ordered pair of cotangent powers from the stabilized primary fan and the two possible calibrated tails. The proof works on all six generator curves. The three stabilization operations are a proper forgetful pushforward, relabelling the flag and attaching a three-point rational tail. The separate stable-map interpretation requires geometric comparisons for the primary fan, the classical Hodge class, the pairing and the consumed two-point columns. The [ordinary interpretation](../../AxiomaticGW/GKM/Fixtures/EllipticPairGW.lean) uses the existing ordinary surface hypotheses and audited seeds.
+
+The [finite packet comparison](../../AxiomaticGW/GKM/Fixtures/EllipticPairPacket.lean) requires a certified frame and a jet through at least order two. It reduces the classical check to ordered basis pairs, drops the primary term above total power two and uses at most three raised columns per slot. It works for either order of the [packet recursion](../../AxiomaticGW/GKM/PacketPrimitivePair.lean). Each replay separates the checked class, integral and ordinary query from the conditional semisimple and stable-map comparisons.
+
+Local validation used the pinned producer revision `a09c6625b280312721c5e0f2f915791781339aa5`. Set `PRODUCER` to its local checkout.
+
+```bash
+lake --no-cache --no-ansi --wfail build AxiomaticGW
+lake --no-cache --no-ansi --wfail build AxiomaticGWTest.GKM.EllipticClassicalReplay AxiomaticGWTest.GKM.EllipticHodgeEvaluation AxiomaticGWTest.GKM.SemisimpleCalibration
+GKM_PRODUCER="$PRODUCER" conda run -n axiomatic-gw-sage python -B scripts/test_gkm_elliptic_pair.py EllipticPairClass
+python3 -B scripts/test_gkm_elliptic_pair.py EllipticPairReplay
+lake lint -- --no-build AxiomaticGW.GKM.Interoperability
+git diff --check
+```
+
+The strict library and downstream targets passed with 3,627 and 2,741 jobs. All ten class tests and four offline replay tests passed. Sage emitted its existing algebra-category deprecation warning. The six pair files generated for replay passed `lake env lean -DwarningAsError=true`. All 378 generated statements and 85 public definitions and theorems in the 19 new modules audited using only standard Lean axioms. The nine one-marked generated sources remained byte-identical, with 423 successful audits. The separate linter still reported the same 139 pre-existing diagnostics, with no new findings. The whitespace check passed.
+
+**Next GKM step.** Construct and certify an order-two positive-degree loop and unit translation, then compare the two-marked primary and curve-zero classes against the fan and Hodge theory. The current first-order packet cannot supply these hypotheses. Virtual localization and stabilization remain geometric inputs.
+
+## 2026-12-13. All powers in the one-marked elliptic GKM exchange
+
+The [benchmark checkpoint](#2026-12-04-benchmark-checkpoint-and-gkm-priority) is unchanged. This work concerns the GKM adapter and its regression data. Hosted checks and application benchmark expansion remain paused.
+
+The previous replay compared only powers zero and one in five generator directions. The [ordered fan proof](../../AxiomaticGW/GKM/Fixtures/EllipticCoverFan.lean) now matches each producer row to its wall, elliptic endpoint, marking placement and toric factors. The permutation includes rows with zero restrictions. [Summing the four placements](../../AxiomaticGW/GKM/Fixtures/EllipticCoverWall.lean) and applying the stabilization laws identifies the full class, including the fundamental coefficient lost by integration.
+
+Under the stated elliptic realization laws, the [comparison](../../AxiomaticGW/GKM/Fixtures/EllipticCoverComparison.lean) applies to all six generator directions and all 26 generator and basis-state pairs, for every cotangent power. For power $m+2$ the only surviving ancestors are the [two degree-zero terms](../../AxiomaticGW/GKM/Fixtures/PrimitivePacketEllipticHigher.lean) on adjacent raised columns. Within the first energy window, the integral agrees with `PacketDescendant.descendant` on the actual certified packet. The X1 ruling lies outside that window. Its comparison uses the primitive graph at powers zero and one, and the curve-zero packet with raised tails at higher powers. The [replay guide](../references/GKMFixedLocusInventory.md#reading-the-comparison-scope) explains how to require the full bounded comparison.
+
+The [ordinary limit](../../AxiomaticGW/GKM/Fixtures/PrimitiveEllipticSpecialization.lean) of the complete equivariant expression agrees with the genus-one query. From power four onward, the sole nonzero ordinary value in this sector is $-1/4$ for the plane line with the unit at power four. The [GW interpretation](../../AxiomaticGW/GKM/Fixtures/PrimitivePacketEllipticGW.lean) retains the stated stable-map, relation and seed inputs. This does not identify the geometric virtual normal bundle or prove the virtual localization and stabilization theorem.
+
+Nine pinned [GKM exchange cases](../references/GKMFixedLocusInventory.md#one-marked-elliptic-covers) contain 56 labelled maps and 154 terms. They include the X2 second exceptional curve at power three, where the trace cancels but the integral is $y^2/24$. This case exposed a proof-generation problem when simplification rewrote a zero product into a disjunction. Replay now uses the verified nonzero factors to reduce that disjunction. Changing a power across all requests with the old coefficients was rejected. Swapping two addresses in an emitted proof preserved the list permutation but Lean rejected the factor equations. Lean also rejected a changed ordinary value of $-1/12$ for the X1 exceptional first descendant whose limit is $1/12$.
+
+Local validation used the [pinned producer](../../environments/gkm-localization-source.json) and the following commands from the research checkout. Set `PRODUCER` to the path of the local `gkm_localisation` checkout.
+
+```bash
+lake --no-cache --no-ansi --wfail build AxiomaticGW
+lake --no-cache --no-ansi --wfail build AxiomaticGWTest.GKM.EllipticClassicalReplay AxiomaticGWTest.GKM.EllipticHodgeEvaluation AxiomaticGWTest.GKM.SemisimpleCalibration
+GKM_PRODUCER="$PRODUCER" conda run -n axiomatic-gw-sage python -B scripts/test_gkm_elliptic_cover.py EllipticCoverClass
+python3 -B scripts/test_gkm_elliptic_classical.py
+python3 -B scripts/test_gkm_elliptic_cover.py EllipticCoverReplay
+```
+
+The library and downstream builds passed with 3,608 and 2,741 jobs respectively. Both live tests, both classical tests and all eight offline replay tests passed. All nine generated files passed `lake env lean -DwarningAsError=true`. All 56 audited public results in the elliptic modules and 423 generated declarations used only `propext`, `Classical.choice` and `Quot.sound`. An additional synthetic test passed 208 scalar identities for the 26 generator and basis-state pairs at powers two through five. Those checks exercise the proof renderer independently of the native archives. The [Lean usage example](../references/GKMFixedLocusInventory.md#using-the-comparison-from-lean) compiled with warnings treated as errors. The local command `lake lint -- --no-build AxiomaticGW.GKM.Interoperability` still reports the same 139 pre-existing diagnostics. Sage emitted its existing category deprecation warning.
+
+The next class comparison should handle multiple labelled markings on a primitive elliptic cover. Each distribution needs the corresponding stabilization morphism, including the rational endpoint when it becomes stable. A full energy-two packet on X1 and the general geometric identification of the positive-degree action remain open.
+
+## 2026-12-13. Elliptic fixed loci and the full one-marked GKM class
+
+The preliminary inventory treated every nonzero positive-genus vertex as uncovered. The [elliptic cover adapter](../references/GKMFixedLocusInventory.md#one-marked-elliptic-covers) now checks the complete genus-one inventory with one labelled insertion and a generator class. The proof of support permits arbitrary marking distributions. Replay verifies the exact graph, signed fan factors, all Hodge and smoothing monomials, the stabilized class and the native integral. Four pinned packets cover 24 maps and 92 terms across X0, X1 and X2. They are interoperability regressions. The application checkpoint above is unchanged.
+
+In the first positive energy window the [packet proof](../../AxiomaticGW/GKM/Fixtures/PrimitivePacketEllipticClass.lean) computes the moving fundamental coefficient and cancels the three elliptic divisor terms. The one-cotangent class adds the raised native two-point tail to the ancestor. For the exceptional curve with state E1 on X1, this gives $(-x-y)1+2\psi_1$, whose integral is $1/12$. The [Hodge comparison](../../AxiomaticGW/GKM/Fixtures/EllipticCoverHodge.lean) uses the actual fixed-point projectors. Its geometric input is the normalized Hodge polynomial with $\lambda_1=\psi_1$ on the one-pointed elliptic curve. The other comparison requires the displayed curve operations and realization of the two elliptic divisor relations. Geometric virtual localization and stabilization remain external.
+
+The strict library build passed with 3,602 jobs. All 22 public theorem audits in the new modules and all 165 generated audits used only standard Lean axioms. The four generated files passed `lake env lean -DwarningAsError=true`. Regeneration with `--check` reproduced all four inventories and class packets at producer revision `a09c6625b280312721c5e0f2f915791781339aa5`, Sage 10.9 and admcycles 1.4. Sage emitted a category deprecation warning. [Reproduction commands and hypotheses](../references/GKMFixedLocusInventory.md#reproduce-the-elliptic-comparison)
+
+```bash
+lake --no-cache --no-ansi --wfail build AxiomaticGW
+lake --no-cache --no-ansi --wfail build AxiomaticGWTest.GKM.EllipticClassicalReplay AxiomaticGWTest.GKM.EllipticHodgeEvaluation AxiomaticGWTest.GKM.SemisimpleCalibration
+GKM_PRODUCER="$PRODUCER" conda run -n axiomatic-gw-sage python -B scripts/test_gkm_elliptic_cover.py EllipticCoverClass
+python3 -B scripts/test_gkm_elliptic_cover.py EllipticCoverReplay
+```
+
+Both live tests and all six offline tests passed. The command `lake lint -- --no-build AxiomaticGW.GKM.Interoperability` reported 139 findings. Repeating the linter on the original module imports in a temporary file gave exactly the same 134 missing documentation strings, three unused arguments and two naming issues. None came from these new modules. The strict Lean build and `git diff --check` passed.
+
+Reordering two rows in the generated Lean file while preserving their sum broke `packet_binding` as intended. A separate synthetic test checked the comparison formulas for all 44 supported choices of state, curve and power. Three temporary native X1 checks covered powers two and three and the ruling. These three cases replayed the Hodge classes and correctly rejected `--require-comparison`. The next class comparison needs higher descendant powers and the extra Novikov coefficients for the ruling. Multiple moving edges and more general positive-genus vertices remain open.
+
+## 2026-12-12. Stabilized GKM classes and the three-point comparison
+
+The GitHub investigation and application benchmarks remain paused at the checkpoint above. The following work is confined to the GKM bridge. It leaves the benchmark counts unchanged.
+
+The rational locus exchange checks marked and unmarked ends, bivalent vertices, complete covered paths, and all smoothing terms before integration. The realized class forgets the auxiliary markings by proper pushforward. The mixed-path and parallel-cycle certificates exercise these contractions, including a loop. For a genus-zero class with coordinate sum one, the [single-cover theorem](../../AxiomaticGW/GKM/SingleCoverInventory.lean) forces one moving edge of degree one. Replay checks every distribution of the original markings against the full wall table, including rows with zero insertions. A regression removes such a row and adjusts the recorded counts. Lean rejects the altered inventory.
+
+Four [native inventories](../references/GKMFixedLocusInventory.md#rational-loci-with-unstable-ends) cover 48 maps on X0, X1 and X2. Thirty-five vanish by marked restrictions. The 13 remaining classes specialize after summation to the ordered triple values $1,-1,1,1$. The three-point comparison uses connected degree-zero cohomology and normalized volume to identify each realized sum with the semisimple action. The [packet theorem](../../AxiomaticGW/GKM/Fixtures/PrimitivePacketThreePoint.lean) computes the constant coefficient by the transported cup product and metric, and the first positive coefficients from the moving frame. Its descendant conclusion allows zero or one cotangent independently at each mark. It derives the ancestor specializations and uses the ordinary WDVV, divisor, string, seed and rational-tail inputs. The full geometric localization and stabilization comparison, general higher-dimensional class comparison and positive-genus contracted vertices remain open.
+
+Local validation passed `lake --no-cache --no-ansi --wfail build AxiomaticGW` with 3,597 jobs. The 22 public theorems in the three new modules, 506 theorem checks in the four inventories and 65 in the two individual loci used only standard Lean axioms. All six generated files passed `lake env lean -DwarningAsError=true`. Native enumeration and class export with `--check` reproduced the four archives. Two additional temporary X2 replays checked an empty class and the cancellation of two nonzero terms. The local producer emitted a Sage category deprecation warning.
+
+The following tests passed with `PRODUCER` set as in the [reproduction instructions](../references/GKMFixedLocusInventory.md#regenerate-with-sage-and-replay-offline). The first command runs nine offline tests and skips the admcycles test. The second runs that test in the pinned environment. The third runs all 14 earlier locus tests there.
+
+```bash
+python3 -B -m unittest discover -s scripts -p 'test_gkm_rational_inventory.py'
+conda run -n axiomatic-gw-sage python -B scripts/test_gkm_rational_inventory.py RationalInventory.test_admcycles_pushforward
+GKM_PRODUCER="$PRODUCER" conda run -n axiomatic-gw-sage python -B -m unittest discover -s scripts -p 'test_gkm_*locus*.py'
+```
+
+## 2026-12-04. Pre-integration exchange with the local GKM producer
+
+The version-one fixed-locus exchange reads one specified connected graph directly from the local `gkm_localization` checkout at the pinned revision. For stable rational contracted vertices it preserves signed curve/flag data, the full curve vector, the two-character coefficients, original labelled powers, and stable-map automorphisms before integration. A two-wall chain with a double cover on the two-point blowup gives three terms. A parallel-edge genus-one locus on the plane gives nine. A reversed double ruling cover on the one-point blowup retains two terms with exceptional, hyperplane and point insertions. For all three loci the top degree integrates to the producer value. The published reports can be regenerated from the local checkout. The source genus of the parallel-edge example comes from the graph cycle. Each of the three offline certificates passed warnings-as-errors replay with 22 audited declarations. The replay suite rejects both a missing lower-degree row and an altered lower-degree coefficient even when the native integral stays fixed. [Exact inputs, hashes and commands](../../environments/gkm-stable-locus-validation.json) Positive-genus and unstable contracted vertices, the sum over all contributing map graphs, and the virtual localization/stabilization comparison remain open. [How to export a fixed locus](../references/GKMExchange.md#exporting-a-specified-positive-degree-fixed-locus-before-integration)
+
+Offline replay reconstructs the labelled stable graph and its decorated strata in Lean, verifies the finite coefficient table over the original character field and computes the product integral from the genus-zero multinomials. Its raw class and the finite semisimple surface action now inhabit the same coefficient module. A comparison certificate can use field multiples of independently justified rational relation rows. The native inventory for the strict-transform line with states `E1,E1,E2,E2` reduces 16 marking distributions to a single boundary `12|34` of weight one. The complete-query replay checks each zero insertion against the specified marked vertex and yields one `recordedRawClass`. Completeness here is relative to the producer's enumeration. [Native inventory](../references/GKMFixedLocusInventory.md) · [Semisimple comparison theorem](../../AxiomaticGW/GKM/SurfacePacketLocalizationComparison.lean)
+
+## 2026-12-04. Ordered cotangents in the GKM exchange
+
+A finite imported packet now carries arbitrary old-marking cotangent powers through both ordered boundary refinements. At every stable elliptic arity, the formal and geometric handle restrictions agree on every κ-free rational tail, even with different powers on the two attaching flags. The term's original curve-class coefficient and surface insertions survive in the comparison. After removing these tails and factoring the old cotangents, only nodal inputs of internal degree at least two can contribute to the error. [Packet theorem](../../AxiomaticGW/GKM/SurfacePacketDecoratedTailRemainder.lean) · [Intrinsic tail classification](../../AxiomaticGW/GKM/GiventalEllipticTailClassification.lean)
+
+A handle request can now expand a specified cotangent at either new flag into anchored separating boundary integrals of the complete submitted packet. Offline native replays covered all three surfaces with different full curves and different ordered test powers. A fresh order-two plane tangent jet from the local checkout matched the archived-frame export byte-for-byte. Its zero-curve four-marking certificate checks the entire truncated class and isolates a powered loop with rational factor four. For a loop carrying one internal cotangent, the raw refinement proof gives the negative square of the sum of the node cotangents and one power on each side of every transverse split. The genus-zero integration laws evaluate its realization against any cotangent monomial. Independent admcycles pullbacks reproduce the signed class for three, four and five old marks. Closing the two parallel edges gives an all-arity comparison with the actual self-restriction against every test pulled back from the ambient elliptic moduli space. For tests living only on the normalization the clean-intersection operator separates the diagonal, flag exchange, and each alternate-edge contribution. Its bare and single-cotangent actions are proved. A geometric realization of the pull–push identity for this operator would give class equality and all test integrals. [Clean-intersection identity](../../AxiomaticGW/GKM/GiventalEllipticCleanIntersection.lean) [Ambient comparison](../../AxiomaticGW/GKM/GiventalEllipticNodeAmbient.lean) [Formal realization](../../AxiomaticGW/GKM/GiventalEllipticNodeRealization.lean) · [Research workflow](../references/GKMExchange.md#testing-an-ordered-node-cotangent) · [Validation record](../../environments/gkm-decorated-handle-validation.json)
+
+## 2026-12-04. Ordered handles in a finite semisimple GKM packet
+
+The packet interface now splits the complete finite graph class at each retained curve into compact-type graphs and a single pushforward from the connected normalization. Averaging the possible cuts over distinct source strata preserves the coefficient of a graph with multiple cycles. For any old-marking test pulled back from the ambient moduli space, the whole cycle contribution vanishes in genus one. In genus two it reduces to three lower-genus integrals under the recorded Picard, Hodge, forgetful and mixed gluing laws. The arbitrary decorated one-marked genus-two class formula separately requires its self-Gysin identity. [Packet decomposition](../../AxiomaticGW/GKM/SurfacePacketCycleCut.lean) · [Geometric hypotheses and component integrals](../../AxiomaticGW/GKM/GiventalGenusTwoHandlePicardAdjoint.lean)
+
+At every stable genus-one arity, the complete first-order graph class has the same geometric and common-refinement handle pullback. The raw loop contributes −2 on each ordered branch cotangent and +2 on each transverse separating channel. Each elliptic tail cuts once, including when every old mark is on the rational tail. For the comparison at arbitrary jet order, only nodal inputs of codimension at least two remain. [Labelled refinement calculation](../../AxiomaticGW/GKM/GiventalEllipticHandlePartitions.lean) · [Surface class comparison](../../AxiomaticGW/GKM/SurfacePacketEllipticFirstOrder.lean)
+
+Under the ordinary realization laws for divisors on the elliptic and rational moduli spaces, the first-order elliptic class satisfies the inverse-metric sewing identity in every stable arity. The two new cotangents and all opposite-side bridges cancel colour by colour. The fundamental, κ₁, old cotangents and same-side tails each recover their elliptic coefficients in the Novikov ring. The surface-coordinate formula uses the checked two-sided inverse of the submitted metric. Each effective splitting assigns its first component to the metric and its second to the genus-zero packet with two ordinary basis insertions. The basis conversion works at every jet order. For higher-order elliptic sewing, the equality holds after multiplication by any homogeneous test with at most one codimension left on the normalization. [Rational divisor index](../../AxiomaticGW/GKM/GiventalHandleRationalDivisors.lean) · [Native specialization](../../AxiomaticGW/GKM/SurfacePacketEllipticHandleSewing.lean) · [Surface-basis identity and tested higher orders](../../AxiomaticGW/GKM/SurfacePacketMetricContraction.lean)
+
+The offline packet command accepts a genus, a full curve vector and ordered state/cotangent pairs. Its native checks compare entire equal-order classes even when the stable dimension exceeds the available jet. Strict standalone replays cover the plane line in genus two, the one-point blowup in genus one and the unmarked two-point blowup in genus three. The independent Sage 10.9/admcycles 1.4 run compared all 52 raw generators in the one-marked genus-two handle calculation, four projected products and the Picard formula with zero, one and two old markings. These are shared adapter and gluing checks. The application totals remain at the checkpoint above. [Commands and assumptions](../references/GKMExchange.md#cutting-cycle-graphs-in-an-imported-packet) · [Exact requests, versions, digests and native comparisons](../../environments/gkm-handle-cycle-validation.json)
+
+Local validation passed `lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.RefinementPacket AxiomaticGWTest.GKM.LoopSquareGysin` with 3,574 jobs. The public axiom audit checked 61 declarations. The four Python regression suites passed 14 tests, including rejection of an altered curve, a changed state, a removed inverse norm and substitution of the wrong surface-metric index. The three native certificates audited 55, 51 and 48 declarations respectively. The documented offline plane export reproduced both the archived packet and calibration digests. [Exact commands and audited declarations](../../environments/gkm-handle-cycle-validation.json)
+
+The next geometric sewing step is the class on decorated nodal strata of codimension two, where a cotangent test can distinguish contributions that disappear in first order. General separating sewing, higher-order flat-unit compatibility, and identifying the imported calibration with the target stable-map theory remain necessary for a general positive-degree CohFT/GW bridge. [Completion gates](GWReconstructionPlan.md#gkm-and-semisimple-cohft-exchange-contract)
+
+## 2026-12-04. Divisor tests for the semisimple GKM exchange
+
+A positive-order moving packet now evaluates on the ordered genus-one handle with any number of old markings and a cotangent test one degree below the top. The result is a finite expression in the submitted full curve coefficient, moving metric and basis, linear loop, quadratic translation and explicit genus-zero factorials. The finite index uses each labelled rational-tail subset once. The proof uses the stable-curve model, the raw-stratum realization laws and unit three-point volume. The general packet comparison explains why an order-one jet determines this observation even when the genus-one ambient space has larger dimension. [Elliptic pairing](../../AxiomaticGW/GKM/SurfacePacketEllipticPairing.lean) · [Precision](../../AxiomaticGW/GKM/GiventalTestPrecision.lean) · [Research workflow](../references/GKMExchange.md#testing-a-genus-one-handle-one-degree-below-the-top)
+
+For general genera and ordered boundaries, multiplication by a homogeneous test bounds the nodal comparisons needed by the remaining dimension. A separating divisor cover gives a direct equality for the tested geometric and graph restrictions. For the flat unit, Lean now proves the entire order-one packet law at every stable arity. It sums the collision terms and every remaining stable placement, including the symmetric unmarked split. For higher-order packets the same identity holds after multiplying by a test that leaves at most one degree upstairs. For nested rational tails with marked main and middle components, the complete refinement is the single three-component path with coefficient one. Cutting it yields the main-to-middle bridge on the first factor and the fundamental class on the second, giving the geometric pullback. These results advance the unrestricted positive-degree CohFT sewing problem. The application inventory remains at the separate benchmark checkpoint above. [Tested boundary comparison](../../AxiomaticGW/GKM/SurfacePacketBoundaryTest.lean) · [Flat unit in the original surface basis](../../AxiomaticGW/GKM/SurfacePacketDivisorUnit.lean) · [Nested term in an imported packet](../../AxiomaticGW/GKM/SurfacePacketNestedComparison.lean)
+
+The public handle command replayed three independent native requests offline, inserting the cotangent at the old hyperplane marking for the plane, the first cut flag for the exceptional curve on the one-point blowup, and the second cut flag for the strict line on the two-point blowup. The exact standalone sources passed 58, 51 and 51 theorem audits respectively. The command also checks the labelled surface insertion vectors and every requested genus-zero intersection factor. In a separate Sage 10.9/admcycles 1.4 calculation on `Mbar(0,5)`, the raw elliptic loop had nonzero terms before reduction and zero intersection against all three cotangent tests. The archived plane cotangent gives 3 for κ₁ and 1 for the matched old ψ. [Requests, exact factors and certificate digests](../../environments/gkm-elliptic-handle-validation.json)
+
+Local validation used `lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.RefinementPacket AxiomaticGWTest.GKM.CrossedRefinement` (3,538 jobs), `python3 -B -m unittest discover -s scripts -p 'test_gkm_packet_elliptic_handle.py'` (three tests), `python3 -B -m unittest discover -s scripts -p 'test_gkm_packet_descendant.py'` (seven existing tests), and `conda run -n axiomatic-gw-sage python -B scripts/check_gkm_elliptic_two_pullback.py`. The claim mutation tests rejected a change of state, swapped node powers, an incorrect κ₁ multiplier and a zero vector substituted for the specified basis insertion. The 24 audited library theorems use only standard Lean axioms.
+
+The next GKM gate is the positive-degree class pullback on general nodal strata, including self-intersection and transverse terms on handle normalizations. Those comparisons and the higher-codimension flat-unit law are needed to promote an arbitrary imported jet to a CohFT. A stable-map interpretation also requires identifying the supplied geometric theory with the target GW theory.
+
+## 2026-12-04. From the native semisimple packet to an elliptic descendant
+
+For every finite packet, at any stable genus and arity, Lean proves that a cotangent monomial of total degree $3g-3+n$ selects the topological correlator of the moving idempotents. The proof discards positive-codimension strata by the stable-curve dimension axiom. It retains the original surface basis, every Novikov product and the exact requested curve coefficient. [Top-degree pairing](../../AxiomaticGW/GKM/GiventalTopPairing.lean)
+
+For the first positive window of each fixed target, the entire one-marked genus-one packet now evaluates at cotangent power one. The positive ancestor contributes the trace of the moving basis column divided by 24. The unique contracted tail contributes the zero-curve graph with the raised native two-point column. Lean enumerates its four strata, including the raw loop with automorphism order two. The remaining geometric inputs concern the elliptic strata, vanishing of the two original admcycles relations and the three-point volume. They are independent of the surface and of the requested descendant value. [Elliptic packet theorem](../../AxiomaticGW/GKM/Fixtures/PrimitivePacketElliptic.lean) · [Four-stratum computation](../../AxiomaticGW/GKM/Fixtures/EllipticPacketClassical.lean)
+
+The positive two-point operator now has a geometric comparison from localized genus-zero two-point invariants and the equivariant metric. At its first inverse-loop power, the complete raised operator specializes on every regular surface state by ordinary genus-zero WDVV reconstruction with the specified line and exceptional seeds. Higher powers have a toric localization formula. General positive-degree comparison with the stabilized geometric CohFT, including all boundary and unit laws, remains open. [Native attaching operators and ordinary comparison](../../AxiomaticGW/GKM/Fixtures/PrimitivePacketTails.lean)
+
+For this elliptic sector, `elliptic_descendant_one_gw` proves specialization directly to the stable-map invariant in a surface GW theory satisfying the original genus-one reconstruction hypotheses and seeds. It covers all basis states and the five retained positive curves across the three targets. For other stable requests having powers zero or one at every marking, the ordinary transfer uses finitely many proper ancestor comparisons and supplies its own tail operator. [Stable-map interpretation](../../AxiomaticGW/GKM/Fixtures/PrimitivePacketEllipticGW.lean) · [Ordinary transfer](../../AxiomaticGW/GKM/Fixtures/PrimitivePacketOrdinary.lean)
+
+For arbitrary finite semisimple packets, multiplying the pulled-back graph by a top-degree test on either ordered normalization gives the contraction of the lower topological correlators times that same class. Inserting the flat unit and forgetting its marking also agree after multiplication by any top-degree test. These are cohomology identities at arbitrary stable genus and arity. They use graded pullback and the normalized fundamental class. Lower-degree tests are still needed to detect the higher-codimension parts of the pulled-back classes. [Unit, separating and handle tests](../../AxiomaticGW/GKM/GiventalTopSewing.lean)
+
+All three public `--native` replays passed strict standalone Lean checking. The plane line with $\tau_1(H)$ gives zero, the exceptional curve on $F_1$ with $\tau_1(E_1)$ gives $1/12$, and the strict transform of the line on the second blowup with $\tau_1(H)$ gives $-1/12$. Each certificate binds the ordered marking to an independently named request. Reversing the last sign failed in Lean. Sage/admcycles regenerated the elliptic relation source byte for byte with online lookup disabled. [Reproduce the native replays](../references/GKMExchange.md#replaying-a-native-positive-elliptic-descendant) · [Packet hashes, hypotheses and audited certificates](../../environments/gkm-native-elliptic-packets-validation.json)
+
+The local warning-as-error build of `AxiomaticGW`, `AxiomaticGWTest.GKM.RefinementPacket` and `AxiomaticGWTest.GKM.CrossedRefinement` passed (3,513 Lake jobs). All 43 audited public declarations from the eleven checked library modules and all 24 downstream applications of the new unit and gluing theorems used only standard Lean axioms. The 27 packet, tangent and elliptic-relation regression tests passed, as did four exact Sage calibration tests and two plane calibration tests.
+
+## 2026-12-04. Native first positive energies on both blowups
+
+The blowup calibration exporter recovers every entry at loop order one and anticanonical energy one from native GKM data. The complete positive window consists of $E$ on the one-point blowup, and $E_1,E_2,H-E_1-E_2$ on the two-point blowup. Every curve has its own moving forward and backward basis matrices, metric and inverse, linear loop and quadratic translation. The signed toric tangent data supply the classical row. The positive loop diagonal is zero under the stated comparison with the native elliptic primaries. [Exporter and live instructions](../references/GKMExchange.md#positive-curve-classes)
+
+The pinned local producer recomputed 36 genus-zero and four elliptic integrations on the one-point blowup and 180 genus-zero and 15 elliptic integrations on the two-point blowup. All 235 matched the held rational functions, including label order and curve coordinates. The live and offline calibrations were byte-identical for each target. A separate Sage test checked the full cubic tensors, change of frame, metric and loop over $\mathbb Q(x,y)$, and rejected an exchange that interchanged the two exceptional directions. [Independent exact checks](../../scripts/test_gkm_blowup_primitive_calibration.py)
+
+## 2026-12-04. The classical limit of a GKM packet
+
+Lean now proves that extracting the zero effective curve class from the full Novikov graph action gives the localized-field graph action of its classical jet. The proof uses the unique effective splitting of zero. It carries through the moving metric, every vertex translation, inverse legs, the two ordered node factors, the sum over fixed-point colours and graph automorphism denominators. For insertions supplied in the original surface basis, it also recovers the zero coefficient of the forward basis matrix. The theorem holds at every finite energy and loop bound, including for packets with positive coefficients. It is an equality of class expressions in any common realization of the strata. [Classical graph and surface comparisons](../../AxiomaticGW/GKM/GiventalNovikovClassical.lean)
+
+The native adapter binds the degree-zero metric, basis, loop and translation to the producer’s signed toric tangent data. For the first positive energy window already formalized for each surface, `PrimitiveNovikovWindow.surfaceClass_zero_eq_bernoulli` identifies its entire zero-curve class in the original basis with the canonical toric Bernoulli graph through stable dimension one. Its proof derives the translation from flat-unit uniqueness. The separate Hodge comparison in a geometric model and the identification of positive curve classes with stabilized GW classes remain explicit research obligations. [Primitive-window theorem](../../AxiomaticGW/GKM/Fixtures/PrimitiveClassicalGraph.lean) · [Native workflow](../references/GKMExchange.md#carry-a-native-tangent-jet-into-the-novikov-adapter)
+
+Order-one tangent data from the pinned producer on the plane and both blowups passed complete offline Lean replay. Each standalone certificate passed with warnings treated as errors, including 52 named axiom audits. Each includes an equality for the whole zero-curve graph in the original surface basis in stable dimension at most one. The same equality passed standalone strict replay on the plane-line quantum packet at anticanonical energy three, retaining the line coefficients when checking the calibration. All six tangent-adapter regressions passed. They cover different fraction presentations of the same equivariant function, incorrect classical data, and substitution of a different positive row that is itself algebraically valid. [Quantum packet replay](../references/GKMExchange.md#positive-curve-classes) · [Regression tests](../../scripts/test_gkm_tangent_calibration.py)
+
+## 2026-12-04. GKM restriction of decorated nodal inputs
+
+For the isomorphism-class sum used by the imported packet, crossed marking partitions give zero. A rational tail admits the stronger test in which a positive-genus component witnesses missing complementary markings. Its formal zero agrees with the actual geometric pullback under the existing gluing and forgetful laws, for arbitrary positive κ products and old and node cotangents on both source vertices. The packet comparison removes the corresponding term from the discrepancy at the requested curve class. [Formal and geometric vanishing](../../AxiomaticGW/GKM/GiventalCrossedRefinement.lean) · [Packet comparison](../../AxiomaticGW/GKM/SurfacePacketCrossedComparison.lean)
+
+For an arbitrary decorated one-edge input, the shared-edge contribution is the negative sum of the two ordered node cotangents over the label- and genus-preserving incidence isomorphisms. All transverse contributions come from graphs with two edges. When a marking or the unique positive genus identifies each side of a separating self-boundary, every admissible incidence is shared and each of the two output decorations has coefficient $-1$. This includes rational tails with an unmarked main component. [Orbit multiplicity](../../AxiomaticGW/GKM/GiventalSharedEdgeExpansion.lean) · [Self-boundary classification](../../AxiomaticGW/GKM/GiventalCoincidentSplit.lean)
+
+The geometric self-boundary comparison now covers either rational side, all old and node cotangents, and all positive κ powers on both vertices. The proof identifies independently numbered graphs, cuts them on their ordered flags and reglues the two decorated corollas. Under the stated primitive laws and a separating pairing, a finite graph-coverage witness gives equality of the entire submitted surface packet on the boundary. The certificate also reports the explicit discrepancy for inputs outside these proved cases. [Geometric identification](../../AxiomaticGW/GKM/GiventalCoincidentRationalGeometry.lean) · [Packet coverage criterion](../../AxiomaticGW/GKM/SurfacePacketRationalComparison.lean)
+
+On the elliptic handle the geometric calculation separates the two node powers from arbitrary positive κ and old cotangent powers. Re-gluing yields the signed normal term and the actual transverse double-node pushes. The class of the double-node contributions on the normalization before re-gluing and the identification of arbitrary positive-degree packet classes with stabilized GW classes remain open. [Handle calculation](../../AxiomaticGW/GKM/GiventalNodalHandlePullback.lean)
+
+The boundary-request adapter binds a signed raw coefficient to its full curve class, ordered original surface states, two genera, old marking labels and sides, both flag powers, and both κ multi-indices. A second Lean declaration gives the chosen input’s weighted contribution. The energy-zero adapter also carries a native version-one tangent jet directly into the version-two Novikov format, with a separate native source for checking. [Boundary request workflow](../references/GKMExchange.md#certifying-a-coefficient-at-a-specified-separating-node) · [Native conversion workflow](../references/GKMExchange.md#carry-a-native-tangent-jet-into-the-novikov-adapter)
+
+The strict public GKM build and both Lean refinement regressions passed. The full library passed `lake --no-cache --no-ansi --wfail build AxiomaticGW`. The combined nodal and classical audit checked 91 declarations using only standard Lean axioms. The unmarked elliptic component and four-marked rational tail with one old cotangent give ordered coefficients $-1,-1,0$ for the two shifted and the original vectors. Independently, admcycles gives $1$ for a nonzero crossed ambient test and an empty pullback, $0,4,4$ for the old and two node tests of the elliptic handle, and $-3$ for the decorated rational self-intersection in the order-four CLI regression. The boundary-query suite passed all three tests, including rejection of a false signed coefficient. The Novikov-packet and descendant suites passed all nine tests. [Lean regressions](../../AxiomaticGWTest/GKM/CrossedRefinement.lean) · [Boundary replay tests](../../scripts/test_gkm_packet_boundary.py) · [Sage regressions](../../scripts/check_gkm_rational_tail_pullback.py)
+
+## 2026-12-04. GKM pullback of arbitrary smooth-vertex decorations
+
+Both ordered normalizations now realize the entire marked-graph expansion of a surface packet. Every nonzero output has the stated genus, a contraction to the prescribed boundary, and an admissible codimension. The packet retains its full curve class and normalized weights. Its difference from geometric pullback is a finite weighted sum of discrepancies for the nonzero input strata through the smaller of the packet order and boundary dimension. [Surface realization](../../AxiomaticGW/GKM/SurfacePacketBoundaryRealization.lean) · [Finite comparison](../../AxiomaticGW/GKM/SurfacePacketBoundaryComparison.lean)
+
+For a smooth input the entire incidence sum is the prescribed ordered boundary with multiplicity one. The proof classifies its admissible lifts, including branch exchange. Pullback of any old cotangent monomial and any positive kappa multi-index agrees with its canonical refinement evaluation against every boundary test class under the existing geometric laws. If the cup-product pairing on the normalization separates classes, the class equality follows. The two generic cut realizations used by the full packet agree term by term with the smooth-vertex calculation under the stated geometric laws. The raw-stratum realization uses ordinary forgetting and induction on the number of kappa factors, so repeated indices are included at every order. [Smooth normalization](../../AxiomaticGW/GKM/GiventalCorollaMultiplicity.lean) · [Geometric equality](../../AxiomaticGW/GKM/GiventalCorollaGeometricExpansion.lean) · [Kappa realization](../../AxiomaticGW/Tautological/CorollaForgetfulUniqueness.lean)
+
+The kernel regression for the ordered elliptic–elliptic boundary gives coefficient two for the mixed term of $\kappa_1^2$. Offline admcycles agrees at the level of unreduced graph coefficients and gives integral $1/288$. A rational example with an old cotangent has integral $6$. These tests use moduli of curves and leave the surface benchmark counts at the checkpoint above. The remaining general comparison concerns strata with internal edges, including positive-genus components. [Regression](../../AxiomaticGWTest/GKM/RefinementPacket.lean) · [Replay instructions](../references/GKMExchange.md#realizing-an-imported-packet-on-a-boundary)
+
+The total discrepancy now has a formula supported on graphs with at least one internal edge, once the stated smooth-vertex laws are supplied. Whenever the loop order or normalization dimension is zero, the full packet agrees with geometric pullback on both kinds of boundary from fundamental-class normalization alone. This concerns all retained curve classes, including positive energy. [Nodal discrepancy and zero-order identities](../../AxiomaticGW/GKM/SurfacePacketNodalComparison.lean)
+
+Local validation passed with `lake --no-cache --no-ansi --wfail build AxiomaticGW.GKM.Interoperability AxiomaticGWTest.GKM.RefinementPacket` and both Python regression suites (`test_gkm_novikov_action.py` and `test_gkm_packet_descendant.py`, nine tests total). The strict Lean audit covered 163 library and regression declarations. The order-zero certificate audited 22 declarations. The native positive plane-line and order-two tangent packets each replayed offline and passed standalone strict checking of all 26 reported declarations. All audited declarations used only standard Lean axioms. The research guide includes a kernel-checked specialization for any of the three archived primitive surface frames. [Research workflow](../references/GKMExchange.md#realizing-an-imported-packet-on-a-boundary)
+
+## 2026-12-04. Decorated rational-tail terms in the GKM exchange
+
+The native packet now exposes two operations on its surface-basis class. A researcher selects a retained curve class and a supported decorated rational-tail graph. On its own separating boundary the term restricts to the negative sum of the node cotangents times its decorations. On a nonseparating normalization the method preserves both original flags, the tail markings and the graph coefficient. Each result retains the complementary sum of all other bounded strata. A bridge with $d$ cotangent powers occurs from order $d+1$. [Packet operations and usage](../references/GKMExchange.md#restricting-a-decorated-rational-tail-from-a-packet)
+
+A rational boundary in genus zero admits an algebra section on the full product of the component cohomologies. In arbitrary genus the main component classes extend, and every positive $\kappa_m$ of the ambient curve restricts to the sum of its component classes. These results derive the signed self-intersection for the full independently coloured GKM vertices, with their metric, genus weights, old markings and unit translations. They use the primitive stable-curve laws without a nondegeneracy assumption. [Algebra section](../../AxiomaticGW/GKM/GiventalRationalBoundaryLifts.lean) · [Kappa pullback](../../AxiomaticGW/GKM/GiventalRationalTailKappa.lean) · [Full packet vertices](../../AxiomaticGW/GKM/GiventalRationalTailTranslation.lean)
+
+For a separating normalization, Lean distinguishes a crossed tail with zero pullback from a boundary cutting off a proper rational subtail, where one transverse term survives. Offline admcycles checked the two orientations of the nested case, four crossed configurations, and the signed intersections in genus zero and genus one. [Crossing criterion](../../AxiomaticGW/GKM/GiventalRationalTailCrossing.lean) · [Nested pullback](../../AxiomaticGW/GKM/GiventalRationalTailNested.lean) · [Sage calculation](../../scripts/check_gkm_rational_tail_pullback.py)
+
+The formal common-refinement sum now takes an arbitrary decorated input stratum and an ordered one-edge boundary. Lean proves completeness of the finite graph search, invariance under changing either graph presentation, and the codimension of the resulting marked graphs. The graph decorations include both independent flags, positive kappa powers and the signed excess of the shared edge. Packet replay reports `surfaceFormalBoundaryCoefficient` for the full formal sum in the submitted surface basis. Its proof reconciles the raw basis convention with the normalized packet weights and takes the requested curve coefficient after multiplication. Its identification with the geometric boundary pullback for arbitrary strata remains open. [General expansion and its geometric specification](../references/GKMExchange.md#the-general-common-refinement-sum)
+
+Native packet replay passed for the positive plane-line window at order one and the signed tangent plane calibration at order two and energy zero. The second certificate applies to a $3|3$ rational bridge with a single cotangent power on its attaching flag. Lean checks that its codimension is two and that order one excludes it. For six original unit states and a cotangent at the first attaching flag, the checked coefficient of this single order-two plane graph is $-(x^2-xy+y^2)/(96x^2y^2(x-y)^2)$ in the two torus weights. This tests the packet term separately from its complementary graph sum. Direct specializations of the public surface theorem also passed on the native primitive frame for all three surfaces. [Research use](../references/GKMExchange.md#restricting-a-decorated-rational-tail-from-a-packet)
+
+All nine packet and descendant regression tests passed. The strict local build of `AxiomaticGW.GKM.Interoperability` and `AxiomaticGWTest.GKM.RefinementPacket` passed. The axiom audit found only standard Lean axioms across 117 library declarations and 19 declarations in each of the two replayed certificates. The loop regression recovers $1/2$ for its test functional and detects the erroneous $1/4$ from dividing by the branch-swap symmetry twice. [Normalization regression](../../AxiomaticGWTest/GKM/RefinementPacket.lean)
+
+## 2026-12-04. GKM sewing on the twice-marked elliptic curve
+
+Lean identifies the full graph class on the ordered irreducible boundary of $\overline{\mathcal M}_{1,2}$ with the four-point contraction, for each retained curve class and arbitrary submitted surface states. Both the original marking order and the four-point WDVV labels are checked. The inverse metric multiplies the graph weights before extracting the curve coefficient. A packet with loop order one already suffices. The certificate that replay emitted from the native plane-line calibration at energy three passed standalone Lean checking with warnings treated as errors. Its 16 audited declarations include the new theorem `surfaceTwoPointEllipticSewing`. [Researcher workflow](../references/GKMExchange.md#the-two-marked-elliptic-boundary) · [Surface theorem](../../AxiomaticGW/GKM/GiventalEllipticTwoGeometricSewing.lean)
+
+Admcycles 1.4 on Sage 10.9 independently reproduced all six restrictions in the free strata coordinates and in the tautological quotient. The raw loop had two negative branch cotangents and two positive transverse channels, each with absolute coefficient two. Halving those four coefficients still gives zero in the quotient and failed the free-strata check. All nine offline packet and descendant regression tests passed. [Independent calculation](../../scripts/check_gkm_elliptic_two_pullback.py)
+
+For general refinements, the contraction to a specified input graph checks original labels, ordered flags, connected fibres and arithmetic genus at each vertex. The second contraction checks a prescribed labelled one-edge boundary. The inverse stabilizer order in the orbit sum counts precisely the input symmetries that lift through the refinement while fixing the ordered boundary. The shared-edge case recovers an underlying graph isomorphism. Geometric pullback of the general decorated class still requires a proof. [Both contractions and multiplicities](../../AxiomaticGW/GKM/GiventalBoundaryType.lean)
+
+The raw genus-one loop self-pullback is now proved for every stable number of old markings. Its normal term is $-2(\psi_++\psi_-)$, and its transverse terms are indexed by the proper nonempty subsets placed with the positive branch, each with coefficient two. General labelled rational tails also have transverse multiplicity one across a separating boundary when the tail and its stable complement lie on one component, and normal factor $-(\psi_++\psi_-)$ on their own boundary. [Elliptic self-pullback](../../AxiomaticGW/GKM/GiventalEllipticSelfPullback.lean) · [Rational tails](../../AxiomaticGW/GKM/GiventalRationalTailNormal.lean)
+
+For an individual stable vertex, Lean now sews the entire factorial-weighted translation with arbitrary old cotangent powers against any pushed boundary class. The two components of a separating boundary use their own dimension bounds and independent factorials. A handle normalization also uses its own dimension. Cup-product nondegeneracy on the normalization upgrades these identities to actual pullback equalities. Evaluating the packet’s finite polynomial at the geometric $\kappa$-classes recovers this vertex with its moving metric and genus factor. The supported monomial coefficients agree with the submitted graph-engine coefficients. [Packet coefficient and evaluation](../../AxiomaticGW/GKM/GiventalTranslatedVertexEvaluation.lean) · [Full translated vertex](../../AxiomaticGW/GKM/GiventalTranslatedVertexPrecision.lean)
+
+Local verification passed with `lake --no-cache --no-ansi --wfail build AxiomaticGW.GKM.Interoperability`. Axiom inspection of 140 public theorems in the boundary and translation modules reported only standard Lean axioms. The packet vertex coefficient was also checked against the existing primitive calibration on each of the three surfaces. [Public entry point](../../AxiomaticGW/GKM/Interoperability.lean) · [Primitive calibrations](../../AxiomaticGW/GKM/Fixtures/PrimitiveNovikovFrame.lean)
+
+## 2026-12-04. Four-point unit and dimension-one sewing
+
+The complete genus-zero four-point graph class with a unit at label zero is the forgetful pullback of the three-point class, for each retained Novikov class. The proof exhausts nine distinct formal strata. Primitive cotangent, forgetful and separating geometry identify the eight divisor realizations, and four coefficient cancellations remove their total contribution. Both the separating restriction from the four-point sphere and the nonseparating restriction from the one-point elliptic curve equal the appropriate inverse-metric contractions of full three-point classes. These pullback equalities hold in boundary cohomology. [Flat-unit proof](../../AxiomaticGW/GKM/GiventalFourPointUnit.lean) · [Sewing proofs](../../AxiomaticGW/GKM/GiventalDimensionOneSewing.lean)
+
+At arbitrary stable arity, the order-one action has a complete classification of formal divisors by marked cotangent, $\kappa_1$, loop and labelled separating stratum. For either type of edge the mixed two-flag excess factor is $-(\psi_++\psi_-)$ through the available Taylor order. Edge and ordered-flag stabilizers account for branch exchange even when decorations break a graph symmetry. The remaining sewing step on positive-dimensional boundary sources is the geometric pullback across all common refinements, including their multiplicities. Comparison of the positive-degree graph action with stabilized GW classes also remains open. [Classification](../../AxiomaticGW/GKM/GiventalDivisorStrata.lean) · [Excess](../../AxiomaticGW/GKM/GiventalNodeExcess.lean) · [Automorphism factors](../../AxiomaticGW/GKM/GiventalNodeOrbits.lean) · [Researcher usage](../references/GKMExchange.md#class-valued-unit-and-sewing)
+
+In the original surface basis, the four-point unit holds at any chosen label. With two units the full class recovers the original surface pairing of two arbitrary moving states. The translation agrees through degree $N+1$ with $z(1-R^{-1}\mathbf{1})$ for every formal extension of a certified order-$N$ packet. Pullback of an old cotangent power has the expected collision tail through the same supported leg order. [Surface unit](../../AxiomaticGW/GKM/SurfacePacketUnit.lean) · [All-order translation](../../AxiomaticGW/GKM/GiventalUnitTranslation.lean) · [Collision term](../../AxiomaticGW/GKM/GiventalUnitBoundary.lean)
+
+For an edge selected in the original input graph, Lean constructs its one or two stable components, recovers the original labelled and decorated graph on regluing, and factors its Givental coefficient using the original colours. The stabilizer of an oriented edge is isomorphic to the group of the connected cut or the product of the two component groups. This proves the inverse automorphism weights in both marked orbit sums. For a smooth vertex, the actual iterated pushforward of any list of translated markings now restricts against arbitrary boundary insertions, with the full distribution of κ factors across a separating node. [Cut coefficients](../../AxiomaticGW/GKM/GiventalSeparatingCut.lean) · [Connected stabilizer](../../AxiomaticGW/GKM/GiventalCutStabilizer.lean) · [Separating stabilizer](../../AxiomaticGW/GKM/GiventalSeparatingStabilizer.lean) · [Translated vertices](../../AxiomaticGW/GKM/GiventalTranslatedCorolla.lean)
+
+The native plane-line packet emitted `unitTranslation` and `surfaceFourPointUnit` at energy three and loop order one. Its saved certificate passed a standalone Lean check with warnings treated as errors. All 15 audited declarations in that certificate and all 60 declarations in the class, graph and normalization audit used only standard Lean axioms. The strict public build `lake --no-cache --no-ansi --wfail build AxiomaticGW.GKM.Interoperability` passed with 3,059 jobs in its dependency graph. [Packet replay and inputs](../references/GKMExchange.md#positive-curve-classes)
+
+From the `scripts` directory, `python3 -B -m unittest -v test_gkm_novikov_action test_gkm_packet_descendant` passed all nine offline regressions. They include the order-zero unit certificate, a changed calibration with valid symplectic coefficients, and a descendant request with exchanged marking labels.
+
+## 2026-12-04. Class-valued GKM exchange
+
+The native adapter constructs an all-genus, degree-zero class theory from the producer’s two signed tangent weights and a supplied total Hodge Chern polynomial. The metric, flat unit, separating and nonseparating sewing hold in Lean, and the held restriction matrix transports the classes to the surface basis. An independent native Sage export on the pinned plane frame passed offline replay at loop order two. The two tangent characters are checked individually even when their Euler product stays fixed. [Exchange and commands](../references/GKMExchange.md#importing-semisimple-data) · [Surface comparison](../../AxiomaticGW/GKM/Fixtures/SurfaceHodgeCohFT.lean)
+
+The signed Bernoulli import checks every supplied coefficient against the formal tangent loop through the requested truncation. On the live plane export, Lean checked the full loop through order three, the flat-unit translation through order four, and their graph expression through stable dimension three. The `classical_matrix`, `classical_translation` and `graph_eq_classical` declarations passed axiom auditing. Geometric identification of this graph expression with the Hodge class requires its own comparison. [Finite Taylor computation](../../AxiomaticGW/GKM/Fixtures/ClassicalBernoulliTaylor.lean) · [Proof generation](../../scripts/gkm_bernoulli_binding.py)
+
+Changing one cubic entry by one and adjusting its translation passes the finite symplectic and unit preflight for an external calibration. Native replay rejects the altered source. Lean accepted all three authentic rows and rejected the altered row emitted by the same generator. At character values $(1,2)$, the authentic and altered entries are $43/15360$ and $15403/15360$ respectively. The final emitted proof passed `lake env lean --threads=1 -DwarningAsError=true /tmp/GKMFinalPlaneBernoulli3Dec4.lean`. [Corruption regression](../../scripts/test_gkm_semisimple_action.py)
+
+The positive-degree packet retains the entire bounded effective frame, the two moving state matrices, both diagonal metric weights, and exact loop and translation coefficients. The kernel proves the state matrices inverse, identifies the flat unit and metric, and verifies the matrix and translation laws coefficientwise under ordered Novikov convolution. A supplied moving non-diagonal calibration passed end-to-end in Lean. The class sum is independent of graph numbering and of all Taylor extensions past the stable dimension. It takes the curve coefficient after multiplying all factors, including the moving restrictions of the original insertions. [Moving state frame](../../AxiomaticGW/GKM/GiventalNovikovFrame.lean) · [Full-class action](../../AxiomaticGW/GKM/GiventalNovikovGraphAction.lean)
+
+At every positive covering degree on the three held fans, the single-wall localization class now has stable–stable, stable–unmarked-tail, and stable–marked-tail formulas, in both orientations where appropriate. The proper pushforwards retain the node cotangent powers and the deck factor. General positive-degree geometric comparison still requires assembling the labelled loci, including multi-edge stabilization, proving the unit and sewing identities of the reconstructed classes, and checking regular ordinary comparison. [Stable endpoints](../../AxiomaticGW/GKM/Fixtures/SurfaceStableBridge.lean) · [Unstable endpoints](../../AxiomaticGW/GKM/Fixtures/SurfaceUnstableTail.lean)
+
+For the first positive plane class, a fresh pinned native run reproduced the nine ordered two-point, ten cubic and three elliptic integrals. A second Lean proof identifies the literal positive packet entries with the moving spectrum and primitive loop derived from these inputs, under the elliptic graph comparison for the diagonal. This verifies an end-to-end positive route at energy three and Taylor order one. The general descendant comparison now reduces ordinary regularity to finitely many surface-basis entries at the requested genus, arity and window. [Native positive packet](../../scripts/gkm_plane_primitive_calibration.py) · [Finite ordinary comparison](../../AxiomaticGW/GKM/PacketBasisComparison.lean)
+
+The first positive windows now have native loop and state certificates on all three targets. They include exactly one positive curve class on the plane, one on the one-point blowup, and three separately labelled energy-one generators on the two-point blowup. The moving state matrices recover the actual flat surface pairing and unit. For an arbitrary supplied positive packet, kernel proofs establish multilinearity, relabelling, independence of both energy and Taylor extensions, and three-point normalization in the flat surface basis. The public GKM target built with warnings treated as errors. [Native moving projectors](../../AxiomaticGW/GKM/Fixtures/PrimitiveNovikovFrame.lean) · [Energy precision](../../AxiomaticGW/GKM/GiventalNovikovRestriction.lean) · [Surface normalization](../../AxiomaticGW/GKM/SurfacePacketNormalization.lean)
+
+At every stable genus and arity, the codimension-zero projection of the normalized graph expression equals the moving topological CohFT coefficient. This supplies both sewing laws and the unit in codimension zero, simultaneously for all retained Novikov classes. The higher-codimension comparison needs boundary and forgetful pullbacks of the strata. [Projection theorem](../../AxiomaticGW/GKM/GiventalNovikovTopological.lean)
+
+`lake --no-cache --no-ansi --wfail build AxiomaticGW.GKM.Interoperability` passed locally. The final standalone import has 3,037 jobs in its dependency graph. Axiom audits of 20 public import and descendant declarations and seven declarations for the topological projection reported only standard Lean axioms. The native plane replay also checks its elliptic input explicitly. [Public Lean entry point](../../AxiomaticGW/GKM/Interoperability.lean)
+
+The documented four-marked line request passed the public `gkm_packet_descendant.py --native-plane` workflow from a fresh temporary directory. The resulting single file also passed `lake env lean --threads=1 -DwarningAsError=true /tmp/GKMNativeDescendantResearcherDec4.lean` independently. Its source evidence, imported matrices and labelled descendant passed 31 axiom audits. The file had SHA-256 `40b421b0380dcf0bb4715f2413a955579d8d27b9e2576fd7b0000d45c92b8ce4`. Three request regressions and four Novikov exchange regressions also passed, including rejection of swapped labels, forged source evidence, and substitution of a different class with equal energy. [Exact request and replay commands](../references/GKMExchange.md#from-a-class-to-a-gw-descendant)
+
+The native projector-frame import now obtains the toric basis and its pairing from a shared GKM module. The native frame's transitive project imports fell from 310 to 196. The shared and native frame targets both passed their strict build. Reassembling the former application source from the extracted declarations reproduced its previously built input hash, `5d514142a18dbff0`. A fresh direct check of that historical file stopped while loading the absent `GenusTwoClassicalQuarticGraphs.olean`; the benchmark work remains paused. [Shared toric frame](../../AxiomaticGW/GKM/Fixtures/PrimitiveToricFrame.lean)
+
+## 2026-12-03. Marked constant maps and the doubled strict line
+
+For a primitive curve class on each surface, the two-marked genus-two descendant at total cotangent power greater than five reduces to at most four genus-zero two-point columns per marking. When both powers exceed five, removing either marking leaves more cotangent degree than the dimension of the curve moduli space. Rational-tail comparison then proves vanishing for arbitrary insertions. [Cotangent bound](../../AxiomaticGW/GW/Descendants/PrimitiveCotangentBounds.lean) · [Two-marked formula and vanishing](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitivePairHigh.lean)
+
+For a line in the plane with two unit insertions, the seven splits of total cotangent power six give $1/128$, $3/128$, $19/640$, $7/320$, $19/640$, $3/128$ and $1/128$ in increasing order of the first power. The full equivariant calculation gives these constants before specialization. Lean also proves agreement with the original seven labelled requests in the plane benchmark. [Exact comparison](../../AxiomaticGW/GKM/Fixtures/PlanePrimitivePairSix.lean)
+
+For genus two and curve class zero, Lean now computes every ordered toric basis pair on all three surfaces at arbitrary cotangent powers. At total power two the ordinary answer is the two-marked Hodge coefficient times $-\int_X a b\,c_1(TX)$. At total power three it is the same sector's Hodge coefficient times $\int_X a b\,c_1(TX)^2$. The other sectors specialize to zero. The complete equivariant function can still be nonzero. This follows by collecting the fixed-point denominators in the transported surface pairing before applying ordinary specialization. The stable-map interpretation uses the unintegrated constant-map class, the rational curve geometry, and the rational-tail intersection comparison. An independent ordinary calculation uses the marked GW equations and its original finite inputs. [Chern contraction and geometric hypotheses](../../AxiomaticGW/GKM/Fixtures/GenusTwoClassicalPairBasis.lean) · [Ordinary comparison](../../AxiomaticGW/GKM/Fixtures/GenusTwoClassicalPairComparison.lean)
+
+The positive-degree few-marking union now covers 1,612 of 5,199 requests. On the two-point blowup there are 1,297 witnesses, including both orders of the two point insertions in $2L$ and $E_1+L$, where $L=H-E_1-E_2$. All four values are zero. The signed lower-genus contractions in the shifted equations use 280 independently checked representatives. The doubled line has complete ordinary and native comparison on all 100 ordered pairs. [Four new witnesses and distinct coverage](../../AxiomaticGW/GKM/Fixtures/BlowupShiftedPointBenchmark.lean) · [Doubled-line replay](../../AxiomaticGW/GKM/Fixtures/BlowupTwoDoubleLineCompleteReplay.lean)
+
+## 2026-12-03. Two-marked constant-map contributions
+
+On all three surfaces the degree-zero genus-two ancestor with two arbitrary insertions now reduces to a sum over fixed points for every pair of cotangent powers. The hypothesis on the surface identifies one unintegrated constant-map class. The rational stable-curve relations, Hodge restrictions, DVV recursion and coefficient map then determine the integrals. For two unit insertions, ordinary specialization can contribute only when the powers add to three. At powers $(1,2)$ the plane gives $21/640$, the one-point blowup gives $7/240$ and the two-point blowup gives $49/1920$. These computations are in curve class zero, outside the positive-degree few-marking coverage count. [Geometric inputs and proof](../../AxiomaticGW/GKM/Fixtures/GenusTwoClassicalPairGeometry.lean) · [Unit specialization](../../AxiomaticGW/GKM/Fixtures/GenusTwoClassicalPairUnit.lean)
+
+## 2026-12-03. Exceptional hyperplane pairs and primitive fourth descendants
+
+On the two-point blowup, 26 ordered divisor requests in classes $aE_1+bE_2$ with $a+b=3,4$ now have ordinary genus-two reconstruction witnesses. Both orders of $H,\tau_{a+b+1}(H)$ vanish in all nine classes. On the four pure axes, the two orders with the opposite exceptional divisor vanish as well. The two-character localization archive gives zero in every case. For the hyperplane pair on $3E_1$ and $4E_1$, the pointwise marking factor is $x^2$ and the full sum vanishes. The archive includes the rational Hodge integrals used in these sums. [Ordinary witnesses](../../AxiomaticGW/Surfaces/Fixtures/BlowupTwoHigherExceptionalDivisorPairs.lean) · [Native replay](../../AxiomaticGW/GKM/Fixtures/BlowupTwoHigherExceptionalDivisorReplay.lean)
+
+The primitive ancestor–descendant comparison now allows arbitrary finite labelled markings at stable arity. Each tail term attaches at one marking and preserves the powers and insertions at all others. For the two-marked genus-two top ancestor, the ordered powers $(0,5)$, $(1,4)$, $(2,3)$ have rational cotangent integrals $1/1152$, $1/384$, $29/5760$, respectively. Rational DVV gives the same values as direct integration in admcycles. [Primitive comparison](../../AxiomaticGW/GW/Descendants/PrimitiveMarkings.lean) · [Two-marked ancestor](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitivePairTopAncestor.lean)
+
+The 26 two-point-blowup divisor requests above bring the certified union to 1,608 of 5,199 distinct requests. The combined coverage theorem establishes disjointness from every prior request and supplies a reconstruction witness for each member. [Two-point-blowup coverage](../../AxiomaticGW/GKM/Fixtures/BlowupHigherExceptionalDivisorBenchmark.lean) On the one-point blowup, the pairs $H, \tau_4(H)$ in $3E$ and $H, \tau_5(H)$ in $4E$ vanish in both marking orders. The original proof uses $H\cdot E=0$ and point support for the lowered insertion $H^2$. Independent localization gives zero over the full equivariant field. Coverage is 48/48 on the plane, 267/656 on the one-point blowup and 1,293/4,495 on the two-point blowup. [Original witnesses and counts](../../AxiomaticGW/GKM/Fixtures/F1ExceptionalHyperplanePairs.lean) · [Native comparison](../../AxiomaticGW/GKM/Fixtures/F1ExceptionalHyperplaneReplay.lean)
+
+At cotangent power four, Lean checks all 26 primitive one-marked requests against independently regenerated Sage values, retaining both torus characters through the calculation. The plane line with a hyperplane insertion specializes to $-1/960$ and the fiber of the one-point blowup with a unit insertion to $-1/120$. The other 24 specialize to zero. The 26 equivariant comparisons leave the count of distinct original reconstructions unchanged. [Exact replay](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitiveQuarticReplay.lean)
+
+The toric metric and the genus-zero three-point tensors in class zero and the primitive classes determine all first-order scalar correlators of a matching curve-resolved GW theory. Rational DVV and the elliptic cotangent relation give the fourth-descendant factor $1/1152$. One identification of the degree-zero surface class and one coefficient map preserving integration supply its ancestor moments. The surface class, rational strata and rational-tail geometry and the genus-zero localization columns still require geometric realization. [Hypotheses and geometric comparison](../references/GKMExchange.md#genus-two-primitive-fourth-descendants)
+
+At every power $k\ge5$ the one-marked primitive genus-two wall formula is a polynomial in the two torus characters. Six consecutive positive offsets determine the tail. Sage supplied 130 additional initial values, all checked against the wall formula in Lean. The only nonzero ordinary specialization for $k\ge5$ is the plane line with $\tau_5(1)$, of value $1/128$. [Uniform polynomial and regular specialization](../references/GKMExchange.md#primitive-descendants-at-arbitrary-cotangent-power)
+
 ## 2026-12-01. Doubled strict-line descendants and complete divisor comparison
 
 The genus-two few-marking suite now has 1,578 distinct checked requests out of 5,199. The new 32 ordered requests are the point-free interior pairs on $2L$ in the two-point blowup, where $L=H-E_1-E_2$. Each one has a Lean proof from the original reconstruction and a separate comparison to the imported equivariant rational function and its ordinary specialization. For example, $\langle\tau_2(1),\tau_2(H)\rangle_{2,2L}=-3/80$. The doubled strict line now has 98 of 100 ordered pairs. The two point–point pairs still require the lower ruling contribution to the genus-two equation. [Original and native comparison](../../AxiomaticGW/GKM/Fixtures/BlowupTwoDoubleLineInteriorReplay.lean) · [Distinct coverage](../../AxiomaticGW/GKM/Fixtures/BlowupPositivePlaneEnergyTwoBenchmark.lean)

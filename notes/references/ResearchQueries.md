@@ -160,12 +160,104 @@ On the two-point blowup, take the primitive class $H-E_1-E_2$ and insert $\tau_6
 ```
 
 ```sh
-lake build AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveHighReplay
+lake build AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveHighReplay AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveGraphComparison AxiomaticGW.GKM.Fixtures.PrimitiveCharacterDegrees
 python3 -B scripts/gw_query.py strict-line.json --gkm-report environments/gkm-genus-two-primitive-high.json --certificate StrictLine.lean
 lake env lean StrictLine.lean
 ```
 
-The two-character function is $x^4/1152$ and its ordinary specialization is zero. The certificate identifies the submitted function with the four rational-tail contributions, and identifies their sum with the geometric descendant under the stated metric, localization, and degree-zero ancestor hypotheses. The same archive includes the plane line with $\tau_5(1)$, whose ordinary value is $1/128$. [Native Sage values](../../environments/gkm-genus-two-primitive-high.json) · [Reconstruction theorem](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitiveHigh.lean)
+The two-character function is $x^4/1152$ and its ordinary specialization is zero. The certificate identifies the submitted function with the four rational-tail contributions, and identifies their sum with the geometric descendant from the metric, the genus-zero localization columns, the rational-tail formula and the geometric realization of the degree-zero stable-graph class. Its `equivariant_grading_theorem` certifies character degree four. The same archive includes the plane line with $\tau_5(1)$, whose ordinary value is $1/128$. [Native Sage values](../../environments/gkm-genus-two-primitive-high.json) · [Reconstruction theorem](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitiveHigh.lean)
+
+## A fourth descendant on the strict line
+
+For the strict transform $H-E_1-E_2$ on the two-point blowup, save this request as `strict-four.json`.
+
+```json
+{"target":"X2","genus":2,"class":[0,0,1],"insertions":[["E1",4]]}
+```
+
+```sh
+lake build AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveQuarticReplay AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveGraphComparison AxiomaticGW.GKM.Fixtures.PrimitiveCharacterDegrees
+python3 -B scripts/gw_query.py strict-four.json --gkm-report environments/gkm-genus-two-primitive-quartic.json --certificate StrictFour.lean
+lake env lean StrictFour.lean
+```
+
+The ordinary value is zero. In the chosen torus lifts the equivariant function is
+$x^2/288-xy/320+y^2/1920$. The certificate binds the curve and marked insertion to the native packet and compares both torus characters before specialization. The theorem named in `equivariant_descendant_theorem` derives the main-vertex scalar from the native metric and the classical and primitive genus-zero triples. The stable-map identification also uses rational-tail comparison, three genus-zero localization columns and the geometric realization of the degree-zero graph. The graph data supplies the cotangent integral $1/1152$ and the lower ancestor moments. The `equivariant_grading_theorem` certifies character degree two.
+
+The field comparison and character degree can be used directly with the native archive. Interpreting the conditional theorem in geometric equivariant GW theory requires a class-valued realization compatible with the torus coefficients. For example, the chosen plane lifts give a nonzero pairing of $H$ with the point class, although their ordinary codimensions sum to three. [Grading conventions and realization](GKMExchange.md#checked-mathematics-and-validation-boundaries)
+
+The same archive covers every basis insertion on the six primitive curve generators. For the plane line with `"class":[1]`, `"target":"X0"` and `"insertions":[["H",4]]`, the ordinary value is $-1/960$. [Native fractions](../../environments/gkm-genus-two-primitive-quartic.json) · [Geometric theorem](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitiveGraphComparison.lean)
+
+## Higher cotangent powers on a primitive curve
+
+For any one of the six primitive curve generators and any toric basis insertion, the query command computes the exact two-character polynomial at every cotangent power $p\ge 7$. Save this twelfth-power exceptional-curve request as `power-twelve.json`.
+
+```json
+{"target":"X1","genus":2,"class":[1,0],"insertions":[["E1",12]]}
+```
+
+```sh
+lake build AxiomaticGW.Surfaces.DimensionVanishing AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveHighPolynomial AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveGraphComparison AxiomaticGW.GKM.Fixtures.PrimitiveCharacterDegrees
+python3 -B scripts/gw_query.py power-twelve.json --certificate PowerTwelve.lean
+lake env lean PowerTwelve.lean
+```
+
+The ordinary answer is zero. The polynomial is $-(x-y)^{10}/1152$ on the exceptional curve of $F_1$. The `equivariant_polynomial` field lists the monomials as `[[x exponent, y exponent], [numerator, denominator]]`. Lean checks the required seed values and compares coefficients at every recurrence step. The certificate also proves character degree ten and exposes the geometric hypotheses in `equivariant_descendant_theorem`. The local producer at the pinned revision independently reproduced all eleven coefficients for this request. [Polynomial recurrence](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitiveHighRecurrence.lean) · [Regularity and ordinary specialization](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitiveHighPolynomial.lean)
+
+Direct queries use the checked-in seeds and Python's exact rational arithmetic. With a local checkout of the pinned GKM producer, the following commands compare an independent native localization. The comparison preserves the submitted fraction and its ordered insertion, including a presentation with a removable denominator at zero weights.
+
+```sh
+conda run -n axiomatic-gw-sage python -B scripts/gkm_research_query.py power-twelve.json \
+  --producer /path/to/gkm_localisation --output power-twelve-gkm.json
+python3 -B scripts/gw_query.py power-twelve.json --gkm-report power-twelve-gkm.json \
+  --certificate PowerTwelveCompared.lean
+```
+
+## Two marked descendants on a primitive curve
+
+For the strict transform of a line through both blown-up points, save the following ordered request in `strict-pair.json`.
+
+```json
+{"target":"X2","genus":2,"class":[0,0,1],"insertions":[["E1",2],["E2",3]]}
+```
+
+```sh
+lake build AxiomaticGW.Surfaces.DimensionVanishing AxiomaticGW.GKM.Fixtures.GenusTwoPrimitivePairNativeReplay AxiomaticGW.GKM.Fixtures.GenusTwoPrimitivePairGeometry
+python3 -B scripts/gw_query.py strict-pair.json --certificate StrictPair.lean
+lake env lean StrictPair.lean
+```
+
+The ordinary answer is zero. The full function is $(11x^3-16x^2y)/2880$. The certificate compares both insertions with the toric calculation, which includes the primitive topological term and five rational-tail corrections. It identifies that function with the descendant under the constant-map, calibration and rational-tail hypotheses of the geometric theorem. For a plane line with ordered insertions $\tau_3(H),\tau_2(1)$ the same command returns $7/480$. [Wall formula](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitivePairWalls.lean) · [Stable-map theorem](../../AxiomaticGW/GKM/Fixtures/GenusTwoPrimitivePairGeometry.lean)
+
+The archive contains all six ordered splits of total power five for one pair of states on each of the six primitive curve generators. For the three splits with the larger power on the first marking, the archive exchanges the states as well. One may compare a fresh native run or pass the complete archive as `--gkm-report`. Changing the coefficient of $x^3$ in the strict-line example fails the field comparison while preserving its ordinary value. [Native rows](../../environments/gkm-genus-two-primitive-pair-top.json) · [Public command regression](../../scripts/test_gkm_genus_two_primitive_pair_query.py)
+
+```sh
+conda run -n axiomatic-gw-sage python -B scripts/gkm_research_query.py strict-pair.json \
+  --producer /path/to/gkm_localisation --output strict-pair-gkm.json
+python3 -B scripts/gw_query.py strict-pair.json --gkm-report strict-pair-gkm.json \
+  --certificate StrictPairCompared.lean
+```
+
+## Two marked insertions in degree zero
+
+The public query accepts any ordered pair of toric basis states and any nonnegative cotangent powers on the three surfaces. For the two-point blowup, save this example in `constant-pair.json`.
+
+```json
+{"target":"X2","genus":2,"class":[0,0,0],"insertions":[["H",2],["E1",2]]}
+```
+
+```sh
+lake build AxiomaticGW.Surfaces.GenusTwoClassicalPairs AxiomaticGW.Surfaces.DimensionVanishing AxiomaticGW.GKM.Fixtures.GenusTwoClassicalPairComparison
+python3 -B scripts/gw_query.py constant-pair.json --certificate ConstantPair.lean
+lake env lean ConstantPair.lean
+python3 -B scripts/gw_query.py constant-pair.json \
+  --gkm-report environments/gkm-genus-two-classical-pair-basis.json \
+  --certificate ConstantPairCompared.lean
+```
+
+This pair has equivariant value $-5x^2y/288$ and ordinary value zero. On the plane, changing the class to `[0]` and the insertions to `[["unit",1],["H",1]]` gives $-1/320$ in both theories. The certificate sums the two-marked Hodge contributions over the fixed points. The geometric theorem uses the unintegrated constant-map identity and rational-tail comparison. The ordinary calculation uses marked equations and the surface reconstruction inputs. The theorem in `ordinary_geometric_comparison_theorem` identifies the specialization with the ordinary geometric evaluation of the original request. [Comparison of both theories](../../AxiomaticGW/GKM/Fixtures/GenusTwoClassicalPairComparison.lean) · [Equivariant localization and specialization](../../AxiomaticGW/GKM/Fixtures/GenusTwoClassicalPairBasis.lean) · [Ordinary reconstruction](../../AxiomaticGW/Surfaces/GenusTwoClassicalPairs.lean)
+
+The native archive contains all 1,050 ordered basis pairs and power splits with total power at most five. Above five, the Hodge weight vanishes at every fixed point and the command proves zero directly. A single-query packet may give another presentation of the same field element. Multiplying both numerator and denominator by $x$ in the blowup example preserves the certified result even though the submitted denominator then vanishes at zero. [Native archive](../../environments/gkm-genus-two-classical-pair-basis.json) · [Packet and high-power tests](../../scripts/test_gkm_genus_two_classical_pair_query.py)
 
 ## Replaying the worked examples offline
 
@@ -345,6 +437,24 @@ To reproduce the native values with Sage and the pinned producer, then check the
 conda run -n axiomatic-gw-sage python -B scripts/gkm_bl2_mixed_exceptional.py explore --producer /path/to/gkm_localisation --output mixed-report.json
 python3 -B scripts/gkm_bl2_mixed_exceptional.py replay mixed-report.json --output AxiomaticGW/GKM/Fixtures/BlowupTwoMixedExceptional.lean --check
 ```
+
+## A hyperplane pair on the triple exceptional curve
+
+On the two-point blowup, save the genus-two request for $\langle H,\tau_4(H)\rangle_{2,3E_1}$ in `triple.json`.
+
+```json
+{"target":"X2","genus":2,"class":[3,0,0],"insertions":[["H",0],["H",4]]}
+```
+
+```sh
+lake build AxiomaticGW.GKM.Fixtures.BlowupTwoHigherExceptionalDivisorReplay
+python3 -B scripts/gw_query.py triple.json \
+  --gkm-report environments/gkm-bl2-higher-exceptional-divisor-pairs.json \
+  --certificate Triple.lean
+lake env lean Triple.lean
+```
+
+The ordinary divisor equation reduces this request to a point descendant supported away from the exceptional image. Its value is zero. In localization the chosen hyperplane lift restricts to a nonzero character on $E_1$ and the two markings supply $x^2$. The full sum still vanishes. The certificate compares the submitted two-character function with the native row for this class and marking order. [Ordinary proof](../../AxiomaticGW/Surfaces/Fixtures/BlowupTwoHigherExceptionalDivisorPairs.lean) · [Equivariant comparison](../../AxiomaticGW/GKM/Fixtures/BlowupTwoHigherExceptionalDivisorReplay.lean)
 
 ## Reducing genus-two Hodge integrals at localization vertices
 

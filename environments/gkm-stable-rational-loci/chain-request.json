@@ -1,0 +1,74 @@
+{
+  "class": [
+    2,
+    0,
+    1
+  ],
+  "edges": [
+    [
+      0,
+      1,
+      2
+    ],
+    [
+      1,
+      2,
+      1
+    ]
+  ],
+  "genus": 0,
+  "insertions": [
+    [
+      "unit",
+      0
+    ],
+    [
+      "unit",
+      0
+    ],
+    [
+      "unit",
+      0
+    ],
+    [
+      "unit",
+      0
+    ],
+    [
+      "unit",
+      0
+    ],
+    [
+      "unit",
+      0
+    ]
+  ],
+  "schema_version": 1,
+  "target": "X2",
+  "vertices": [
+    {
+      "genus": 0,
+      "image": 1,
+      "marks": [
+        1,
+        4
+      ]
+    },
+    {
+      "genus": 0,
+      "image": 2,
+      "marks": [
+        2,
+        5
+      ]
+    },
+    {
+      "genus": 0,
+      "image": 3,
+      "marks": [
+        3,
+        6
+      ]
+    }
+  ]
+}
