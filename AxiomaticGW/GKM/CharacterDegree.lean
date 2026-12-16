@@ -93,6 +93,13 @@ theorem mul {k t : ℤ} {f g : Coefficient} (h : CharacterDegree k f) (h' : Char
     by rw [map_mul]; exact mul_ne_zero hbn hdn, by omega,
     by rw [map_mul, map_mul, div_mul_div_comm]⟩
 
+/-- Taking a natural power multiplies the character degree by the exponent. -/
+theorem pow {k : ℤ} {f : Coefficient} (h : CharacterDegree k f) (n : ℕ) :
+    CharacterDegree ((n : ℤ) * k) (f ^ n) := by
+  induction n with
+  | zero => simpa only [Nat.cast_zero, zero_mul, pow_zero, Rat.cast_one] using rational 1
+  | succ n ih => simpa only [Nat.cast_succ, add_mul, one_mul, pow_succ] using ih.mul h
+
 theorem inv {k : ℤ} {f : Coefficient} (h : CharacterDegree k f) : CharacterDegree (-k) f⁻¹ := by
   obtain rfl | ⟨a, b, l, m, ha, hb, hbn, rfl, rfl⟩ := h
   · rw [inv_zero]
@@ -143,6 +150,34 @@ theorem constant_regular {f : Coefficient} {q : ℚ} (h : CharacterDegree 0 f)
   · have he : l = m := by omega
     subst l
     exact eq_constant_of_homogeneous ha hb hn hs
+
+/-- A regular function of nonnegative character degree is represented by a homogeneous
+polynomial of that exact degree, including when its original presentation has a pole. -/
+theorem regular_polynomial {k : ℕ} {f : Coefficient} {q : ℚ}
+    (h : CharacterDegree k f) (hs : Specializes f q) :
+    ∃ p : Polynomial, p.IsHomogeneous k ∧ f = embed p := by
+  obtain rfl | ⟨a, b, l, m, ha, hb, hn, hk, rfl⟩ := h
+  · exact ⟨0, isHomogeneous_zero _ _ _, (map_zero embed).symm⟩
+  obtain ⟨n, d, hd, he, _⟩ := hs
+  have hl : l = k + m := by omega
+  obtain ⟨hp, hv⟩ := homogeneous_regular_polynomial (hl ▸ ha) hb hn hd he.symm
+  exact ⟨_, hp, hv⟩
+
+/-- A nonzero character degree forces the ordinary value of a regular fraction to vanish. -/
+theorem regular_value_zero {k : ℤ} {f : Coefficient} {q : ℚ}
+    (h : CharacterDegree k f) (hk : k ≠ 0) (hs : Specializes f q) : q = 0 := by
+  cases k with
+  | negSucc n =>
+    have hf := h.negative_regular (by omega) hs
+    simpa only [map_zero] using
+      hs.unique (specializes_of_eq_polynomial 0 (hf.trans (map_zero _).symm))
+  | ofNat n =>
+    obtain ⟨p, hp, hf⟩ := h.regular_polynomial hs
+    have hn : 0 ≠ n := fun hn ↦ hk (by rw [← hn]; rfl)
+    have hz := hp.coeff_eq_zero (d := 0) (by simpa only [map_zero] using hn)
+    have eq := hs.unique (specializes_of_eq_polynomial p hf)
+    change q = MvPolynomial.eval (0 : Fin 2 → ℚ) p at eq
+    simpa only [MvPolynomial.eval_zero, MvPolynomial.constantCoeff_eq, hz] using eq
 
 end CharacterDegree
 end AxiomaticGW.GKM.EquivariantCoefficients

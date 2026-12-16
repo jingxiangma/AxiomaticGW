@@ -1,0 +1,3931 @@
+{
+  "admcycles": "1.4",
+  "exporter_sha256": "07362c9269fd654f72f3b01cd3daa35a4875ef453643deca7cc9d9ef38442f00",
+  "frame_sha256": "062a32a9919fa5ddf806c353f5bb56256ca5dca31d170c246b9bfa39c3b11376",
+  "kind": "gkm_localization.elliptic_pair_class",
+  "loci": [
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "1b574821a52f39959d22656b5e0cc13f8bd7a27ea85ccad7e27f4017263e0bb1",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        1,
+        1
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 2,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "3e7181406c488491db9a9240b00de92cc5a28e8a5f2c965951f222866a4a59f1",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        0,
+        0
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "4b3021d0688002a69536fa6fb40ed8707ff6cea8465dd81a741d7c2f5a325415",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        0,
+        0
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "57e7a819331c44aea3c10aff0d7cd42315f389d46845394b18f06ad87aeaf37f",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        1,
+        1
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 2,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "5d81b234459ddd308671edec3317f59e8588ba240ed2431aca0f9463d508ba25",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        0,
+        1
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "655180ffb71931acd9af9f02258f881ffab0226cee5ef22ca7b1aab2cb05d966",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        0,
+        1
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "80430b507d82019eecb34faa3def0ded3460852affb7bb1f80104207955c99be",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "marked_vertices": [
+        1,
+        1
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              12
+            ]
+          ]
+        ]
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              -2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": [
+              [
+                [
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  1
+                ]
+              ]
+            ]
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ]
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ]
+          },
+          "flag": 2,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  -1,
+                  1
+                ]
+              ]
+            ]
+          },
+          "flag": 0,
+          "hodge": 1
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": [
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1
+                ]
+              ],
+              [
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ]
+          },
+          "flag": 1,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "953d2d5804d9853da89d9c944046fef8a05e660dc120dc6215bc6711830755dd",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        1,
+        0
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 2,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "b54b2e6d01c46a99bbbbf69279cbf0a2df467ba2a25c7e2758bf9bd3aeb60c22",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        1,
+        0
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 2,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "b7afa19ad624d204cf37b3580a01d3a7b3708b850f4863e42842e10be21759dd",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        0,
+        1
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "bddd99163f004565731abbbf8acd7ec5ca1cbacd455db1c9d538014891cbc6ca",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        1,
+        0
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              -2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 2,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "c78923b26568631535fffeead305993d976add2b96e3ca19bd94297779dc64e8",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        1,
+        1
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -2,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 2,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "c83b9eeccd9bd2764c915225e106cc42f69783699cb63f838f8a0568d555290b",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        0,
+        1
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              -2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "d2fb9c857427eada3f8a51c848f5164f8084374dc3ebe1e960ed00c50f9e776b",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "marked_vertices": [
+        0,
+        0
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "e69f32b8004eea51a36bf684e081b3371ea22573d5ceaa921feb819be556f757",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        1,
+        0
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 2,
+          "hodge": 0
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 0,
+          "hodge": 1
+        },
+        {
+          "coefficient": {
+            "denominator": [
+              [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ]
+            ],
+            "numerator": []
+          },
+          "flag": 1,
+          "hodge": 1
+        }
+      ],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "automorphism_denominator": 1,
+      "elliptic_vertex": 1,
+      "euler": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "id": "ed249c889c63fc0d941df4ceb886118e881aae91469d1fe45a083a60be367850",
+      "insertion": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "marked_vertices": [
+        0,
+        0
+      ],
+      "moving_edge": {
+        "denominator": [
+          [
+            [
+              0,
+              3
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      "native_integral": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": []
+      },
+      "tangent_sum": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              -2,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      },
+      "terms": [],
+      "weight": {
+        "denominator": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        ],
+        "numerator": [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "native_integral": {
+    "denominator": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    ],
+    "numerator": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          12
+        ]
+      ]
+    ]
+  },
+  "proof_status": "candidate_data",
+  "query": {
+    "class": [
+      0,
+      1
+    ],
+    "genus": 1,
+    "insertions": [
+      [
+        "pt",
+        0
+      ],
+      [
+        "H",
+        1
+      ]
+    ],
+    "schema_version": 1,
+    "target": "X1"
+  },
+  "sage": "10.9",
+  "schema_version": 1,
+  "source": {
+    "project": "gkm_localization",
+    "python_sources": {
+      "gkm_localization/__init__.py": "00d7e7813c8d1d60adc432430d35fa6a4806bceee008984c2b754091354375ec",
+      "gkm_localization/hodge_integral.py": "862d4f8c9b4915b96ce9f62c789f079ea82c8fecdb43d5f1c407a00ba424d043",
+      "gkm_localization/stable_map.py": "4e88e18487577642f86bcf1d8762c8ac117d4bfe4329c095bbb6fdd38258c53a",
+      "gkm_localization/target.py": "e0466e4ea6ba1db8c584051147831f2b11e59102fba533107623549b28bfc4e5",
+      "gkm_localization/target_builders.py": "b17fb2cfb2f9db8453601bf5e7e5a571a313f58bae7755915e890206fc06b9b5"
+    },
+    "reuse_license": "not established; no producer code is vendored",
+    "revision": "a09c6625b280312721c5e0f2f915791781339aa5",
+    "schema_version": 1
+  }
+}

@@ -159,6 +159,40 @@ def blowup_pair_route(q):
     return None
 
 
+def higher_exceptional_route(beta, marks):
+    """Use the complete ordered unit and exceptional frame for 3E or 4E."""
+    unit = ("unit", beta[0] + 2)
+    exceptional = ("E1", beta[0] + 1)
+    singletons = (unit, exceptional)
+    pairs = [((label, k), (a, p + (label == "unit" and k == 0)))
+             for label, k in (("unit", 0), ("unit", 1), ("E1", 0)) for a, p in singletons]
+    frame = [(s,) for s in singletons] + pairs + [p[::-1] for p in pairs]
+    ordered = tuple(map(tuple, marks))
+    if ordered not in frame:
+        return higher_exceptional_hyperplane_route(beta, marks)
+    row = 14 * (beta[0] - 3) + frame.index(ordered)
+    return checked_row_route("GKM.Fixtures.F1HigherExceptionalBenchmark",
+                             "GKM.F1HigherExceptionalBenchmark", row, "higher exceptional")
+
+
+def higher_exceptional_hyperplane_route(beta, marks):
+    """Index the singleton and its four ordered marked equations on 3E and 4E."""
+    fixture = "GKM.F1HigherExceptionalHyperplaneBenchmark"
+    from gkm_f1_higher_hyperplane import POSITIONS
+    ordered = (tuple(beta), tuple(k for _, k in marks), tuple(label for label, _ in marks))
+    row = POSITIONS.get(ordered)
+    if row is None:
+        return None
+    proof = (f"have hq : request = {fixture}.request {row} := by decide +kernel\n"
+             f"  rw [hq, show VALUE = 0 by decide +kernel]\n  exact {fixture}.accepted {row}")
+    return Route("GKM.Fixtures.F1HigherExceptionalHyperplaneBenchmark", "some (0 : ℚ)",
+                 "SurfaceGenusTwoBlowupDescendants.CheckedDescendant 0 request VALUE", proof,
+                 "SurfaceGenusTwoBlowupDescendantReconstruction.checkedDescendant_from_geometry",
+                 "The hyperplane singleton vanishes by the cotangent-square calculation and the "
+                 "calibration recurrence. Its marked equations use the same singleton.",
+                 descendant_witness="certified")
+
+
 def select(q, surface, energy):
     g, marks = q["genus"], q["insertions"]
     X = "SurfaceTarget." + surface
@@ -185,6 +219,16 @@ def select(q, surface, energy):
         evaluator = ns + ".queryValue? request"
         module = "Surfaces." + ("GenusZeroFullDescendants", "GenusOneDescendants")[g]
         geometry = ns + ".queryValue?_eq_checkedEval"
+    elif energy == 0 and len(marks) == 2:
+        (a, p), (b, qpower) = marks
+        pair = "SurfaceGenusTwo.ClassicalPair"
+        args = f"{LABELS[a]} {LABELS[b]} {p} {qpower}"
+        value = f"{pair}.value {X} {args}"
+        conclusion = f"request = {pair}.query (X := {X}) {args} ∧ {value} = VALUE"
+        return Route("Surfaces.GenusTwoClassicalPairs", f"some ({value})", conclusion, "decide +kernel",
+                     f"{pair}.checkedEval_from_geometry",
+                     "The degree-zero string, dilaton and divisor equations reduce both ordered insertions "
+                     "to the checked singleton values.")
     elif energy == 0 and len(marks) == 1 and marks[0][1] >= 2:
         evaluator = "SurfaceGenusTwo.degreeZeroOnePointQueryValue? request"
         if marks == [["unit", 2]]:
@@ -222,6 +266,25 @@ def select(q, surface, energy):
         geometry = "SurfaceGenusTwoBlowupDescendantReconstruction.queryValue?_eq_checkedEval_from_geometry"
         module = "Surfaces.GenusTwoBlowupDescendantReconstruction"
         beta = q["class"]
+        if q["target"] == "X1" and beta in ([0, 2], [2, 1]):
+            from gkm_f1_energy_four_singletons import CURVES, marked_rows
+            rows = marked_rows()
+            ordered_marks = tuple(map(tuple, marks))
+            if ordered_marks in rows:
+                row = len(rows) * CURVES.index(tuple(beta)) + rows.index(ordered_marks)
+                return checked_row_route("GKM.Fixtures.F1EnergyFourMarkedBenchmark",
+                                         "GKM.F1EnergyFourMarkedBenchmark", row, "2F or H + E marked")
+        if q["target"] == "X1" and beta == [1, 1]:
+            from gkm_f1_line_singletons import marked_rows
+            rows = marked_rows()
+            ordered_marks = tuple(map(tuple, marks))
+            if ordered_marks in rows:
+                return checked_row_route("GKM.Fixtures.F1LineMarkedBenchmark", "GKM.F1LineMarkedBenchmark",
+                                         rows.index(ordered_marks), "E + F singleton or marked")
+        if q["target"] == "X1" and beta in ([3, 0], [4, 0]):
+            route = higher_exceptional_route(beta, marks)
+            if route is not None:
+                return route
         if energy == 1 and len(marks) == 2:
             pair = blowup_pair_route(q)
             if pair is not None:
@@ -335,6 +398,16 @@ def select(q, surface, energy):
             return Route("Surfaces.GenusTwoZeroDivisorPairs", evaluator, evaluator + " = some VALUE",
                          "decide +kernel", "SurfaceGenusTwo.zeroDivisorPair?_checkedEval",
                          "The divisor has zero curve intersection and zero lowered cotangent coefficient.")
+        if beta[-1] == 0 and energy > 0 and len(marks) == 2 and (q["target"] == "X1" or energy > 2):
+            divisor, first_power = marks[0]
+            other, second_power = marks[1]
+            disjoint = divisor == "H" or (divisor.startswith("E") and beta[int(divisor[1:]) - 1] == 0)
+            if divisor == other and min(first_power, second_power) == 0 and disjoint:
+                evaluator = "SurfaceGenusTwo.exceptionalDivisorPair? request"
+                return Route("Surfaces.GenusTwoPartialDivisorReduction", evaluator, evaluator + " = some VALUE",
+                             "decide +kernel", "SurfaceGenusTwo.exceptionalDivisorPair?_checkedEval",
+                             f"{divisor} has zero intersection with this exceptional class. Its square "
+                             "is a signed point class, whose descendant vanishes by exceptional support.")
         if q["target"] == "X2" and beta in ([2, 0, 0], [0, 2, 0]) and len(marks) == 2:
             reductions = (["unit", 0], ["unit", 1], ["H", 0], ["E1", 0], ["E2", 0])
             for position, marking in enumerate(marks):
@@ -366,11 +439,24 @@ def select(q, surface, energy):
             strict_line = beta == [0, 0, 2] and any(label != "pt" for label, _ in marks)
             ruling_divisor_point = beta[2] == 1 and any(label == "pt" for label, _ in marks) and any(
                 label in ("H", "E1", "E2") for label, _ in marks)
-            if marked or strict_line or ruling_divisor_point:
+            point_pair = beta in ([0, 0, 2], [1, 0, 1]) and sorted(marks) == [["pt", 0], ["pt", 1]]
+            ruling_unit_point = beta[2] == 1 and sorted(marks) in (
+                [["pt", 0], ["unit", 3]], [["pt", 1], ["unit", 2]])
+            if marked or strict_line or ruling_divisor_point or point_pair or ruling_unit_point:
                 from gkm_bl2_positive_plane_energy_two import REQUESTS
                 ordered = (tuple(beta), tuple(k for _, k in marks), tuple(label for label, _ in marks))
                 row = REQUESTS["pairs"]["X2"].index(ordered)
                 fixture = "GKM.BlowupTwoPositivePlaneEnergyTwoPairs"
+                if point_pair:
+                    return checked_row_route("GKM.Fixtures.BlowupTwoDoubleLineCompleteReplay",
+                                             fixture, row, "shifted point–point pair",
+                                             witness=f"{fixture}.shifted_point_point_accepted "
+                                                     f"(n := {row}) (by decide +kernel)")
+                if ruling_unit_point:
+                    return checked_row_route("GKM.Fixtures.BlowupTwoRulingUnitPointReplay",
+                                             fixture, row, "ruling unit–point pair",
+                                             witness=f"{fixture}.ruling_unit_point_accepted "
+                                                     f"(n := {row}) (by decide +kernel)")
                 if marked:
                     return checked_row_route("GKM.Fixtures.BlowupTwoPositivePlaneEnergyTwoReplay",
                                              fixture, row, "energy-two marked pair",
@@ -404,11 +490,20 @@ def select(q, surface, energy):
                  "Evaluate the full descendant reconstruction and reduce the same closed claim in the kernel.")
 
 
-def replay_lean(path, timeout=None):
+def replay_lean(path, timeout=None, *, module_root=None, object_file=None):
     """Replay a file and clean up the entire Lean process group if interrupted."""
     # A single query and its axiom audits can share a large graph proof. Replay them serially.
-    command = ["lake", "env", "lean", "--threads=1", str(path)]
-    proc = subprocess.Popen(command, cwd=ROOT,
+    command = ["lake", "env", "lean", "--threads=1"]
+    environment = None
+    if module_root is not None:
+        command += ["-R", str(module_root)]
+        environment = os.environ.copy()
+        search = environment.get("LEAN_PATH")
+        environment["LEAN_PATH"] = str(module_root) + (os.pathsep + search if search else "")
+    if object_file is not None:
+        command += ["-o", str(object_file)]
+    command.append(str(path))
+    proc = subprocess.Popen(command, cwd=ROOT, env=environment,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
                             start_new_session=True)
     try:
@@ -452,7 +547,7 @@ def checked_axioms(output, theorem):
 def geometric_seeds(query, route):
     """Named numerical seed hypotheses of the interpretation theorem."""
     if route.module in ("Surfaces.ExceptionalEvaluationSupport", "Surfaces.DimensionVanishing",
-                        "Surfaces.GenusTwoZeroDivisorPairs"):
+                        "Surfaces.GenusTwoZeroDivisorPairs", "Surfaces.GenusTwoPartialDivisorReduction"):
         return {}
     divisors = range(1, len(query["class"]))
     seeds = {"line": [1, 1], **{f"exceptional E{i}": [1, 1] for i in divisors}}
@@ -467,7 +562,7 @@ def geometric_seeds(query, route):
     return seeds
 
 
-def geometric_source(route, surface, literal):
+def geometric_source(route, surface, literal, query=None):
     """Specialize the existing reconstruction theorem while retaining all of its geometric hypotheses."""
     theorem = route.interpretation
     target = f"SurfaceTarget.{surface}"
@@ -492,11 +587,15 @@ def geometric_source(route, surface, literal):
     elif theorem.endswith(".planeCheckCanonicalClaim_checkedEval_from_geometry"):
         args = (f"(bound := 4) (values := PlaneGenusTwoScalarTable.values) (query := request) "
                 f"(claimed := {literal}) (hcheck := certified)")
+    elif theorem == "SurfaceGenusTwo.ClassicalPair.checkedEval_from_geometry":
+        (a, p), (b, qpower) = query["insertions"]
+        args = f"{typed} (a := {LABELS[a]}) (b := {LABELS[b]}) (p := {p}) (q := {qpower})"
+        rewrite = "← certified.1, certified.2"
     elif theorem.endswith(".degreeZeroOnePointQueryValue?_sound"):
         args = f"{typed} (q := request) (claimed := {literal}) (hvalue := certified)"
     elif theorem.endswith(".dimensionVanishing?_sound"):
         args = f"{typed} (q := request) (hg := domain) (v := {literal}) (hv := certified)"
-    elif theorem.endswith(".zeroDivisorPair?_checkedEval"):
+    elif theorem.endswith((".zeroDivisorPair?_checkedEval", ".exceptionalDivisorPair?_checkedEval")):
         args = f"{typed} (q := request) (v := {literal}) (h := certified)"
     elif theorem.endswith(".exceptionalPointQueryValue?_sound"):
         args = f"{typed} (q := request) (claimed := {literal}) (h := certified)"
@@ -527,9 +626,32 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
     insertion_proof = None
     incoming = None
     binding = None
+    polynomial_terms = None
+    from gkm_research_query import (classical_pair_row, equivariant_fixture, incoming_claim,
+                                    primitive_pair_top_row, primitive_polynomial_row)
+    pair_archive = None
     if gkm_report is not None:
-        from gkm_research_query import equivariant_fixture, incoming_claim
         incoming = incoming_claim(query, Path(gkm_report).read_bytes())
+    elif (constant_row := classical_pair_row(query)) is not None:
+        if sum(constant_row["powers"]) <= 5:
+            pair_archive = ROOT / "environments/gkm-genus-two-classical-pair-basis.json"
+            incoming = incoming_claim(query, pair_archive.read_bytes())
+        else:
+            incoming = {"genus_two_classical_pair_row": constant_row,
+                        "equivariant": {"numerator": [], "denominator": [[[0, 0], [1, 1]]]}}
+    elif primitive_pair_top_row(query) is not None:
+        pair_archive = ROOT / "environments/gkm-genus-two-primitive-pair-top.json"
+        incoming = incoming_claim(query, pair_archive.read_bytes())
+    polynomial_row = primitive_polynomial_row(query)
+    if polynomial_row is not None:
+        from gkm_genus_two_primitive_high_polynomial import polynomial_numerators
+        label, power = query["insertions"][0]
+        polynomial_terms = polynomial_numerators(query["target"], tuple(query["class"]), power, label)
+        if incoming is None:
+            # A direct query displays its own polynomial as a fraction with denominator one.
+            incoming = {"genus_two_primitive_polynomial_row": polynomial_row,
+                        "equivariant": {"numerator": polynomial_terms[power], "denominator": [[[0, 0], [1, 1]]]}}
+    if incoming is not None:
         binding = equivariant_fixture(incoming)
     curve = query["class"]
     empty_graph = (incoming is not None and query["target"] == "X2"
@@ -551,6 +673,15 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
             imports += f"import AxiomaticGW.{comparison_module}\n"
     elliptic_graph = incoming is not None and (
         "elliptic_classical_row" in incoming or "elliptic_primitive_row" in incoming)
+    primitive_genus_two = incoming is not None and (polynomial_row is not None or
+        "genus_two_primitive_quartic_row" in incoming or "genus_two_primitive_high_row" in incoming)
+    classical_pair = incoming is not None and "genus_two_classical_pair_row" in incoming
+    pair_top = incoming is not None and "genus_two_primitive_pair_top_row" in incoming
+    if pair_top:
+        imports += "import AxiomaticGW.GKM.Fixtures.GenusTwoPrimitivePairGeometry\n"
+    if primitive_genus_two:
+        imports += "import AxiomaticGW.GKM.Fixtures.GenusTwoPrimitiveGraphComparison\n"
+        imports += "import AxiomaticGW.GKM.Fixtures.PrimitiveCharacterDegrees\n"
     if incoming is not None and "elliptic_primitive_row" in incoming:
         imports += "import AxiomaticGW.GKM.Fixtures.PrimitiveEllipticGeometry\n"
     if incoming is not None and "elliptic_classical_row" in incoming:
@@ -582,7 +713,7 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
         if len(values) != 1:
             raise ValueError("The selected evaluator did not return a rational")
         value = Fraction(*map(int, values[0]))
-        if incoming is not None:
+        if gkm_report is not None:
             supplied = Fraction(*incoming["ordinary"])
             if supplied != value:
                 raise ValueError(f"GKM supplied {supplied}, while reconstruction returned {value}")
@@ -594,10 +725,10 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
                  "/-- Exact answer from the specified surface query evaluator. -/\n"
                  "theorem certified :\n    " + conclusion +
                  " := by\n  " + route.proof.replace("VALUE", literal) + "\n")
-        proof += geometric_source(route, surface, literal)
+        proof += geometric_source(route, surface, literal, query)
         if incoming is not None:
             from gkm_research_query import specialization_source
-            proof += specialization_source(incoming, literal, conclusion)
+            proof += specialization_source(incoming, literal, conclusion, polynomial_terms)
         if empty_graph:
             from gkm_research_query import mixed_exceptional_graph_source
             proof += mixed_exceptional_graph_source(*curve[:2])
@@ -619,9 +750,17 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
                     audited.append(name + ".equivariant_grading")
             if binding is not None:
                 audited.append(name + ".equivariant_comparison")
-            if "genus_two_primitive_high_row" in incoming:
-                audited.append(name + ".geometric_descendant_comparison")
-            if "genus_two_primitive_high_row" in incoming or "primitive_two_markings_row" in incoming:
+            if primitive_genus_two:
+                audited.extend([name + ".geometric_descendant_comparison", name + ".equivariant_grading"])
+            if polynomial_row is not None:
+                audited.extend([name + ".polynomial_reconstruction", name + ".polynomial_at_zero",
+                                name + ".ordinary_specialization"])
+            if classical_pair:
+                audited.extend([name + ".ordinary_comparison", name + ".geometric_descendant_specialization",
+                                name + ".ordinary_geometric_comparison"])
+            if pair_top or classical_pair:
+                audited.extend([name + ".geometric_descendant_comparison", name + ".ordinary_specialization"])
+            if pair_top or classical_pair or primitive_genus_two or "primitive_two_markings_row" in incoming:
                 audited.append(name + ".packet_binding")
             if "elliptic_primitive_row" in incoming:
                 audited.append(name + ".diagonal_calibration")
@@ -654,7 +793,26 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
         "axioms": axioms, "certificate_sha256": hashlib.sha256(proof.encode()).hexdigest(),
     }
     if incoming is not None:
-        result["gkm_comparison"] = incoming
+        if gkm_report is not None:
+            result["gkm_comparison"] = incoming
+        if classical_pair:
+            result["ordinary_comparison_theorem"] = name + ".ordinary_comparison"
+            result["ordinary_geometric_comparison_theorem"] = name + ".ordinary_geometric_comparison"
+            result["equivariant_descendant_specialization_theorem"] = name + ".geometric_descendant_specialization"
+        if pair_top or classical_pair:
+            result["equivariant_fraction"] = incoming["equivariant"]
+            result["equivariant_descendant_theorem"] = name + ".geometric_descendant_comparison"
+            result["packet_binding_theorem"] = name + ".packet_binding"
+            result["ordinary_specialization_theorem"] = name + ".ordinary_specialization"
+            if pair_archive is not None:
+                result["gkm_reference"] = {"path": str(pair_archive.relative_to(ROOT)),
+                                           "sha256": incoming["report_sha256"]}
+        if polynomial_row is not None:
+            result["equivariant_polynomial"] = polynomial_terms[polynomial_row["power"]]
+            result["polynomial_reconstruction_theorem"] = name + ".polynomial_reconstruction"
+            result["polynomial_at_zero_theorem"] = name + ".polynomial_at_zero"
+            result["ordinary_specialization_theorem"] = name + ".ordinary_specialization"
+            result["packet_binding_theorem"] = name + ".packet_binding"
         result["comparison_theorem"] = name + ".comparison"
         if "regular_representative" in incoming:
             result["submitted_presentation_theorem"] = name + ".submitted_presentation"
@@ -666,8 +824,9 @@ def reconstruct(query, *, timeout=None, gkm_report=None):
                 result["equivariant_grading_theorem"] = name + ".equivariant_grading"
         if binding is not None:
             result["equivariant_comparison_theorem"] = name + ".equivariant_comparison"
-        if "genus_two_primitive_high_row" in incoming:
+        if primitive_genus_two:
             result["equivariant_descendant_theorem"] = name + ".geometric_descendant_comparison"
+            result["equivariant_grading_theorem"] = name + ".equivariant_grading"
         if "elliptic_primitive_row" in incoming:
             result["diagonal_calibration_theorem"] = name + ".diagonal_calibration"
             if incoming["elliptic_primitive_row"]["power"]:

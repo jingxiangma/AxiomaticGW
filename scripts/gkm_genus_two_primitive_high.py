@@ -22,16 +22,20 @@ def direction_source(target, ns, surface, d, indexed):
     x = "." + surface
     degree = tuple(int(i == d) for i in range(len(BASIS[target]) - 2))
     rows = [[indexed[degree, (p,), (label,)] for label in BASIS[target]] for p in (5, 6)]
-    lines = [f"namespace {ns}.Generator{d}", ""]
+    lines = [f"namespace {ns}.Generator{d}", "",
+             "/-- Native one-marked requests at cotangent powers five and six. -/"]
     lines += table("requests", x, f"SurfaceQuery {x}", [[query_text(c) for c in row] for row in rows])
     lines += [f"theorem frame : ∀ (m : Fin 2) (j : Index {x}),",
               f"    requests m j = ⟨2, generator {x} {d}, [⟨state {x} j, m.val+5⟩]⟩ := by",
               "  decide +kernel", ""]
     for name, field in (("numerators", "numerator"), ("denominators", "denominator")):
+        lines.append(f"/-- The two-character {field} of each archived localization value. -/")
         lines += table(name, x, "Polynomial", [[polynomial_text(c["equivariant"][field], ring=True)
                                                for c in row] for row in rows])
+    lines.append("/-- Ordinary specialization indexed by cotangent power and toric basis state. -/")
     lines += table("ordinary", x, "ℚ", [[rational_text(rational(c["ordinary"])) for c in row] for row in rows])
-    lines += [f"def equivariant (m : Fin 2) (j : Index {x}) : Coefficient :=",
+    lines += ["/-- The native fraction in the localized character field. -/",
+              f"def equivariant (m : Fin 2) (j : Index {x}) : Coefficient :=",
               "  embed (numerators m j) / embed (denominators m j)", "",
               f"theorem specializes (m : Fin 2) (j : Index {x}) :",
               "    Specializes (equivariant m j) (ordinary m j) := by",

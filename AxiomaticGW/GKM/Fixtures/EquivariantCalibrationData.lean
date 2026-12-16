@@ -21,6 +21,7 @@ variable {R : Type*} [CommRing R]
 
 namespace Plane
 
+/-- Polynomial values reused in the incoming tables, indexed by first occurrence. -/
 def poly (u v : R) : Fin 6 → R
   | 0 => (1 : R) * v + (1 : R) * u
   | 1 => (3 : R)
@@ -29,15 +30,20 @@ def poly (u v : R) : Fin 6 → R
   | 4 => (-2 : R)
   | _ => (1 : R) * v + (-1 : R) * u
 
+/-- Equivariant first Chern class in the surface basis. -/
 def c1 (u v : R) : Fin 3 → R := ![poly u v 0, poly u v 1, 0]
 
+/-- Anticanonical degrees in primitive effective-class order. -/
 def energy : Fin 1 → ℕ := ![3]
 
+/-- Classical multiplication by the equivariant first Chern class. -/
 def cup (u v : R) : Matrix (Fin 3) (Fin 3) R :=
   ![![poly u v 0, 0, 0],
     ![poly u v 1, poly u v 2, 0],
     ![0, poly u v 1, poly u v 3]]
 
+/-- Paired two-point coefficients by cotangent exponent and primitive curve class.
+The attaching node is the row index. -/
 def paired (u v : R) : Fin 3 → Fin 1 → Matrix (Fin 3) (Fin 3) R :=
   ![![![![0, 0, 0],
         ![0, 0, 0],
@@ -53,6 +59,7 @@ end Plane
 
 namespace OneBlowup
 
+/-- Polynomial values reused in the incoming tables, indexed by first occurrence. -/
 def poly (u v : R) : Fin 12 → R
   | 0 => (1 : R) * v + (1 : R) * u
   | 1 => (3 : R)
@@ -67,16 +74,21 @@ def poly (u v : R) : Fin 12 → R
   | 10 => (-2 : R) * u * v
   | _ => (1 : R) * v^2
 
+/-- Equivariant first Chern class in the surface basis. -/
 def c1 (u v : R) : Fin 4 → R := ![poly u v 0, poly u v 1, -1, 0]
 
+/-- Anticanonical degrees in primitive effective-class order. -/
 def energy : Fin 2 → ℕ := ![1, 2]
 
+/-- Classical multiplication by the equivariant first Chern class. -/
 def cup (u v : R) : Matrix (Fin 4) (Fin 4) R :=
   ![![poly u v 0, 0, poly u v 2, 0],
     ![poly u v 1, poly u v 3, poly u v 4, 0],
     ![-1, 0, 0, 0],
     ![0, poly u v 1, 1, poly u v 5]]
 
+/-- Paired two-point coefficients by cotangent exponent and primitive curve class.
+The attaching node is the row index. -/
 def paired (u v : R) : Fin 3 → Fin 2 → Matrix (Fin 4) (Fin 4) R :=
   ![![![![0, 0, 0, 0],
         ![0, 0, 0, 0],
@@ -107,6 +119,7 @@ end OneBlowup
 
 namespace TwoBlowups
 
+/-- Polynomial values reused in the incoming tables, indexed by first occurrence. -/
 def poly (u v : R) : Fin 18 → R
   | 0 => (1 : R) * v + (-2 : R) * u
   | 1 => (3 : R)
@@ -127,10 +140,13 @@ def poly (u v : R) : Fin 18 → R
   | 16 => (2 : R) * u * v + (-2 : R) * u^2
   | _ => (1 : R) * u^2
 
+/-- Equivariant first Chern class in the surface basis. -/
 def c1 (u v : R) : Fin 5 → R := ![poly u v 0, poly u v 1, -1, -1, 0]
 
+/-- Anticanonical degrees in primitive effective-class order. -/
 def energy : Fin 3 → ℕ := ![1, 1, 1]
 
+/-- Classical multiplication by the equivariant first Chern class. -/
 def cup (u v : R) : Matrix (Fin 5) (Fin 5) R :=
   ![![poly u v 0, 0, 0, poly u v 2, 0],
     ![poly u v 1, poly u v 3, poly u v 4, poly u v 5, 0],
@@ -138,6 +154,8 @@ def cup (u v : R) : Matrix (Fin 5) (Fin 5) R :=
     ![-1, 0, 0, 0, 0],
     ![0, poly u v 1, 1, 1, poly u v 7]]
 
+/-- Paired two-point coefficients by cotangent exponent and primitive curve class.
+The attaching node is the row index. -/
 def paired (u v : R) : Fin 3 → Fin 3 → Matrix (Fin 5) (Fin 5) R :=
   ![![![![0, 0, 0, 0, 0],
         ![0, 0, 0, 0, 0],

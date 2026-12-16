@@ -6,7 +6,7 @@ Authors: JMA
 module
 
 public import AxiomaticGW.Surfaces.GenusTwoUnitPairReduction
-public import AxiomaticGW.Surfaces.GenusTwoDivisorPairReduction
+public import AxiomaticGW.Surfaces.GenusTwoPartialDivisorReduction
 
 /-! # Two-marked unit and divisor reductions from the original blowup equations
 
@@ -20,13 +20,14 @@ open RelationCertificate PsiBoundaryExpansion SurfaceGenusTwo
 variable {X : SurfaceTarget}
 attribute [local instance] strataRealizationModule
 
-/-- Arithmetic evidence for a specific ordered request and rational value.  The four
+/-- Arithmetic evidence for a specific ordered request and rational value.  The
 constructors record which proved geometric identification the final replay uses. -/
 inductive CheckedDescendant (i : Fin X.blowups) (q : SurfaceQuery X) (v : ℚ) : Prop where
   | mixed (h : queryValue? i q = some v)
   | unitPair (h : unitPairValue? i q = some v)
   | divisorPair (h : divisorPairValue? i q = some v)
   | exceptionalPoint (h : exceptionalPointQueryValue? q = some v)
+  | exceptionalDivisor (h : exceptionalDivisorPair? q = some v)
 
 variable
     (i : Fin X.blowups)
@@ -188,5 +189,7 @@ theorem CheckedDescendant.from_original_equations (q : SurfaceQuery X) (hg : q.g
       honeTerms hline hEzero hH hEone hWoutput hGoutput HF V hV RT hHtwo hEtwo hBP hL pS
       hpS hELS hLBS hUAS hinteriorS hinS houtS pP hpP hcP hsourceP hinteriorP hinP houtP q h).2
   | exceptionalPoint h => exact exceptionalPointQueryValue?_sound V hV q v h
+  | exceptionalDivisor h =>
+    exact exceptionalDivisorPair?_checkedEval U T laws H hpair V hV q h
 
 end AxiomaticGW.SurfaceGenusTwoBlowupDescendants

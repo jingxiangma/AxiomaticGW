@@ -30,7 +30,7 @@ def explore_report(producer_path, requests, genus, kind):
         return output.read_bytes()
 
 
-def report_cli(description, *, requests, genus, kind, emit, argv=None):
+def report_cli(description, *, requests, genus, kind, emit, argv=None, explorer=explore_report):
     """Validate the generated report with its exact request frame before writing it."""
     parser = argparse.ArgumentParser(description=description)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -43,7 +43,7 @@ def report_cli(description, *, requests, genus, kind, emit, argv=None):
     replay.add_argument("--check", action="store_true")
     args = parser.parse_args(argv)
     if args.command == "explore":
-        raw = explore_report(args.producer, requests, genus, kind)
+        raw = explorer(args.producer, requests, genus, kind)
         emit(raw)
         args.output.write_bytes(raw)
     else:

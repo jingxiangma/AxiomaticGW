@@ -26,16 +26,23 @@ open EquivariantCoefficients FirstOrderFixedPoints StateSpaceCertificate Matrix
 open SmallQuantumGeneratorComparison (tensor generator)
 noncomputable section
 
+/-- Index of a fixed point or a surface basis element in the chosen orders. -/
 abbrev Index (X : SurfaceTarget) := Fin (X.blowups + 3)
+
+/-- Index of a primitive effective curve class. -/
 abbrev Direction (X : SurfaceTarget) := Fin (X.blowups + 1)
 
 /-- The bound source tensor, classical localization frame and a checked decomposition
 into cubics of restriction differences. -/
 structure Presentation (X : SurfaceTarget) where
+  /-- Equivariant restrictions and Euler factors for the chosen surface frame. -/
   request : Request (X.blowups + 3)
+  /-- Incoming localization tables for this surface. -/
   tables : Tables (X.blowups + 3)
   accepted : Accepts request tables
+  /-- Ordered endpoint pairs for the restriction differences. -/
   pairs : Fin 3 → Pair (Index X)
+  /-- Coefficient of each pair's cubic term in each primitive curve class. -/
   weights : Direction X → Fin 3 → Coefficient
   cubic_basis : ∀ d i j k, cubic pairs weights d
     (request.restrictions.col i) (request.restrictions.col j) (request.restrictions.col k) =
@@ -108,6 +115,7 @@ theorem projector_metric (i j : Index X) :
 def inverseGram : Matrix (Index X) (Index X) (Scalars Coefficient (Direction X)) :=
   diagonal (inverseNorm S.request.euler S.pairs S.weights)
 
+/-- The metric matrix in the unnormalized first-order projector basis. -/
 def gram : Matrix (Index X) (Index X) (Scalars Coefficient (Direction X)) :=
   fun i j ↦ metric S.request.euler (projector S.request.euler S.pairs S.weights i)
     (projector S.request.euler S.pairs S.weights j)
@@ -147,6 +155,7 @@ end Presentation
 
 namespace OneBlowup
 
+/-- Ordered endpoints for the exceptional wall and the two fiber walls of the one-point blowup. -/
 def pairs : Fin 3 → Pair (Fin 4) := ![⟨1,3⟩,⟨0,1⟩,⟨2,3⟩]
 
 /-- Cubic coefficients in the fixed-point frame, in primitive curve order. -/
@@ -184,6 +193,7 @@ private theorem source (d : Fin 2) (i j k : Fin 4) :
       SmallQuantumGeneratorData.one, Matrix.cons_val_two, Matrix.cons_val_three,
       x_sub_y_ne_zero] <;> field_simp [x_sub_y_ne_zero] <;> ring
 
+/-- Certified pair decomposition of the one-point blowup's primitive three-point tensor. -/
 def presentation : Presentation .hirzebruchOne where
   request := SurfaceFrames.OneBlowup.request
   tables := SurfaceReplay.OneBlowup.tables
@@ -207,6 +217,7 @@ end OneBlowup
 
 namespace TwoBlowups
 
+/-- Ordered endpoints for the three primitive walls of the two-point blowup. -/
 def pairs : Fin 3 → Pair (Fin 5) := ![⟨1,2⟩,⟨3,4⟩,⟨2,3⟩]
 
 /-- Cubic coefficients in the fixed-point frame, in primitive curve order. -/
@@ -242,6 +253,7 @@ private theorem source (d : Fin 3) (i j k : Fin 5) :
     simp +decide [Fin.sum_univ_three, factor, term, covector,
       SmallQuantumGeneratorData.two, Matrix.cons_val_two, Matrix.cons_val_three]
 
+/-- Certified pair decomposition of the two-point blowup's primitive three-point tensor. -/
 def presentation : Presentation .blowupTwo where
   request := SurfaceFrames.TwoBlowups.request
   tables := SurfaceReplay.TwoBlowups.tables

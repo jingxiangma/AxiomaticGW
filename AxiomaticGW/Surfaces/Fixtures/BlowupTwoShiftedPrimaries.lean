@@ -5,6 +5,7 @@ Authors: JMA
 -/
 module
 
+public import AxiomaticGW.Surfaces.Fixtures.CertifiedComponentLayers
 public import AxiomaticGW.Surfaces.LowGenusOnePsiSewing
 public import AxiomaticGW.Surfaces.PointBenchmarkCache
 
@@ -18,7 +19,7 @@ and the rational loop trace vanishes at the full class.
 
 @[expose] public section
 namespace AxiomaticGW.BlowupTwoShiftedPrimaries
-open SurfaceLowGenusPointCache SurfacePointBenchmarkCache
+open SurfaceLowGenusPointCache SurfacePointBenchmarkCache SurfaceGenusTwoPositiveSquare
 abbrev X := SurfaceTarget.blowupTwo
 
 /-- The two shifted source classes E₁+2L and 2E₁+L, respectively. -/
@@ -80,5 +81,42 @@ theorem component_zero (i : Fin 2) (q : SurfaceAncestorKey X)
     have hv : silent 0 (source i) := by fin_cases i <;> decide +kernel
     rw [hz, hb]
     simp only [primary_zero hv, mul_zero, Finset.sum_const_zero]
+
+/-- The union of positive effective subclasses of the two shifted degrees. -/
+def subclasses : Finset X.Curve :=
+  {![1, 0, 0], ![2, 0, 0], ![0, 0, 1], ![0, 0, 2], ![1, 0, 1], ![2, 0, 1], ![1, 0, 2]}
+
+/-- The table contains exactly the positive subclasses occurring in either original shift. -/
+theorem subclasses_eq : subclasses =
+    ((X.splittings (source 0)).image Prod.fst ∪
+      (X.splittings (source 1)).image Prod.fst).erase 0 := by decide +kernel
+
+private theorem subclass_seeds : ∀ b ∈ subclasses, b ≠ 0 ∧
+    ∀ p ∈ X.splittings b, p.1 ≠ 0 → genusOne X p.1 = 0 := by decide +kernel
+
+private theorem doubled_seed : ∀ b ∈ subclasses, 2 ≤ b 0 ∨ 2 ≤ b 2 → genusZero X b = 0 := by
+  decide +kernel
+
+/-- Use one-edge sewing before the general recursion. The doubled subclasses have
+vanishing rational point seed; on the primitive subclasses an orthogonal marking suffices. -/
+def ellipticComponents (c : CertifiedComponents X) : CertifiedComponents X where
+  value q := if q.genus = 1 ∧ q.totalPsi = 1 ∧ q.beta ∈ subclasses ∧
+    (2 ≤ q.beta 0 ∨ 2 ≤ q.beta 2 ∨ ∃ a ∈ q.primaryLabels, a.primaryFactor q.beta = 0)
+    then 0 else c.value q
+  sound q := by
+    split_ifs with h
+    · obtain ⟨hg, hk, hb, ha⟩ := h
+      obtain ⟨hd, hs⟩ := subclass_seeds q.beta hb
+      rw [pointCoordinateComponent, coordinateComponent_eq]
+      symm
+      have hv (d e : X.Curve) (hde : d + e = q.beta) (hd : d ≠ 0) : genusOne X d = 0 := by
+        apply hs (d, e) _ hd
+        rw [X.splittings_eq]
+        exact (X.effective.mem_splittings _ _ _).mpr hde
+      rcases ha with h | h | h
+      · exact elliptic_one_psi_zero_of_point_seed _ _ q hg hk hd hv (doubled_seed _ hb (.inl h))
+      · exact elliptic_one_psi_zero_of_point_seed _ _ q hg hk hd hv (doubled_seed _ hb (.inr h))
+      · exact elliptic_one_psi_zero_of_primary_factor _ _ q hg hk hd hv h
+    · exact c.sound q
 
 end AxiomaticGW.BlowupTwoShiftedPrimaries

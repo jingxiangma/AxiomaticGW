@@ -20,6 +20,7 @@ noncomputable section
 
 namespace Plane
 
+/-- Curve-zero genus-one queries indexed by cotangent power and toric basis state. -/
 def requests : Fin 2 → Index .plane → SurfaceQuery .plane
   | 0, i =>
   (#[⟨1, ![0], [⟨.unit, 0⟩]⟩,
@@ -35,6 +36,7 @@ def requests : Fin 2 → Index .plane → SurfaceQuery .plane
 theorem frame : ∀ (p : Fin 2) (i : Index .plane),
     requests p i = ⟨1, 0, [⟨state .plane i, p.val⟩]⟩ := by decide +kernel
 
+/-- Two-character numerator of the complete equivariant integral. -/
 def numerators : Fin 2 → Index .plane → Polynomial
   | 0, i =>
   (#[0,
@@ -50,8 +52,10 @@ def numerators : Fin 2 → Index .plane → Polynomial
     + (MvPolynomial.C ((-1/24) : ℚ))*(MvPolynomial.X 0)*(MvPolynomial.X 1)] :
     Array (Polynomial))[i.val]'i.isLt
 
+/-- Two-character denominator of the complete equivariant integral. -/
 def denominators (_ : Fin 2) (_ : Index .plane) : Polynomial := (MvPolynomial.C (1 : ℚ))
 
+/-- Ordinary values checked by both specialization and genus-one reconstruction. -/
 def ordinary : Fin 2 → Index .plane → ℚ
   | 0, i =>
   (#[0,
@@ -64,6 +68,7 @@ def ordinary : Fin 2 → Index .plane → ℚ
     0] :
     Array (ℚ))[i.val]'i.isLt
 
+/-- Exact toric integral of the primary or first cotangent insertion at curve zero. -/
 def equivariant (p : Fin 2) (i : Index .plane) : Coefficient :=
   embed (numerators p i) / embed (denominators p i)
 
@@ -104,6 +109,7 @@ end Plane
 
 namespace OneBlowup
 
+/-- Curve-zero genus-one queries indexed by cotangent power and toric basis state. -/
 def requests : Fin 2 → Index .hirzebruchOne → SurfaceQuery .hirzebruchOne
   | 0, i =>
   (#[⟨1, ![0, 0], [⟨.unit, 0⟩]⟩,
@@ -121,6 +127,7 @@ def requests : Fin 2 → Index .hirzebruchOne → SurfaceQuery .hirzebruchOne
 theorem frame : ∀ (p : Fin 2) (i : Index .hirzebruchOne),
     requests p i = ⟨1, 0, [⟨state .hirzebruchOne i, p.val⟩]⟩ := by decide +kernel
 
+/-- Two-character numerator of the complete equivariant integral. -/
 def numerators : Fin 2 → Index .hirzebruchOne → Polynomial
   | 0, i =>
   (#[0,
@@ -139,8 +146,10 @@ def numerators : Fin 2 → Index .hirzebruchOne → Polynomial
     + (MvPolynomial.C ((-1/24) : ℚ))*(MvPolynomial.X 0)*(MvPolynomial.X 1)] :
     Array (Polynomial))[i.val]'i.isLt
 
+/-- Two-character denominator of the complete equivariant integral. -/
 def denominators (_ : Fin 2) (_ : Index .hirzebruchOne) : Polynomial := (MvPolynomial.C (1 : ℚ))
 
+/-- Ordinary values checked by both specialization and genus-one reconstruction. -/
 def ordinary : Fin 2 → Index .hirzebruchOne → ℚ
   | 0, i =>
   (#[0,
@@ -155,6 +164,7 @@ def ordinary : Fin 2 → Index .hirzebruchOne → ℚ
     0] :
     Array (ℚ))[i.val]'i.isLt
 
+/-- Exact toric integral of the primary or first cotangent insertion at curve zero. -/
 def equivariant (p : Fin 2) (i : Index .hirzebruchOne) : Coefficient :=
   embed (numerators p i) / embed (denominators p i)
 
@@ -195,6 +205,7 @@ end OneBlowup
 
 namespace TwoBlowups
 
+/-- Curve-zero genus-one queries indexed by cotangent power and toric basis state. -/
 def requests : Fin 2 → Index .blowupTwo → SurfaceQuery .blowupTwo
   | 0, i =>
   (#[⟨1, ![0, 0, 0], [⟨.unit, 0⟩]⟩,
@@ -214,6 +225,7 @@ def requests : Fin 2 → Index .blowupTwo → SurfaceQuery .blowupTwo
 theorem frame : ∀ (p : Fin 2) (i : Index .blowupTwo),
     requests p i = ⟨1, 0, [⟨state .blowupTwo i, p.val⟩]⟩ := by decide +kernel
 
+/-- Two-character numerator of the complete equivariant integral. -/
 def numerators : Fin 2 → Index .blowupTwo → Polynomial
   | 0, i =>
   (#[0,
@@ -235,8 +247,10 @@ def numerators : Fin 2 → Index .blowupTwo → Polynomial
     + (MvPolynomial.C ((-1/24) : ℚ))*(MvPolynomial.X 0)*(MvPolynomial.X 1)] :
     Array (Polynomial))[i.val]'i.isLt
 
+/-- Two-character denominator of the complete equivariant integral. -/
 def denominators (_ : Fin 2) (_ : Index .blowupTwo) : Polynomial := (MvPolynomial.C (1 : ℚ))
 
+/-- Ordinary values checked by both specialization and genus-one reconstruction. -/
 def ordinary : Fin 2 → Index .blowupTwo → ℚ
   | 0, i =>
   (#[0,
@@ -253,6 +267,7 @@ def ordinary : Fin 2 → Index .blowupTwo → ℚ
     0] :
     Array (ℚ))[i.val]'i.isLt
 
+/-- Exact toric integral of the primary or first cotangent insertion at curve zero. -/
 def equivariant (p : Fin 2) (i : Index .blowupTwo) : Coefficient :=
   embed (numerators p i) / embed (denominators p i)
 

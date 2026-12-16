@@ -29,6 +29,7 @@ open BlowupQuantumIdempotents (Index Direction Presentation)
 open SmallQuantumGeneratorComparison (tensor generator)
 noncomputable section
 
+/-- The checked primitive three-point pair decomposition for each supported surface. -/
 def presentation : (X : SurfaceTarget) → Presentation X
   | .plane => PlaneQuantumPairs.presentation
   | .hirzebruchOne => BlowupQuantumIdempotents.OneBlowup.presentation

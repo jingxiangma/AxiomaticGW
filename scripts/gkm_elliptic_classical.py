@@ -47,15 +47,19 @@ def emit(raw, targets=None):
         rows = [by_request[q] for q in REQUESTS[target]]
         count = len(BASIS[target])
         powers = [rows[:count], rows[count:]]
-        lines += [f'namespace {namespace}', '']
+        lines += [f'namespace {namespace}', '',
+                  '/-- Curve-zero genus-one queries indexed by cotangent power and toric basis state. -/']
         lines += table('requests', x, f'SurfaceQuery {x}', [[query_text(c) for c in r] for r in powers])
         lines += [f'theorem frame : ∀ (p : Fin 2) (i : Index {x}),',
                   f'    requests p i = ⟨1, 0, [⟨state {x} i, p.val⟩]⟩ := by decide +kernel', '']
         for name, field in [('numerators', 'numerator'), ('denominators', 'denominator')]:
+            lines += [f'/-- Two-character {field} of the complete equivariant integral. -/']
             lines += table(name, x, 'Polynomial',
                            [[polynomial_text(c['equivariant'][field], ring=True) for c in r] for r in powers])
+        lines += ['/-- Ordinary values checked by both specialization and genus-one reconstruction. -/']
         lines += table('ordinary', x, 'ℚ', [[rational_text(rational(c['ordinary'])) for c in r] for r in powers])
-        lines += [f'def equivariant (p : Fin 2) (i : Index {x}) : Coefficient :=',
+        lines += ['/-- Exact toric integral of the primary or first cotangent insertion at curve zero. -/',
+                  f'def equivariant (p : Fin 2) (i : Index {x}) : Coefficient :=',
                   '  embed (numerators p i) / embed (denominators p i)', '',
                   f'theorem regular (p : Fin 2) (i : Index {x}) : atZero (denominators p i) ≠ 0 := by',
                   '  fin_cases p <;> fin_cases i <;> norm_num [denominators, atZero]', '',

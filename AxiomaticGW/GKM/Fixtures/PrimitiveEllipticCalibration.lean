@@ -38,7 +38,9 @@ theorem moving_sum (a v : Index X → Coefficient) :
   simp only [mul_assoc, ← Finset.mul_sum, add_mul, ite_mul, zero_mul,
     Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
 
-private theorem off_diagonal (i j : Index X) (h : i ≠ j) :
+/-- The primitive loop entry is the projector coefficient divided by the
+oriented gap. Transporting a fixed insertion to moving coordinates reverses its sign. -/
+theorem off_diagonal (i j : Index X) (h : i ≠ j) :
     PrimitiveLoopTranslation.offDiagonal X d i j = -moving X d (Pi.single j 1) i /
       gap X d i j := by
   have ht := (projector_transition X d i j h).2

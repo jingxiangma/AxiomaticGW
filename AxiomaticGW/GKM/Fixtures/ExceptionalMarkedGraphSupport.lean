@@ -11,7 +11,8 @@ public import AxiomaticGW.GKM.Fixtures.ExceptionalAxisTransport
 
 `StableMapGKM._localization_factors` multiplies the basis restrictions at all marked
 fixed points before using cotangent powers or genus factors. For positive plane-degree-zero
-classes a point marking kills that product. On a pure exceptional axis of Bl₂ a marking
+classes a point marking kills that product. On F₁ a hyperplane marking also kills the product.
+On a pure exceptional axis of Bl₂ a marking
 by the other exceptional divisor also kills it.
 -/
 
@@ -62,6 +63,10 @@ abbrev MarkedSupport (T : Tables X n r) (q : SurfaceQuery X) :=
 def Vanishes (T : Tables X n r) (R : Fin n → Fin (X.blowups + 3) → Coefficient)
     (q : SurfaceQuery X) : Prop := ∀ g : MarkedSupport T q, insertionFactor q R g = 0
 
+/-- Evaluate a support-vanishing theorem at a particular marked localization graph. -/
+theorem Vanishes.apply {T : Tables X n r} {R} {q : SurfaceQuery X} (h : Vanishes T R q)
+    (g : MarkedSupport T q) : insertionFactor q R g = 0 := h g
+
 /-- A vanishing insertion kills the whole finite sum in any module of class-valued weights. -/
 theorem Vanishes.class_sum_zero {T : Tables X n r} {R} {q : SurfaceQuery X} (h : Vanishes T R q)
     {ι W : Type*} [Fintype ι] [AddCommMonoid W] [Module Coefficient W]
@@ -99,15 +104,27 @@ private theorem of_label {T : Tables X n r} {R} {q : SurfaceQuery X} (a : Surfac
   rw [hj, ha]
   exact hv g.1 (g.2 j)
 
+private theorem oneBlowup_vanishing (q : SurfaceQuery .hirzebruchOne) (hn : q.beta ≠ 0)
+    (hz : q.beta 1 = 0) (a : SurfaceBasisLabel .hirzebruchOne)
+    (ha : a = .hyperplane ∨ a = .point) (hm : a ∈ q.insertions.map SurfaceInsertion.label) :
+    Vanishes f1 oneFrame.restrictions q := by
+  apply of_label a hm
+  rintro ⟨v, e, G, hd⟩ w
+  apply zero_on_face G 1 (hd ▸ hz) (hd ▸ hn) (fun z ↦ oneFrame.restrictions z (stateIndex a)) _ w
+  intro t
+  rcases ha with rfl | rfl <;> fin_cases t <;> intro hf <;> first | exact ⟨rfl, rfl⟩ | cases hf
+
 /-- A point insertion kills every F₁ support of nonzero full class `(a,0)`. -/
 theorem oneBlowup_point (q : SurfaceQuery .hirzebruchOne) (hn : q.beta ≠ 0)
     (hz : q.beta 1 = 0) (hm : .point ∈ q.insertions.map SurfaceInsertion.label) :
-    Vanishes f1 oneFrame.restrictions q := by
-  apply of_label .point hm
-  rintro ⟨v, e, G, hd⟩ w
-  apply zero_on_face G 1 (hd ▸ hz) (hd ▸ hn) (fun z ↦ oneFrame.restrictions z 3) _ w
-  intro t
-  fin_cases t <;> intro hf <;> first | exact ⟨rfl, rfl⟩ | cases hf
+    Vanishes f1 oneFrame.restrictions q :=
+  oneBlowup_vanishing q hn hz .point (Or.inr rfl) hm
+
+/-- In the native linearization H restricts to zero at both exceptional endpoints on F₁. -/
+theorem oneBlowup_hyperplane (q : SurfaceQuery .hirzebruchOne) (hn : q.beta ≠ 0)
+    (hz : q.beta 1 = 0) (hm : .hyperplane ∈ q.insertions.map SurfaceInsertion.label) :
+    Vanishes f1 oneFrame.restrictions q :=
+  oneBlowup_vanishing q hn hz .hyperplane (Or.inl rfl) hm
 
 /-- A point insertion kills every Bl₂ support of nonzero full class `(a,b,0)`. -/
 theorem twoBlowups_point (q : SurfaceQuery .blowupTwo) (hn : q.beta ≠ 0)

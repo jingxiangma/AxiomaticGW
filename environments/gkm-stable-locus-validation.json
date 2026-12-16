@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "producer": "gkm_localization",
+  "source_revision": "a09c6625b280312721c5e0f2f915791781339aa5",
+  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "fixed_loci": [
+    {
+      "name": "parallel",
+      "target": "X0",
+      "class": [
+        2
+      ],
+      "genus": 1,
+      "rows": 9,
+      "codimensions": [
+        2,
+        3,
+        3,
+        3,
+        4,
+        4,
+        3,
+        4,
+        4
+      ],
+      "automorphism_denominator": 2,
+      "request": "environments/gkm-stable-rational-loci/parallel-request.json",
+      "request_sha256": "88473a852a326efff4c1317734cc3d09821d1d9a2965a73188d0a50b4a4f59f3",
+      "packet": "environments/gkm-stable-rational-loci/parallel.json",
+      "packet_sha256": "fe7bdf20560c17df2cbf5874bba367665d4eecbce65b75566cf773f12a56f439",
+      "certificate_sha256": "58077fbafde36371b6513d1728f00cac0d20841e463ea10c268584212c687cd5",
+      "audits": 22
+    },
+    {
+      "name": "ruling",
+      "target": "X1",
+      "class": [
+        0,
+        2
+      ],
+      "genus": 0,
+      "rows": 2,
+      "codimensions": [
+        1,
+        2
+      ],
+      "automorphism_denominator": 2,
+      "request": "environments/gkm-stable-rational-loci/ruling-request.json",
+      "request_sha256": "a36a1f16f736dce5ea328f71eddf2f47d9f297c85c068e756cf9ab18ce911908",
+      "packet": "environments/gkm-stable-rational-loci/ruling.json",
+      "packet_sha256": "c624e6236685669514f7968016f042f73c4a2257ef49658eafaf3f3b922fd18d",
+      "certificate_sha256": "4389cde8b1bc487b21e57b5ab23371ddebca51fc5cc443d7dcf606b766a452a4",
+      "audits": 22
+    },
+    {
+      "name": "chain",
+      "target": "X2",
+      "class": [
+        2,
+        0,
+        1
+      ],
+      "genus": 0,
+      "rows": 3,
+      "codimensions": [
+        2,
+        3,
+        3
+      ],
+      "automorphism_denominator": 2,
+      "request": "environments/gkm-stable-rational-loci/chain-request.json",
+      "request_sha256": "faf46a9482dc77d7378f444e9fb37ba2eed74c1d9d31bdf099e8f691b1dc14b6",
+      "packet": "environments/gkm-stable-rational-loci/chain.json",
+      "packet_sha256": "58f22be1bb23c469d4e9599556086e54438d69c54daeb0cd2b402e9a9d0b56be",
+      "certificate_sha256": "814e0d49dcf8cc73d9dde7669511440df8fc53012020d9cfbe3da39a38e27f49",
+      "audits": 22
+    }
+  ],
+  "certificate_theorems": [
+    "request_incidence",
+    "automorphism_order",
+    "amplitude_support",
+    "support_complete",
+    "row_table_size",
+    "all_coefficients",
+    "product_integral",
+    "incidence_valid",
+    "labelled_legs_bound",
+    "row_powers_bound",
+    "row_codimension",
+    "rawClass_eq_assembled",
+    "realize_rawClass",
+    "flag_weights",
+    "vertex_eulers",
+    "covered_wall_classes",
+    "toric_incidence",
+    "moving_edges_canonical",
+    "moving_edges",
+    "tangent_normalization",
+    "ordered_insertions",
+    "amplitude_eq_toric"
+  ],
+  "offline_commands": [
+    "python3 -B scripts/gkm_stable_locus_replay.py environments/gkm-stable-rational-loci/parallel-request.json environments/gkm-stable-rational-loci/parallel.json --lean-output /tmp/parallel.lean",
+    "python3 -B scripts/gkm_stable_locus_replay.py environments/gkm-stable-rational-loci/ruling-request.json environments/gkm-stable-rational-loci/ruling.json --lean-output /tmp/ruling.lean",
+    "python3 -B scripts/gkm_stable_locus_replay.py environments/gkm-stable-rational-loci/chain-request.json environments/gkm-stable-rational-loci/chain.json --lean-output /tmp/chain.lean"
+  ],
+  "strict_replay": "lake env lean --threads=1 -DwarningAsError=true FILE.lean",
+  "producer_regression": "GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation conda run -n axiomatic-gw-sage python -B scripts/test_gkm_stable_locus_class.py",
+  "positive_scope": "Stable contracted rational vertices, exact labelled series through the vertex dimension. Contributions are formal raw-pushforward classes.",
+  "geometric_input": "Identifying the classes with virtual stable-map stabilization and proving the producer enumerates all contributing fixed loci are separate obligations.",
+  "semisimple_comparison_audits": [
+    "AxiomaticGW.StrataRealization.realize_extendRational",
+    "AxiomaticGW.GKM.SurfaceLocalizationEdge.movingProduct_of_cross",
+    "AxiomaticGW.GKM.SurfaceLocalizationEdge.oriented_product",
+    "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.rawSurfaceClass_apply",
+    "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.realize_rawSurfaceClass",
+    "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surfaceClass_eq_localization_of_relations"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "complete_inventory": {
+    "input": "environments/gkm-locus-inventory/strict-line/query.json",
+    "request_sha256": "2b53fcddaceb8a221cab47d0a3899710889826d28c4a275ca39ede3e77f71d23",
+    "inventory": "environments/gkm-locus-inventory/strict-line/inventory.json",
+    "inventory_sha256": "10554c9a6cdc7b3c894ccff4bb2e3ab7d6bd6a5431d79f696dbda22a7868c1be",
+    "certificate_sha256": "6050744c50fcf914754203dbb973e23d33ed951f98e04897824b61c46173e556",
+    "audits": 30,
+    "counts": {
+      "supported_candidate": 1,
+      "uncovered": 0,
+      "zero_insertion": 15,
+      "zero_vertex_degree": 0
+    },
+    "relative_to_pinned_enumeration": true,
+    "command": "python3 -B scripts/gkm_locus_inventory_replay.py environments/gkm-locus-inventory/strict-line/query.json environments/gkm-locus-inventory/strict-line/inventory.json --classes environments/gkm-locus-inventory/strict-line/classes --expected-sha256 10554c9a6cdc7b3c894ccff4bb2e3ab7d6bd6a5431d79f696dbda22a7868c1be --require-complete --lean-output /tmp/StrictLine.lean"
+  },
+  "public_build": {
+    "command": "lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.EllipticNodeCotangent AxiomaticGWTest.GKM.RefinementPacket AxiomaticGWTest.GKM.LoopSquareGysin",
+    "jobs": 3597
+  },
+  "regression_commands": [
+    "python3 -B -m unittest discover -s scripts -p 'test_gkm_stable_locus_replay.py'",
+    "python3 -B -m unittest discover -s scripts -p 'test_gkm_semisimple_action.py'",
+    "GKM_PRODUCER=/Users/jma/Documents/gitlab/gkm_localisation conda run -n axiomatic-gw-sage python -B scripts/test_gkm_locus_inventory.py",
+    "python3 -B -m unittest discover -s scripts -p 'test_gkm_locus_inventory_replay.py'"
+  ]
+}

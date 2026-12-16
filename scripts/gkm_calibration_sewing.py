@@ -33,6 +33,11 @@ def expression(f):
     return "+".join(terms).replace("+-", "-") or "0"
 
 
+def request(source):
+    beta = ", ".join(map(str, source["class"]))
+    return f"(![{beta}], {source['inverse_loop_power']})"
+
+
 def emit(raw):
     _, grouped = read_report(raw)
     first_path = ROOT / "environments/gkm-first-calibration-comparison.json"
@@ -54,11 +59,7 @@ def emit(raw):
         cases = CASES[target]
         records = {(tuple(r["class"]), r["inverse_loop_power"]): r for r in grouped[target]}
         rank = len(frames[target]["basis"])
-        requests = []
-        for key in cases:
-            source = records[key]
-            beta = ", ".join(map(str, source["class"]))
-            requests.append(f"(![{beta}], {source['inverse_loop_power']})")
+        requests = [request(records[key]) for key in cases]
         lines.extend(["", f"namespace {section}", "",
                       "/-- Full effective class and inverse-loop power stored in the native report. -/",
                       f"def request : Fin {len(cases)} → (Fin {rank - 2} → ℕ) × ℕ :=",
@@ -89,6 +90,10 @@ def emit(raw):
                 powers = multiset(["0"] * a + ["1"] * b)
                 pieces.append(f"({q}, {powers})")
             return multiset(pieces)
+        if target == "X1":
+            double = [incoming[k, (2, 0)] for k in (1, 2, 3)]
+            primary = table([[f"value u v {index(q)}" for q in row]
+                             for row in double[0]["paired_equivariant"]], 4)
         bound = len(pool)
         def dictionary(items):
             return "\n".join([f"  | {i} => {item}" for i, item in enumerate(items)] + ["  | _ => 0"])
@@ -112,7 +117,20 @@ def emit(raw):
                       "  fun i j ↦ value u v (metricIndex i j)", "",
                       "/-- Native paired coefficient at the specified full class and power. -/",
                       f"def paired (u v : R) : Fin {len(cases)} → Matrix (Fin {rank}) (Fin {rank}) R :=",
-                      "  fun r i j ↦ value u v (endpointIndex r i j)", "", f"end {section}"])
+                      "  fun r i j ↦ value u v (endpointIndex r i j)", ""])
+        if target == "X1":
+            raised = [table([[expression(q) for q in row]
+                             for row in r["operator_equivariant"]], 6) for r in double]
+            lines.extend(["/-- Native requests at twice the exceptional class in inverse-loop order. -/",
+                          "def doubleRequest : Fin 3 → (Fin 2 → ℕ) × ℕ :=",
+                          "  " + stack([request(r) for r in double], 4), "",
+                          "/-- Paired primary coefficient with the attaching node on the row. -/",
+                          "def doublePrimary (u v : R) : Matrix (Fin 4) (Fin 4) R :=",
+                          "  " + primary, "",
+                          "/-- Native raised operators at the three requests, with output on the row. -/",
+                          "def doubleRaised (u v : R) : Fin 3 → Matrix (Fin 4) (Fin 4) R :=",
+                          "  " + stack(raised, 4), ""])
+        lines.append(f"end {section}")
     return "\n".join(lines + ["", "end AxiomaticGW.GKM.CalibrationSewingData", ""])
 
 

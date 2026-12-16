@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "kind": "axiomatic_gw.gkm_handle_cycle_validation",
+  "producer": "gkm_localization",
+  "producer_revision": "a09c6625b280312721c5e0f2f915791781339aa5",
+  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "runner": "scripts/gkm_packet_handle_cycles.py",
+  "options": [
+    "--native"
+  ],
+  "request_encoding": "UTF-8, compact JSON in the key order shown, followed by one LF.",
+  "scope": "Original curve, genus and ordered states in the entire equal-order native finite graph class. The old cotangent monomial is pulled back from the ambient moduli space.",
+  "cases": [
+    {
+      "request": {
+        "target": "X0",
+        "genus": 2,
+        "class": [
+          1
+        ],
+        "insertions": [
+          [
+            "H",
+            2
+          ]
+        ]
+      },
+      "request_sha256": "82b76d6e3f09f7bf014e3623fe12e01ebe799c72c0271dc8aa46c15c74054404",
+      "packet_sha256": "53b077471f0d0fa2ac54dcf4d6dd7a66b298b5c436fc8993760e00066174326b",
+      "calibration_sha256": "a9a303643050cb58545359c8e623a07f3083a64de984fb7d236358ec8f70c9ee",
+      "certificate_sha256": "3cc2669b0987a2ecec0957f52f5d7a9abdfc522a2c875ea095cbaf8149fdf25e",
+      "loop_order": 1,
+      "normalization_genus": 1,
+      "audited_theorems": 55,
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_e5e164ec5b7f53ec.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_e5e164ec5b7f53ec.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_e5e164ec5b7f53ec.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_e5e164ec5b7f53ec.retained",
+      "cycle_reduction": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_e5e164ec5b7f53ec.cycle_reduction",
+      "native_class": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.HandleCycles_e5e164ec5b7f53ec.native_class"
+    },
+    {
+      "request": {
+        "target": "X1",
+        "genus": 1,
+        "class": [
+          1,
+          0
+        ],
+        "insertions": [
+          [
+            "unit",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "pt",
+            0
+          ]
+        ]
+      },
+      "request_sha256": "067c5b0da72930a4be8577739b84fcf99207e3585336c9bcb13a750dca9fc179",
+      "packet_sha256": "84345ea84be50b0225c442185d9b82f6b9a784c4d1ebd36ffe724652fcac7512",
+      "calibration_sha256": "d830b39959233655159eec691c20d36c6da3654eafc8942be546a6d5632a471e",
+      "certificate_sha256": "5cd3b5b92c89b1b118677212d732101839d1953eca7af1bc7036452c04ba5021",
+      "loop_order": 1,
+      "normalization_genus": 0,
+      "audited_theorems": 51,
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_5eb0ea2b19b6f6d6.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_5eb0ea2b19b6f6d6.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_5eb0ea2b19b6f6d6.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_5eb0ea2b19b6f6d6.retained",
+      "cycle_reduction": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_5eb0ea2b19b6f6d6.cycle_reduction",
+      "native_class": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_5eb0ea2b19b6f6d6.native_class",
+      "inverse_metric_sewing": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_5eb0ea2b19b6f6d6.inverse_metric_sewing",
+      "surface_metric_inverse": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_5eb0ea2b19b6f6d6.surface_metric_inverse",
+      "surface_basis_sewing": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.HandleCycles_5eb0ea2b19b6f6d6.surface_basis_sewing"
+    },
+    {
+      "request": {
+        "target": "X2",
+        "genus": 3,
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "insertions": []
+      },
+      "request_sha256": "d11294068fbe1c9c7f81be6887ca5d684e33135c8c4381465ad681b2992a969c",
+      "packet_sha256": "f8e9ccecaf9201f76067c8b47bca425d0ce6e86f41e605297fa09363b0e7f7cd",
+      "calibration_sha256": "95e70988a9ba28e4d153b2dd3e0dffa78c02c8af7e33f7a8745c8168e574f243",
+      "certificate_sha256": "15316fe0a6e24caf750015917ae61c158cc010c46744109cfcf481f275f697d6",
+      "loop_order": 1,
+      "normalization_genus": 2,
+      "audited_theorems": 48,
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_1be75fe396358287.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_1be75fe396358287.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_1be75fe396358287.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_1be75fe396358287.retained",
+      "cycle_reduction": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_1be75fe396358287.cycle_reduction",
+      "native_class": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.HandleCycles_1be75fe396358287.native_class"
+    }
+  ],
+  "geometry_check": {
+    "runner": "scripts/check_gkm_genus_two_handle.py",
+    "sage": "10.9",
+    "admcycles": "1.4",
+    "online_lookup": false,
+    "raw_inputs_by_degree": [
+      1,
+      9,
+      42
+    ],
+    "picard_old_mark_counts": [
+      0,
+      1,
+      2
+    ],
+    "separating_terms": [
+      1,
+      2,
+      4
+    ],
+    "picard_pairings_one_old_mark": {
+      "old_squared": "2/3",
+      "plus_squared": "5/6",
+      "plus_times_minus": "5/3"
+    },
+    "decorated_push_product_pairings": {
+      "old": "5/3",
+      "plus": "7/4",
+      "minus": "7/4",
+      "kappa_1": "7/3"
+    }
+  },
+  "library_validation": {
+    "build": "lake --no-cache --no-ansi --wfail build AxiomaticGW AxiomaticGWTest.GKM.RefinementPacket AxiomaticGWTest.GKM.LoopSquareGysin",
+    "jobs": 3574,
+    "public_import": "AxiomaticGW.GKM.Interoperability",
+    "axiom_command": "#print axioms",
+    "accepted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "audited_declarations": [
+      "AxiomaticGW.GKM.GiventalHandleSelfNormal.rawBasis_self",
+      "AxiomaticGW.GKM.GiventalHandleSelfNormal.realize_normal",
+      "AxiomaticGW.GKM.GiventalHandleTransverse.shape",
+      "AxiomaticGW.GKM.GiventalHandleTransverse.elliptic_partition",
+      "AxiomaticGW.GKM.GiventalHandleTransverse.card_twoEdgeMaps",
+      "AxiomaticGW.GKM.GiventalHandleTransverse.rawBasis_bare",
+      "AxiomaticGW.GKM.GiventalHandleParallel.flag_injective",
+      "AxiomaticGW.GKM.GiventalHandleParallel.fibre_card",
+      "AxiomaticGW.GKM.GiventalHandleParallel.rawWeight_parallel",
+      "AxiomaticGW.GKM.GiventalHandleDoubleLoop.automorphismCount",
+      "AxiomaticGW.GKM.GiventalHandleDoubleLoop.candidate_sum",
+      "AxiomaticGW.GKM.GiventalHandleDoubleLoop.realize_candidate_sum",
+      "AxiomaticGW.GKM.GiventalHandleCutInjective.cut_injective",
+      "AxiomaticGW.GKM.GiventalHandleCutInjective.cut_reglue",
+      "AxiomaticGW.GKM.GiventalEllipticHandleExpansion.disjoint_markings",
+      "AxiomaticGW.GKM.GiventalEllipticHandleExpansion.elliptic_rawBasis",
+      "AxiomaticGW.GKM.GiventalEllipticHandleExpansion.raw_loop",
+      "AxiomaticGW.GKM.GiventalEllipticHandlePartitions.cut_sum",
+      "AxiomaticGW.GKM.GiventalRefinementHandleRealization.realize_extend",
+      "AxiomaticGW.GKM.GiventalEllipticHandleComparison.realize_raw_loop",
+      "AxiomaticGW.GKM.SurfacePacketCycleCut.mem_cycles_iff",
+      "AxiomaticGW.GKM.SurfacePacketCycleCut.push_normalization",
+      "AxiomaticGW.GKM.GiventalGenusTwoHandle.raw_from_one_mark",
+      "AxiomaticGW.GKM.GiventalGenusTwoHandle.external_descendants",
+      "AxiomaticGW.GKM.GiventalGenusTwoHandlePicard.packet_one_mark",
+      "AxiomaticGW.GKM.GiventalGenusTwoHandlePicard.raw_picard_scalar",
+      "AxiomaticGW.GKM.GiventalNovikovRestriction.surfaceClass_at_order",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surfaceClass_eq_cycle_add_compact",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_ambient",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_genusTwo_one_handle",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_genusTwo_handle_ambient",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_genusTwo_handle_scalar",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_remaining",
+      "AxiomaticGW.GKM.GiventalHandleRationalTail.profile",
+      "AxiomaticGW.GKM.GiventalHandleTailMultiplicity.rawBasis_of_lift",
+      "AxiomaticGW.GKM.GiventalEllipticTailCut.tail_rawBasis",
+      "AxiomaticGW.GKM.GiventalEllipticTailCut.comparison",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_first_order",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_higher_order",
+      "AxiomaticGW.GKM.GiventalEllipticHandleContraction.cancel_color",
+      "AxiomaticGW.GKM.GiventalHandleRetainedCoefficients.smooth",
+      "AxiomaticGW.GKM.GiventalHandleRetainedCoefficients.same_side",
+      "AxiomaticGW.GKM.GiventalHandleRationalDivisors.sum_frame",
+      "AxiomaticGW.GKM.GiventalEllipticHandleLower.lower",
+      "AxiomaticGW.GKM.GiventalEllipticHandleEvaluation.upper",
+      "AxiomaticGW.GKM.GiventalEllipticHandleSewing.sewing_map",
+      "AxiomaticGW.GKM.GiventalEllipticHandleSewing.sewing_test",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_sewing",
+      "AxiomaticGW.GKM.PrimitiveNovikovWindow.surface_elliptic_handle_sewing",
+      "AxiomaticGW.GKM.GiventalNodeBasisTransport.contract",
+      "AxiomaticGW.GKM.GiventalNovikovNodeTensor.nodeTensor_project",
+      "AxiomaticGW.GKM.GiventalNovikovNodeTensor.stratumCoefficient_project",
+      "AxiomaticGW.GKM.GiventalNovikovGraphAction.coeffAt_mul",
+      "AxiomaticGW.GKM.GiventalNovikovGraphAction.graphClass_weighted",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.mul_surfaceInverseMetric",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surfaceInverseMetric_mul",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surfaceInverseMetric_coeffAt",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.node_basis_weight",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_node_contraction",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_surface_basis",
+      "AxiomaticGW.GKM.GiventalNovikovFrame.Certified.surface_elliptic_handle_surface_basis_test"
+    ],
+    "regression_suites": [
+      {
+        "command": "python3 -B -m unittest discover -s scripts -p 'test_gkm_packet_handle_cycles.py'",
+        "passed": 3
+      },
+      {
+        "command": "python3 -B -m unittest discover -s scripts -p 'test_gkm_packet_elliptic_handle.py'",
+        "passed": 3
+      },
+      {
+        "command": "python3 -B -m unittest discover -s scripts -p 'test_gkm_packet_boundary.py'",
+        "passed": 3
+      },
+      {
+        "command": "python3 -B -m unittest discover -s scripts -p 'test_gkm_novikov_action.py'",
+        "passed": 5
+      }
+    ]
+  }
+}

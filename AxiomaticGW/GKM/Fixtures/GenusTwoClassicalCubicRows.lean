@@ -516,6 +516,7 @@ def rows : Fin 45 → Coordinates 49 :=
       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, (-15 / 8), (-3 / 2), (15 / 8),
       (3 / 2), (21 / 4), (3 / 2)]]
 
+/-- The PPZ row multipliers for `2880 • hodge - boundary`. -/
 def boundaryWitness : Certificate 45 := ⟨
   ![(1 / 36), (-1 / 18), (1 / 18), (-1 / 36), 0, 0, 0, (11 / 45), (-1 / 3), (1 / 5),
       (4 / 45), (41 / 75), (-148 / 225), (-13 / 90), 0, (8 / 45), (-1 / 15), (1 / 15),
@@ -525,6 +526,7 @@ def boundaryWitness : Certificate 45 := ⟨
       (-8 / 25), (-2 / 15), (-58 / 75), (1999 / 21600), (157 / 4320), (-17 / 105),
       (71 / 525), (2 / 21), (377 / 1575)]⟩
 
+/-- The PPZ row multipliers for `cubic - 120 • hodge`. -/
 def cubicWitness : Certificate 45 := ⟨
   ![(1 / 90), 0, 0, (-1 / 90), (1 / 25920), (-1 / 25920), (-7 / 360), (13 / 2160),
       (1 / 8), (-283 / 2160), (-241 / 2160), (-791 / 1800), (791 / 1800),
@@ -552,12 +554,17 @@ theorem triple_checked : triple = (576 : ℚ) • hodge := by
 /-- Genus and κ₁,κ₂,κ₃ multiplicities, the external ψ power, the ordered pair of ψ
 powers at each node and the order of the decorated graph automorphism group. -/
 structure Profile where
+  /-- The genus and the powers of κ₁, κ₂ and κ₃ at each vertex, in vertex order. -/
   vertices : List (ℕ × ℕ × ℕ × ℕ)
+  /-- The ψ exponent at the external marking. -/
   marking : ℕ
+  /-- The ordered ψ exponents of the two flags of each edge, in edge order. -/
   flags : List (ℕ × ℕ)
+  /-- The order of the decorated graph automorphism group. -/
   symmetry : ℕ
 deriving DecidableEq
 
+/-- The integer decorations and symmetry orders in the 49-column cubic frame. -/
 def profiles : Fin 49 → Profile :=
   ![⟨[(2, 0, 0, 1)], 0, [], 1⟩,
     ⟨[(2, 1, 1, 0)], 0, [], 1⟩,

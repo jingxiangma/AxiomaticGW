@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "kind": "axiomatic_gw.gkm_elliptic_handle_validation",
+  "producer": "gkm_localization",
+  "producer_revision": "a09c6625b280312721c5e0f2f915791781339aa5",
+  "lean_toolchain": "leanprover/lean4:v4.32.0",
+  "scope": "Standalone offline replay of the first positive native jet on each fixed target. Three original markings, two ordered node flags, and one cotangent power on the normalization.",
+  "indexing": "Old marks use zero-based positions in insertions. node_psi is ordered [first cut flag, second cut flag]. Each factor is a genus-zero integer multiplying a surface-dependent Novikov coefficient.",
+  "replay_options": [
+    "--native",
+    "--expand-factors"
+  ],
+  "request_encoding": "UTF-8 json.dumps(case[\"request\"]) with default separators and no trailing newline, preserving key order.",
+  "cases": [
+    {
+      "request": {
+        "target": "X0",
+        "class": [
+          1
+        ],
+        "insertions": [
+          [
+            "unit",
+            0
+          ],
+          [
+            "H",
+            1
+          ],
+          [
+            "pt",
+            0
+          ]
+        ],
+        "node_psi": [
+          0,
+          0
+        ]
+      },
+      "request_sha256": "f48fddf2f6d2318a7e3375f8086a46b9846b30ab35332df19af2eac005b44168",
+      "packet_sha256": "53b077471f0d0fa2ac54dcf4d6dd7a66b298b5c436fc8993760e00066174326b",
+      "calibration_sha256": "a9a303643050cb58545359c8e623a07f3083a64de984fb7d236358ec8f70c9ee",
+      "certificate_sha256": "b852491be9ae4606d39dbc618a8574c2181d3c8f74326d6d25b7961d1fd3aa61",
+      "audited_theorems": 58,
+      "normalization_dimension": 2,
+      "factor_table": {
+        "kappa": 3,
+        "psi": [
+          2,
+          1,
+          2
+        ],
+        "loop": 0,
+        "tails": [
+          {
+            "old_marks": [
+              0,
+              1
+            ],
+            "factor": 0
+          },
+          {
+            "old_marks": [
+              0,
+              2
+            ],
+            "factor": 1
+          },
+          {
+            "old_marks": [
+              1,
+              2
+            ],
+            "factor": 0
+          },
+          {
+            "old_marks": [
+              0,
+              1,
+              2
+            ],
+            "factor": 1
+          }
+        ]
+      },
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.EllipticHandle_1755970dfb99970a.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.EllipticHandle_1755970dfb99970a.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.EllipticHandle_1755970dfb99970a.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.EllipticHandle_1755970dfb99970a.retained",
+      "test_degree": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.EllipticHandle_1755970dfb99970a.test_degree",
+      "factorial_pairing": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.EllipticHandle_1755970dfb99970a.factorial_pairing",
+      "native_tested_class": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.EllipticHandle_1755970dfb99970a.native_tested_class",
+      "normalization_factors": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.EllipticHandle_1755970dfb99970a.normalization_factors",
+      "expanded_pairing": "AxiomaticGW.GKM.ImportedNovikovJet_9104a90eb9508709.EllipticHandle_1755970dfb99970a.expanded_pairing"
+    },
+    {
+      "request": {
+        "target": "X1",
+        "class": [
+          1,
+          0
+        ],
+        "insertions": [
+          [
+            "unit",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "pt",
+            0
+          ]
+        ],
+        "node_psi": [
+          1,
+          0
+        ]
+      },
+      "request_sha256": "e33357e0217cd3bba3fda53e573233affe0ed47d444494d98fc8a171372df06c",
+      "packet_sha256": "84345ea84be50b0225c442185d9b82f6b9a784c4d1ebd36ffe724652fcac7512",
+      "calibration_sha256": "d830b39959233655159eec691c20d36c6da3654eafc8942be546a6d5632a471e",
+      "certificate_sha256": "04fe1d35780bbcb5e88d5ba5eb217eaaa58adba80a4e58b214262dcc35639292",
+      "audited_theorems": 51,
+      "normalization_dimension": 2,
+      "factor_table": {
+        "kappa": 3,
+        "psi": [
+          2,
+          2,
+          2
+        ],
+        "loop": 0,
+        "tails": [
+          {
+            "old_marks": [
+              0,
+              1
+            ],
+            "factor": 1
+          },
+          {
+            "old_marks": [
+              0,
+              2
+            ],
+            "factor": 1
+          },
+          {
+            "old_marks": [
+              1,
+              2
+            ],
+            "factor": 1
+          },
+          {
+            "old_marks": [
+              0,
+              1,
+              2
+            ],
+            "factor": 0
+          }
+        ]
+      },
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.EllipticHandle_0c0c8bce6c2059eb.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.EllipticHandle_0c0c8bce6c2059eb.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.EllipticHandle_0c0c8bce6c2059eb.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.EllipticHandle_0c0c8bce6c2059eb.retained",
+      "test_degree": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.EllipticHandle_0c0c8bce6c2059eb.test_degree",
+      "factorial_pairing": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.EllipticHandle_0c0c8bce6c2059eb.factorial_pairing",
+      "native_tested_class": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.EllipticHandle_0c0c8bce6c2059eb.native_tested_class",
+      "normalization_factors": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.EllipticHandle_0c0c8bce6c2059eb.normalization_factors",
+      "expanded_pairing": "AxiomaticGW.GKM.ImportedNovikovJet_026d20373554c73b.EllipticHandle_0c0c8bce6c2059eb.expanded_pairing"
+    },
+    {
+      "request": {
+        "target": "X2",
+        "class": [
+          0,
+          0,
+          1
+        ],
+        "insertions": [
+          [
+            "unit",
+            0
+          ],
+          [
+            "H",
+            0
+          ],
+          [
+            "pt",
+            0
+          ]
+        ],
+        "node_psi": [
+          0,
+          1
+        ]
+      },
+      "request_sha256": "2249aa2cb86505e68f67907b9d2049e0a4c602c18c5678054a48ae9151982da6",
+      "packet_sha256": "f8e9ccecaf9201f76067c8b47bca425d0ce6e86f41e605297fa09363b0e7f7cd",
+      "calibration_sha256": "95e70988a9ba28e4d153b2dd3e0dffa78c02c8af7e33f7a8745c8168e574f243",
+      "certificate_sha256": "bcb91b578eeae5796f0ffc0b3c438f009787e6c00a10920d7c03ab589db0c552",
+      "audited_theorems": 51,
+      "normalization_dimension": 2,
+      "factor_table": {
+        "kappa": 3,
+        "psi": [
+          2,
+          2,
+          2
+        ],
+        "loop": 0,
+        "tails": [
+          {
+            "old_marks": [
+              0,
+              1
+            ],
+            "factor": 1
+          },
+          {
+            "old_marks": [
+              0,
+              2
+            ],
+            "factor": 1
+          },
+          {
+            "old_marks": [
+              1,
+              2
+            ],
+            "factor": 1
+          },
+          {
+            "old_marks": [
+              0,
+              1,
+              2
+            ],
+            "factor": 0
+          }
+        ]
+      },
+      "request_binding": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.EllipticHandle_4150cd7088841768.request_binding",
+      "insertion_binding": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.EllipticHandle_4150cd7088841768.insertion_binding",
+      "stable": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.EllipticHandle_4150cd7088841768.stable",
+      "retained": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.EllipticHandle_4150cd7088841768.retained",
+      "test_degree": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.EllipticHandle_4150cd7088841768.test_degree",
+      "factorial_pairing": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.EllipticHandle_4150cd7088841768.factorial_pairing",
+      "native_tested_class": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.EllipticHandle_4150cd7088841768.native_tested_class",
+      "normalization_factors": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.EllipticHandle_4150cd7088841768.normalization_factors",
+      "expanded_pairing": "AxiomaticGW.GKM.ImportedNovikovJet_88072ab89c4dc76a.EllipticHandle_4150cd7088841768.expanded_pairing"
+    }
+  ]
+}

@@ -117,15 +117,18 @@ private theorem graph_one_edge_zero {g : ℕ} {S : Type} [Fintype S] (x : Gluing
     (f : ℕ → X.Curve → Multiset (SurfaceBasisLabel X) → ℚ) (beta : X.Curve)
     (k : S → ℕ) (a : S → SurfaceBasisLabel X) (he : x.graph.graph.edgeCount = 1)
     (hs : ∀ g₁ g₂, g₁ + g₂ = g → ∀ d e : X.Curve, d + e = beta → ∀ m n,
+      m + n = labelsBag a →
       (∑ b : SurfaceBasisLabel X, b.inverseWeight *
         (f g₁ d (b ::ₘ m) * f g₂ e (b.dual ::ₘ n))) = 0)
-    (hl : ∀ g₀, g₀ + 1 = g → ∀ m, (∑ b : SurfaceBasisLabel X, b.inverseWeight *
-      f g₀ beta (b ::ₘ b.dual ::ₘ m)) = 0) : x.surfaceEval X (bagVertex f) beta k a = 0 := by
+    (hl : ∀ g₀, g₀ + 1 = g → (∑ b : SurfaceBasisLabel X, b.inverseWeight *
+      f g₀ beta (b ::ₘ b.dual ::ₘ labelsBag a)) = 0) :
+    x.surfaceEval X (bagVertex f) beta k a = 0 := by
   induction x with
   | fundamental =>
     change 0 = 1 at he
     omega
-  | relabel e x ih => exact ih (k ∘ e) (a ∘ e) he hs hl
+  | relabel e x ih =>
+    apply ih (k ∘ e) (a ∘ e) he <;> simpa only [labelsBag_relabel]
   | @separating g₁ g₂ S T _ _ x y ihx ihy =>
     change x.graph.graph.edgeCount + y.graph.graph.edgeCount + 1 = 1 at he
     have hx : x.graph.graph.edgeCount = 0 := by omega
@@ -137,13 +140,14 @@ private theorem graph_one_edge_zero {g : ℕ} {S : Type} [Fintype S] (x : Gluing
     have eq : p.1+p.2 = beta := (X.effective.mem_splittings _ _ _).mp hp
     simp only [graph_no_edge x f _ _ _ hx, graph_no_edge y f _ _ _ hy, labelsBag_option,
       Algebra.algebraMap_self_apply]
-    exact hs g₁ g₂ rfl _ _ eq _ _
+    apply hs g₁ g₂ rfl _ _ eq
+    exact (Multiset.map_disjSum _).symm
   | @nonseparating g S _ x ih =>
     change x.graph.graph.edgeCount + 1 = 1 at he
     have hx : x.graph.graph.edgeCount = 0 := by omega
     unfold GluingExpression.surfaceEval
     simp only [graph_no_edge x f _ _ _ hx, labelsBag_option, Algebra.algebraMap_self_apply]
-    exact hl g rfl _
+    exact hl g rfl
 
 
 /-- The two primary vertex functions used by the rational and elliptic recursion. -/
@@ -158,18 +162,23 @@ private theorem primaryLabels_ofLabels (g : ℕ) (S : Type) [Fintype S] (h : Sta
   exact (Multiset.map_map ..).trans rfl
 
 /-- For a single cotangent power, every boundary term is one sewn primary graph. Vanishing
-of the separating products and the nonseparating trace suffices at the actual input class. -/
-theorem component_one_psi_zero_of_sewing (v₀ v₁ : X.Curve → ℚ) (q : SurfaceAncestorKey X)
+of the separating products and the nonseparating trace suffices at the original multiset
+of labels. -/
+theorem component_one_psi_zero_of_marked_sewing (v₀ v₁ : X.Curve → ℚ) (q : SurfaceAncestorKey X)
     (hg : q.genus ≤ 1) (hk : q.totalPsi = 1)
     (hs : ∀ g₁ g₂, g₁ + g₂ = q.genus → ∀ d e : X.Curve, d + e = q.beta → ∀ m n,
+      m + n = q.primaryLabels →
       (∑ b : SurfaceBasisLabel X, b.inverseWeight *
         (primaryAt v₀ v₁ g₁ d (b ::ₘ m) * primaryAt v₀ v₁ g₂ e (b.dual ::ₘ n))) = 0)
-    (hl : ∀ g₀, g₀ + 1 = q.genus → ∀ m, (∑ b : SurfaceBasisLabel X, b.inverseWeight *
-      primaryAt v₀ v₁ g₀ q.beta (b ::ₘ b.dual ::ₘ m)) = 0) :
+    (hl : ∀ g₀, g₀ + 1 = q.genus → (∑ b : SurfaceBasisLabel X, b.inverseWeight *
+      primaryAt v₀ v₁ g₀ q.beta (b ::ₘ b.dual ::ₘ q.primaryLabels)) = 0) :
     componentValue X v₀ v₁ q = 0 := by
   have hp : ¬q.IsPrimary := fun h ↦ by
     have := q.totalPsi_eq_zero_iff.mpr h
     omega
+  have ord : labelsBag q.orderedLabels = q.primaryLabels := by
+    rw [← primaryLabels_ofLabels q.genus _ q.ordered_stable q.beta q.orderedPowers q.orderedLabels,
+      q.of_ordered_eq]
   by_cases hz : q.genus = 0
   · rw [componentValue, if_pos hz, rationalValue, hk, rationalFuel, dif_pos hz, dif_neg hp]
     unfold SurfaceGenusZero.ancestorStep
@@ -194,7 +203,8 @@ theorem component_one_psi_zero_of_sewing (v₀ v₁ : X.Curve → ℚ) (q : Surf
         exact congrArg _ (primaryLabels_ofLabels ..)
       _ = 0 := graph_one_edge_zero _ _ _ _ _
         (PsiBoundaryExpansion.genusZeroTerms_edgeCount _ _ t ht)
-        (fun _ _ eq ↦ hs _ _ (eq.trans hz.symm)) (fun _ eq ↦ hl _ (eq.trans hz.symm))
+        (by simpa only [labelsBag_relabel, ord, hz] using hs)
+        (by simpa only [labelsBag_relabel, ord, hz] using hl)
   · have ho : q.genus = 1 := by omega
     rw [componentValue, if_neg hz, ellipticValue, hk, ellipticFuel, dif_pos ho, dif_neg hp]
     unfold ellipticStep
@@ -227,6 +237,87 @@ theorem component_one_psi_zero_of_sewing (v₀ v₁ : X.Curve → ℚ) (q : Surf
           rw [if_neg hrg, ellipticFuel, if_pos ⟨ho', hp'⟩, primaryAt, if_neg h0]
           exact congrArg _ (primaryLabels_ofLabels ..)
       _ = 0 := graph_one_edge_zero _ _ _ _ _ (PsiBoundaryExpansion.genusOneTerms_edgeCount _ t ht)
-        (fun _ _ eq ↦ hs _ _ (eq.trans ho.symm)) (fun _ eq ↦ hl _ (eq.trans ho.symm))
+        (by simpa only [labelsBag_relabel, ord, ho] using hs)
+        (by simpa only [labelsBag_relabel, ord, ho] using hl)
+
+/-- For a single cotangent power, every boundary term is one sewn primary graph. Vanishing
+of the separating products and the nonseparating trace suffices at the actual input class. -/
+theorem component_one_psi_zero_of_sewing (v₀ v₁ : X.Curve → ℚ) (q : SurfaceAncestorKey X)
+    (hg : q.genus ≤ 1) (hk : q.totalPsi = 1)
+    (hs : ∀ g₁ g₂, g₁ + g₂ = q.genus → ∀ d e : X.Curve, d + e = q.beta → ∀ m n,
+      (∑ b : SurfaceBasisLabel X, b.inverseWeight *
+        (primaryAt v₀ v₁ g₁ d (b ::ₘ m) * primaryAt v₀ v₁ g₂ e (b.dual ::ₘ n))) = 0)
+    (hl : ∀ g₀, g₀ + 1 = q.genus → ∀ m, (∑ b : SurfaceBasisLabel X, b.inverseWeight *
+      primaryAt v₀ v₁ g₀ q.beta (b ::ₘ b.dual ::ₘ m)) = 0) :
+    componentValue X v₀ v₁ q = 0 := by
+  apply component_one_psi_zero_of_marked_sewing v₀ v₁ q hg hk
+  · exact fun g₁ g₂ h d e he m n _ ↦ hs g₁ g₂ h d e he m n
+  · exact fun g h ↦ hl g h _
+
+/-- In genus one with a single cotangent line, the only possible nonzero elliptic primary
+on a degree-zero component has one attaching flag. If all positive elliptic primary seeds
+vanish, it therefore suffices to kill rational primaries carrying all original markings. -/
+theorem elliptic_one_psi_zero_of_rational_primaries (v₀ v₁ : X.Curve → ℚ) (q : SurfaceAncestorKey X)
+    (hg : q.genus = 1) (hk : q.totalPsi = 1)
+    (hv : ∀ d e : X.Curve, d + e = q.beta → d ≠ 0 → v₁ d = 0)
+    (rational : ∀ m, q.primaryLabels ≤ m → rationalPrimary X v₀ q.beta m = 0) :
+    componentValue X v₀ v₁ q = 0 := by
+  have separating (d e : X.Curve) (de : d + e = q.beta)
+      (m n : Multiset (SurfaceBasisLabel X)) (hmn : m + n = q.primaryLabels)
+      (b c : SurfaceBasisLabel X) :
+      rationalPrimary X v₀ d (b ::ₘ m) * ellipticPrimary X v₁ e (c ::ₘ n) = 0 := by
+    by_cases he : e = 0
+    · subst e
+      rw [add_zero] at de
+      subst d
+      by_cases hn : n = 0
+      · subst n
+        rw [add_zero] at hmn
+        rw [hmn, rational _ (Multiset.le_cons_self _ _), zero_mul]
+      · have hc : n.card ≠ 0 := fun h ↦ hn (Multiset.card_eq_zero.mp h)
+        simp only [ellipticPrimary, if_true, SurfacePrimary.genusOneZeroValue,
+          Multiset.card_cons, if_neg (show n.card + 1 ≠ 1 by omega), mul_zero]
+    · have zeroSeed := hv e d ((add_comm e d).trans de) he
+      simp only [ellipticPrimary, if_neg he, zeroSeed, mul_zero, ite_self]
+  apply component_one_psi_zero_of_marked_sewing v₀ v₁ q hg.le hk
+  · intro g₁ g₂ gen d e de m n hmn
+    apply Finset.sum_eq_zero
+    intro b _
+    have gen' : (g₁ = 0 ∧ g₂ = 1) ∨ (g₁ = 1 ∧ g₂ = 0) := by omega
+    rcases gen' with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · rw [show primaryAt v₀ v₁ 0 = rationalPrimary X v₀ from rfl,
+        show primaryAt v₀ v₁ 1 = ellipticPrimary X v₁ from rfl,
+        separating d e de m n hmn, mul_zero]
+    · rw [show primaryAt v₀ v₁ 0 = rationalPrimary X v₀ from rfl,
+        show primaryAt v₀ v₁ 1 = ellipticPrimary X v₁ from rfl, mul_comm (ellipticPrimary ..),
+        separating e d ((add_comm e d).trans de) n m ((add_comm n m).trans hmn), mul_zero]
+  · intro g gen
+    have h : g = 0 := by omega
+    apply Finset.sum_eq_zero
+    intro b _
+    rw [h, show primaryAt v₀ v₁ 0 = rationalPrimary X v₀ from rfl,
+      rational _ ((Multiset.le_cons_self _ _).trans (Multiset.le_cons_self _ _)), mul_zero]
+
+/-- A zero primary factor at an external marking kills every rational primary carrying it. -/
+theorem elliptic_one_psi_zero_of_primary_factor (v₀ v₁ : X.Curve → ℚ) (q : SurfaceAncestorKey X)
+    (hg : q.genus = 1) (hk : q.totalPsi = 1) (hd : q.beta ≠ 0)
+    (hv : ∀ d e : X.Curve, d + e = q.beta → d ≠ 0 → v₁ d = 0)
+    (ha : ∃ a ∈ q.primaryLabels, a.primaryFactor q.beta = 0) :
+    componentValue X v₀ v₁ q = 0 := by
+  obtain ⟨a, ha, hz⟩ := ha
+  apply elliptic_one_psi_zero_of_rational_primaries v₀ v₁ q hg hk hv
+  intro m hm
+  rw [positive_primary _ _ hd,
+    Multiset.prod_eq_zero (Multiset.mem_map.mpr ⟨a, Multiset.mem_of_le hm ha, hz⟩), zero_mul]
+
+/-- When the full rational point seed also vanishes, the marked one-cotangent elliptic
+component vanishes for every choice of insertions on that positive class. -/
+theorem elliptic_one_psi_zero_of_point_seed (v₀ v₁ : X.Curve → ℚ) (q : SurfaceAncestorKey X)
+    (hg : q.genus = 1) (hk : q.totalPsi = 1) (hd : q.beta ≠ 0)
+    (hv : ∀ d e : X.Curve, d + e = q.beta → d ≠ 0 → v₁ d = 0)
+    (h₀ : v₀ q.beta = 0) : componentValue X v₀ v₁ q = 0 := by
+  apply elliptic_one_psi_zero_of_rational_primaries v₀ v₁ q hg hk hv
+  intro m _
+  rw [positive_primary _ _ hd, h₀, ite_self, mul_zero]
 
 end AxiomaticGW.SurfaceLowGenusPointCache
