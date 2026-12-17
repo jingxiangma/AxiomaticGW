@@ -13,7 +13,6 @@ import json
 from pathlib import Path
 import re
 
-from blowup_phase2_work import checkpoint
 from check_gkm_inputs import unique_object
 from gw_query import LABELS, checked_axioms, validate
 
@@ -171,15 +170,18 @@ def review(root, pending):
 
 
 def main():
+    from blowup_phase2_work import checkpoint
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("packets", type=Path, nargs="+")
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--index", type=int, action="append", help="transitive imports in one packet")
     choice.add_argument("--complete", action="store_true", help="require an exact partition of open rows")
+    parser.add_argument("--corpus", action="store_true", help="Check the original pre-bundle assignment")
     args = parser.parse_args()
     if args.index and len(args.packets) != 1:
         parser.error("Choose a single packet for indexed queries")
-    pending = checkpoint()
+    pending = checkpoint(corpus=args.corpus)
     for root in args.packets:
         info = review(root, pending)
         print(root.name, info.target, len(info.owners), "open requests,", len(info.imports),

@@ -15,6 +15,31 @@ The additional **bl2-triple-pairs** packet is a subset of **bl2-direct**. It use
 
 Indices are local to each surface. The F₁ coordinates are (E,F) and the two-point coordinates are (E₁,E₂,H−E₁−E₂). The original order of the insertions is part of each claim, even when two orders share a symmetric ancestor. At this checkpoint the exact open lists can be obtained with `python3 -BS scripts/blowup_phase2_work.py X1` and the corresponding command for `X2`.
 
+## Completed bundles
+
+The [ledger](../../notes/milestones/ImplementationProgress.md#2026-12-17-phase-2-line-and-triple-line-descendants) includes the 45 f1-line and 44 bl2-triple results. Their [transcripts](verified-v1) preserve one diagnostic stream for each compiled file in order. The inventory binds the query, rational, Lean source and theorem. Reading the recorded evidence checks the historical run. Use the kernel replay below for fresh verification.
+
+```sh
+python3 -BS scripts/blowup_phase2_work.py X1 --results
+python3 -BS scripts/blowup_phase2_work.py X2 --results
+```
+
+These JSON lines cover only the completed bundles in this corpus. Without a flag the commands return the live pending lists. Use `--corpus` to reproduce the original assignment before the bundle results were credited.
+
+## Compare the fixed-point sums
+
+The [recorded sums](character-sums.json) keep both characters. For a denominator with `d` linear factors, numerator entry `i` multiplies `x^(d-i) y^i`. Each pair `[a,b]` contributes the factor `a x + b y`, including multiplicities. The integer scale multiplies the denominator. Every denominator vanishes at the origin. The checker divides the complete numerator by the denominator, verifies the constant by cross multiplication and compares it with the ordered Lean result.
+
+```sh
+python3 -BS -W error scripts/check_blowup_specialization.py
+```
+
+To regenerate the graph sums as well, set `f1` to the path of a local checkout of [the F₁ calculation at 0cda11f](https://github.com/jingxiangma/AxiomaticGW/tree/0cda11f782b5e727c1b4220d2a6ac472d11c6750/scripts). The checker verifies the hashes of both producer modules. The calculation shares the GKM frames and admcycles Hodge inputs, and uses no ancestor values. Agreement tests the numbers only.
+
+```sh
+env PYTHONPATH="$f1/scripts" python3 -BS -W error scripts/check_blowup_specialization.py --recompute
+```
+
 ## Inspect an offline request
 
 From the project root, choose a new output directory. Extraction needs only Python 3.9 or newer with the standard library and the matching project sources. It checks the full archive before publishing a plan, including files outside the requested subset.
@@ -24,7 +49,7 @@ corpus=environments/blowup-phase2/drafts-v1
 out=$(mktemp -d)
 python3 -BS scripts/blowup_source_bundle.py bl2-triple "$corpus/bl2-triple.jsonl.xz" \
   --index 0 --extract "$out/unit"
-python3 -BS scripts/check_blowup_packets.py "$out/unit" --index 0
+python3 -BS scripts/check_blowup_packets.py "$out/unit" --index 0 --corpus
 ```
 
 This example selects 20 modules, including the entire module proving indices 0, 5, 6, 10 and 11. The exported `plan.json` records each fully qualified theorem, ordered request, statement or candidate, proof owner and file hash. Its `prerequisites` list gives the local project modules that must be built first. Omit `--index` to extract a whole packet. Repeat it for several requests in the same packet.
@@ -42,14 +67,23 @@ python3 -BS scripts/replay_blowup_bundle.py bl2-triple "$corpus/bl2-triple.jsonl
 
 Here `shared_lock` is the absolute path to the common lock file. The runner uses one Lean thread, checks every printed axiom report including auxiliary theorems, and records logs and receipts in a new directory. An incomplete job has no final `evidence.json`. A successful run checks the stated Lean conclusions under the project's existing hypotheses. The runner never edits the ledger. Before crediting a result, compare the exact theorem with the current open list and the fresh receipts. The [source reviewer](../../scripts/check_blowup_packets.py) checks the current assignment and diagnostic consistency. Re-reading a log alone cannot establish a new kernel result.
 
+For a **complete** run, compare all compiled modules, receipts and the final evidence with the original packet. For example, if `full` is the output directory of a full bl2-triple replay, run
+
+```sh
+python3 -BS scripts/blowup_transcript.py bl2-triple "$full"
+```
+
+The command prints the count and SHA256 of the uncompressed transcript. Only after review is the transcript digest added to `VERIFIED` in the work-list exporter. A selected subset cannot stand in for an entire packet.
+
 ## Source regression
 
 ```sh
 env PYTHONPATH=scripts python3 -BS -W error -m unittest \
-  test_blowup_source_bundle test_check_blowup_packets test_replay_blowup_phase2 test_blowup_phase2_work
+  test_blowup_source_bundle test_check_blowup_packets test_replay_blowup_phase2 test_blowup_phase2_work \
+  test_blowup_specialization
 ```
 
-To check the complete source partition against the original checkpoint, run this before the next ledger advance. It rejects a stale assignment after additional rows are verified.
+Check the complete source partition against the original checkpoint independently of later ledger advances.
 
 ```sh
 env PYTHONPATH=scripts python3 -BS -W error - <<'PY'
@@ -58,7 +92,7 @@ from pathlib import Path
 from blowup_source_bundle import INVENTORY, decode, extract
 from blowup_phase2_work import checkpoint
 from check_blowup_packets import review
-live = checkpoint()
+live = checkpoint(corpus=True)
 pins = decode(INVENTORY.read_bytes())
 total = 0
 for tag, pin in pins.items():
@@ -77,6 +111,6 @@ for tag, pin in pins.items():
         print(tag, len(plan["steps"]), len(info.owners), flush=True)
 if any(live.values()):
     raise ValueError("Missing requests")
-print(total, "distinct open requests")
+print(total, "distinct original requests")
 PY
 ```

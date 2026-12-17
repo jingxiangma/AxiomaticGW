@@ -11,6 +11,7 @@ import json
 import re
 from pathlib import Path
 
+from blowup_transcript import archived, value
 from gw_query import checked_axioms
 import replay_bl2_ruling_squares as ruling
 import replay_blowup_phase2 as replay
@@ -27,6 +28,12 @@ LATE_BASE = {317: 198, 318: 199}
 RULINGS = {1230: 246, 1219: 214, 309: 166, 292: 119,
            1218: 213, 1231: 247, 291: 118, 310: 167}
 TRACKS = {"X1": ("line", "hyperplane"), "X2": ("triple-line", "pullback")}
+
+# SHA256 of the uncompressed, ordered successful module transcripts.
+VERIFIED = {
+    "X1": {"f1-line": "aea0dee638754cfcb6937c47828914e7fba812330646656885e93a5e0ee7152d"},
+    "X2": {"bl2-triple": "bd8fe959604de15ee9cdf983635ddcb098765707414135aafcfa8fde74550395"},
+}
 
 
 def pinned(path, digest):
@@ -117,7 +124,8 @@ def additional(tag, original):
     return result
 
 
-def checkpoint(log=None):
+def checkpoint(log=None, *, corpus=False):
+    """Return the live assignment, or the frozen pre-bundle assignment with corpus=True."""
     manifest = json.loads(pinned(ENV / "genus-two-few-markings-requests.json", REQUEST_PIN))
     intervals = json.loads((BASE / "covered.json").read_bytes())
     bases = {}
@@ -143,18 +151,47 @@ def checkpoint(log=None):
         if done.intersection(late):
             raise ValueError("Repeated base result")
         todo[tag] = {i: q for i, q in enumerate(original) if i not in done and q not in covered}
+        if not corpus:
+            for name, expected in VERIFIED[tag].items():
+                verified = archived(name, expected, original)
+                for i in verified:
+                    if i not in todo[tag]:
+                        raise ValueError(f"Already covered request {tag} {i}")
+                    del todo[tag][i]
     if log is not None:
         pinned(BASE / "Coverage.lean", "3640540dfcf433df1ba41183a320729da98f34650331b9f537e878349ff9f656")
         check_export(log, bases)
     return todo
 
 
+def completed(tag):
+    """Yield only the ordered numerical claims in the audited bundle transcripts."""
+    original = checkpoint(corpus=True)[tag]
+    seen = set()
+    for name, expected in VERIFIED[tag].items():
+        for i, claim in sorted(archived(name, expected, original).items()):
+            if i in seen:
+                raise ValueError(f"Repeated verified claim {tag} {i}")
+            seen.add(i)
+            result = value(claim)
+            yield dict(query=claim["query"], original_open_index=i,
+                       ordinary_rational=[result.numerator, result.denominator],
+                       packet=name, module=claim["module"], theorem=claim["theorem"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", choices=tuple(TRACKS))
     parser.add_argument("--check-base", type=Path, help="Check a fresh Coverage.lean export")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--corpus", action="store_true", help="Show the original 1,812-row checkpoint assignment")
+    group.add_argument("--results", action="store_true", help="List results of completed source bundles")
     args = parser.parse_args()
-    rows = checkpoint(args.check_base.read_text() if args.check_base else None)
+    rows = checkpoint(args.check_base.read_text() if args.check_base else None, corpus=args.corpus)
+    if args.results:
+        for entry in completed(args.target):
+            print(json.dumps(entry, separators=(",", ":")))
+        return
     for i, (tag, beta, marks) in rows[args.target].items():
         q = {"target": tag, "genus": 2, "class": beta, "insertions": marks}
         print(json.dumps({"query": q, "original_open_index": i}, separators=(",", ":")))

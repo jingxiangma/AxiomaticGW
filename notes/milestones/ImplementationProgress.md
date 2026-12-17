@@ -6,6 +6,25 @@ Each entry records the accepted scope, implementation commit, a link to the cano
 
 Older entries preserve their then-current scope and next gate; explicit follow-up paragraphs record work completed by later revisions.
 
+## 2026-12-17. Phase 2 line and triple-line descendants
+
+The verified genus-two suite through two markings now covers **1,901 of 5,199** distinct ordered requests. The plane remains at 48/48. The first blowup has 472/656 with 184 open. The second has 1,381/4,495 with 3,114 open. The two packets close 89 requests in the [preceding assignment](#2026-12-16-phase-2-ordered-work-lists-and-the-triple-line-unit-ancestor). The [source and replay guide](../../environments/blowup-phase2/README.md) describes the offline check.
+
+| Lean packet | Class in the effective basis | New claims | Compiled files | Axiom reports |
+| --- | --- | ---: | ---: | ---: |
+| [f1-line](../../environments/blowup-phase2/verified-v1/f1-line.json.xz) | $(E,F)=(1,1)$ | 45 | 419 | 736 |
+| [bl2-triple](../../environments/blowup-phase2/verified-v1/bl2-triple.json.xz) | $(E_1,E_2,H-E_1-E_2)=(0,0,3)$ | 44 | 77 | 120 |
+
+Lean checked the full ordered queries at exceptional index zero. The [transcript check](../../scripts/blowup_transcript.py) matched every compiled module, diagnostic, claim and final summary against the pinned packet. All dependencies reported by Lean are within the standard axiom set. The archived logs record the completed runs. For the geometric interpretation, [checkedDescendant_from_geometry](../../AxiomaticGW/Surfaces/GenusTwoBlowupDescendantReconstruction.lean) identifies each checked value with the stable-map evaluation under its named hypotheses.
+
+On $F_1$ the two orders of $\tau_4(1),\tau_0(\mathrm{pt})$ give $-7/480$ (75, 100), and the two orders of $\tau_1(E),\tau_3(E)$ give $59/2880$ (94, 96). This completes class $(1,1)$ in the few-marking suite. The previously verified point product at 110 is counted once.
+
+On the second blowup the power-five unit ancestor vanishes. The twelve lower terms in the transfer give $\langle\tau_5(1)\rangle_{2,3(H-E_1-E_2)}=-431/51840$ (0). The dilaton insertion multiplies this by three (6, 10). Each of $\tau_4(H),\tau_4(E_1),\tau_4(E_2)$ has singleton value $7/864$ (1, 2, 3). There are still 75 direct pairs in this class.
+
+A [separate localization calculation](../../environments/blowup-phase2/README.md#compare-the-fixed-point-sums) using 15 and 42 graph profiles respectively reproduces all 89 values after exact cancellation of the full two-character sums. It shares the GKM frames and admcycles Hodge inputs. This numerical check adds no geometric assumption or proof of class equality.
+
+The [work-list exporter](../../scripts/blowup_phase2_work.py) preserves the original indices. Use `--results` to see the rational values, modules and theorem names for the completed bundles. The other bundles are pending and do not affect this count.
+
 ## 2026-12-16. Phase 2 ordered work lists and the triple-line unit ancestor
 
 The [verified count](#2026-12-16-phase-2-point-descendant-in-the-pullback-of-a-line) remains **1,812 of 5,199**. In class $(E_1,E_2,H-E_1-E_2)=(0,0,3)$ Lean checked all ten raw boundary terms separately at the unit with residual power three. Each term is zero. Thus the power-five **ancestor** vanishes. The descendant requires the proper terms in the calibration transfer. This calculation adds no numerical descendant row.
